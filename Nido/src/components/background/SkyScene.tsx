@@ -260,7 +260,7 @@ export const SkyScene: React.FC<{ aodMode?: boolean }> = ({ aodMode = false }) =
     let astro = { sun: [0, 1, 0] as number[], moon: [0, 1, 0] as number[], sunAlt: 30, moonAlt: 0, sunColor: [1, 1, 1] as number[], lst: 0 };
     let lutDirty = true;
     let cloudsClear = false;
-    let lastAstro = 0;
+    let lastAstro = -Infinity;
     const updateAstro = () => {
       const { settings: s } = paramsRef.current;
       const now = skyClock();
@@ -292,6 +292,8 @@ export const SkyScene: React.FC<{ aodMode?: boolean }> = ({ aodMode = false }) =
       const lx = Math.max(4, Math.min(96, light.x * 100));
       document.documentElement.style.setProperty('--light-x', `${lx.toFixed(1)}%`);
       document.documentElement.style.setProperty('--light-y', '0%');
+      // Heller Himmel: abdunkeln, damit weiße Schrift lesbar bleibt
+      document.documentElement.style.setProperty('--sky-scrim', String(0.42 * Math.max(0, Math.min(1, (sunAlt + 6) / 12))));
       lutDirty = true;
     };
 
@@ -435,7 +437,7 @@ export const SkyScene: React.FC<{ aodMode?: boolean }> = ({ aodMode = false }) =
 
     // Ortswechsel oder Himmels-Stimmung: sofort neu rechnen
     const onSettings = () => {
-      lastAstro = 0;
+      lastAstro = -Infinity;
     };
     window.addEventListener('nido:sky-refresh', onSettings);
 
@@ -472,6 +474,7 @@ export const SkyScene: React.FC<{ aodMode?: boolean }> = ({ aodMode = false }) =
   return (
     <>
       <canvas ref={canvasRef} className="fixed inset-0 z-0 w-full h-full pointer-events-none" style={{ width: '100vw', height: '100vh' }} />
+      {!aodMode && <div aria-hidden className="fixed inset-0 z-0 pointer-events-none bg-black" style={{ opacity: 'var(--sky-scrim, 0)' }} />}
       <WeatherLayer effect={effect} aodMode={aodMode} />
     </>
   );

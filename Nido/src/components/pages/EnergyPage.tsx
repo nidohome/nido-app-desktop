@@ -195,7 +195,7 @@ export const EnergyPage: React.FC = () => {
     <div className="pb-4 space-y-4">
       <div className="pt-1">
         <h1 className="font-display text-[48px] leading-none">Energie</h1>
-        <p className="text-[13px] text-white/55 mt-1.5">Live vom Zähler – mit echten Kosten aus deinen Preisen.</p>
+        <p className="text-[13px] text-white/55 mt-1.5">Was dein Haus gerade verbraucht und was es kostet.</p>
       </div>
 
       <section className="lg liquid-specular rounded-[30px] p-5">

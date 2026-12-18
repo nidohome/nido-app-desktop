@@ -178,7 +178,7 @@ export const WeatherWidget: React.FC = () => {
                     className="rounded-2xl bg-white/6 border border-white/10 py-2 flex flex-col items-center gap-1"
                   >
                     <span className="text-[10px] text-white/60 tabular-nums">{h.time}</span>
-                    <AnimatedWeatherIcon code={h.code} isDay={weather.isDay} className="w-6 h-6" />
+                    <AnimatedWeatherIcon code={h.code} isDay={h.time >= weather.sunrise && h.time < weather.sunset} className="w-6 h-6" />
                     <span className="text-xs font-semibold tabular-nums">{h.temp}°</span>
                   </div>
                 ))}

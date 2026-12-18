@@ -64,8 +64,8 @@ export const DevicesPage: React.FC = () => {
     <div className="space-y-4 pb-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-white">Geräte & Marken</h1>
-          <p className="text-xs text-white/60">12 Kategorien · 40+ Marken · Universal Matter & Auto-Erkennung</p>
+          <h1 className="font-display text-[48px] leading-none">Geräte</h1>
+          <p className="text-[13px] text-white/55 mt-1.5">{devices.length === 1 ? '1 Gerät' : `${devices.length} Geräte`}, {devices.filter((d) => d.isOn).length} davon an</p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
@@ -125,7 +125,7 @@ export const DevicesPage: React.FC = () => {
           </div>
           <div className="text-base font-semibold text-white">Noch keine Geräte hinzugefügt</div>
           <p className="text-xs text-white/60 max-w-md mx-auto">
-            Verbinde deine Geräte über Matter-Code, lokalen Netzwerk-Scan oder gib einfach eine IP ein — Nido erkennt Marke und Kategorie automatisch.
+            Verbinde deine Geräte über Matter-Code, lokalen Netzwerk-Scan oder gib einfach eine IP ein. Marke und Kategorie erkennt Nido selbst.
           </p>
           <button
             onClick={() => setShowAdd(true)}

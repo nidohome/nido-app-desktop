@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Camera, Droplets, Gauge, Lightbulb, Network, ShieldCheck, Sparkles, Thermometer, X } from 'lucide-react';
+import { Camera, Droplets, Gauge, Lightbulb, Network, ShieldCheck, Sparkles, Thermometer, X, Zap } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
 import { useEnergyLive } from '../../hooks/useEnergyLive';
@@ -14,7 +14,7 @@ import { ViewModeToggle } from '../ui/ViewModeToggle';
 
 /** Leuchtende Haus-Silhouette (eigene Zeichnung) */
 const NeonHouse: React.FC<{ glow: number; children?: React.ReactNode }> = ({ glow, children }) => (
-  <div className="relative w-[min(34vw,350px)] aspect-[44/36]">
+  <div className="relative w-[min(36vw,360px,46vh)] aspect-[44/36] [container-type:inline-size]">
     <svg viewBox="0 0 440 360" className="absolute inset-0 w-full h-full overflow-visible anim-neon">
       <defs>
         <linearGradient id="neonA" x1="0" y1="0" x2="1" y2="1">
@@ -42,13 +42,14 @@ const NeonHouse: React.FC<{ glow: number; children?: React.ReactNode }> = ({ glo
         strokeLinejoin="round"
         className="neon-stroke"
       />
+      <path d="M72 152 L220 52 L368 152 L368 318 L72 318 Z" fill="rgba(12,14,22,0.42)" />
       <path d="M72 152 L220 52 L368 152 L368 318 L72 318 Z" fill="url(#houseFill)" />
       {/* Tür */}
-      <path d="M196 318 L196 250 Q220 232 244 250 L244 318" fill="none" stroke="url(#neonA)" strokeWidth="3" strokeLinecap="round" opacity="0.85" className="neon-stroke" />
+      <path d="M198 318 L198 268 Q220 250 242 268 L242 318" fill="none" stroke="url(#neonA)" strokeWidth="3" strokeLinecap="round" opacity="0.85" className="neon-stroke" />
       {/* Fenster mit Licht-Status */}
       {[
-        [106, 232],
-        [284, 232]
+        [104, 254],
+        [286, 254]
       ].map(([x, y], i) => (
         <g key={i}>
           <rect x={x} y={y} width="50" height="38" rx="7" fill={`rgba(255,200,140,${0.06 + glow * 0.5})`} stroke="url(#neonA)" strokeWidth="2.5" opacity="0.9" />
@@ -56,7 +57,8 @@ const NeonHouse: React.FC<{ glow: number; children?: React.ReactNode }> = ({ glo
         </g>
       ))}
     </svg>
-    <div className="absolute inset-x-0 top-[30%] flex flex-col items-center">{children}</div>
+    {/* Ab 41 % Höhe sind die Wände voll breit, darüber schneidet das Dach in die Werte */}
+    <div className="absolute inset-x-[18%] top-[41%] flex flex-col items-center whitespace-nowrap">{children}</div>
   </div>
 );
 
@@ -88,8 +90,8 @@ const Orbit: React.FC<{ icon: LucideIcon; label: string; value?: string; active?
       <Icon className="w-6 h-6" style={{ color: active ? '#fff' : 'rgba(255,255,255,0.8)', filter: active ? `drop-shadow(0 0 8px ${color})` : undefined }} />
     </span>
     </span>
-    <span className="text-[12.5px] font-medium text-white/85">{label}</span>
-    {value && <span className="text-[11px] text-white/50 -mt-1 tabular-nums">{value}</span>}
+    <span className="text-[12.5px] font-medium text-white/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{label}</span>
+    {value && <span className="text-[11px] text-white/70 -mt-1 tabular-nums [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{value}</span>}
   </motion.button>
 );
 
@@ -153,7 +155,7 @@ export const SimpleHome: React.FC = () => {
         <RoomSwitcher size="lg" layoutId="simple-room" />
       </div>
 
-      <div className="flex-1 w-full grid grid-cols-[1fr_auto_1fr] items-center gap-4 mt-2">
+      <div className="flex-1 w-full grid grid-cols-[1fr_auto_1fr] items-center gap-2 lg:gap-4 mt-2">
         {/* links: Licht-Dial */}
         <div className="flex justify-end">
           <RingDial
@@ -170,7 +172,7 @@ export const SimpleHome: React.FC = () => {
 
         {/* Mitte: Haus mit Werten + Ring aus Knöpfen */}
         <div className="relative flex flex-col items-center">
-          <div className="flex items-end gap-4 mb-1">
+          <div className="flex items-end gap-2 lg:gap-4 mb-1">
             <Orbit icon={Lightbulb} label="Licht" value={`${lightsOn.length} an`} active={lightsOn.length > 0} onClick={() => setAllLights(lightsOn.length ? 0 : 80)} />
             <div className="-mb-6">
               <Orbit icon={Sparkles} label="Szenen" value={activeMoodId ? moods.find((m) => m.id === activeMoodId)?.name : undefined} active={!!activeMoodId} color="#b9a4ff" onClick={() => setScenes(true)} />
@@ -185,22 +187,23 @@ export const SimpleHome: React.FC = () => {
             />
           </div>
           <NeonHouse glow={lights.length ? lightsOn.length / lights.length : 0}>
-            <div className="flex items-center gap-5 text-white">
-              <div className="flex items-center gap-1.5">
-                <Thermometer className="w-5 h-5 text-accent" />
-                <span className="text-[26px] font-semibold tabular-nums">{indoor !== undefined ? `${indoor.toFixed(1).replace('.', ',')}°` : `${Math.round(weather.temp)}°`}</span>
+            <div className="flex items-center gap-[5cqw] text-white text-[7cqw] leading-none font-semibold tabular-nums">
+              <div className="flex items-center gap-[1.2cqw]">
+                <Thermometer className="w-[5.4cqw] h-[5.4cqw] shrink-0 text-accent" />
+                <span>{indoor !== undefined ? `${indoor.toFixed(1).replace('.', ',')}°` : `${Math.round(weather.temp)}°`}</span>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Droplets className="w-5 h-5 text-water" />
-                <span className="text-[26px] font-semibold tabular-nums">{Math.round(humSource?.humidityPct ?? weather.humidity)}%</span>
+              <div className="flex items-center gap-[1.2cqw]">
+                <Droplets className="w-[5.4cqw] h-[5.4cqw] shrink-0 text-water" />
+                <span>{Math.round(humSource?.humidityPct ?? weather.humidity)}%</span>
               </div>
             </div>
-            <div className="text-[11.5px] text-white/50 mt-0.5">{indoor !== undefined ? 'innen' : 'außen (kein Innen-Sensor)'}</div>
-            <div className="mt-2 px-3 py-1 rounded-full bg-black/25 border border-white/10 text-[12px] tabular-nums text-white/80">
-              {live.grid.connected || live.houseW > 0 ? `⚡ ${house.value} ${house.unit} · ${formatEuro(live.euroPerHour)}/h` : '⚡ Stromzähler nicht verbunden'}
+            <div className="text-[max(10px,3.2cqw)] leading-none text-white/60 mt-[1.6cqw]">{indoor !== undefined ? 'innen' : 'draußen'}</div>
+            <div className="mt-[2.2cqw] px-[3cqw] py-[1.1cqw] rounded-full bg-black/30 border border-white/10 text-[max(10px,3.3cqw)] leading-none tabular-nums text-white/85 flex items-center gap-[1cqw]">
+              <Zap className="w-[3.6cqw] h-[3.6cqw] shrink-0 text-accent" />
+              {live.grid.connected || live.houseW > 0 ? `${house.value} ${house.unit} · ${formatEuro(live.euroPerHour)}/h` : 'Kein Stromzähler'}
             </div>
           </NeonHouse>
-          <div className="flex items-start gap-4 -mt-1">
+          <div className="flex items-start gap-2 lg:gap-4 -mt-1">
             <Orbit icon={Camera} label="Kamera" value={ring.connected ? 'Ring' : 'nicht verbunden'} active={ring.connected} color="#ff7f5c" onClick={() => navigate('doors')} />
             <div className="mt-4">
               <Orbit icon={Gauge} label="Energie" value={live.costs.costDay !== null ? formatEuro(live.costs.costDay) : undefined} active={live.grid.connected} onClick={() => navigate('energy')} />

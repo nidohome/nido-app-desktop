@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Droplets, Wind } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
 import { getMoonIllumination, getMoonPosition, getSunPosition, getSunTimes, compassLabel, formatClock } from '../../services/astro';
 import { AnimatedWeatherIcon } from './AnimatedWeatherIcon';
@@ -45,14 +44,14 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
             <span className="text-sm text-white/60">{weather.description}</span>
           </div>
           <div className="text-[11.5px] text-white/45 mt-1 tabular-nums">
-            H {Math.round(weather.high)}° · T {Math.round(weather.low)}° · gefühlt {Math.round(weather.feelsLike)}°
+            H {Math.round(weather.high)}° · T {Math.round(weather.low)}° · gefühlt {Math.round(weather.feelsLike)}° · {Math.round(weather.humidity)} % Feuchte
           </div>
         </div>
         <AnimatedWeatherIcon code={weather.conditionCode} isDay={weather.isDay} className="w-14 h-14 shrink-0" />
       </div>
 
       <div className="relative mt-3">
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto overflow-visible">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[420px] mx-auto h-auto overflow-visible">
           <defs>
             <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#ff7f5c" stopOpacity="0.6" />
@@ -122,12 +121,9 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
           </div>
         </div>
         <div className="rounded-2xl bg-white/[0.05] border border-white/[0.07] px-2.5 py-2">
-          <div className="text-white/40 flex items-center gap-1">
-            <Droplets className="w-3 h-3" />
-            <Wind className="w-3 h-3" />
-          </div>
-          <div className="text-white/85 tabular-nums">
-            {Math.round(weather.humidity)} % · {Math.round(weather.windSpeed)} km/h
+          <div className="text-white/40">Wind</div>
+          <div className="text-white/85 tabular-nums whitespace-nowrap">
+            {Math.round(weather.windSpeed)} km/h
           </div>
         </div>
       </div>
@@ -137,7 +133,7 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
           {weather.hourly.slice(0, 6).map((h) => (
             <div key={h.time} className="flex flex-col items-center gap-0.5 text-[10.5px] text-white/55 tabular-nums">
               <span>{h.time}</span>
-              <AnimatedWeatherIcon code={h.code} className="w-5 h-5" />
+              <AnimatedWeatherIcon code={h.code} isDay={h.time >= weather.sunrise && h.time < weather.sunset} className="w-5 h-5" />
               <span className="text-white/85">{Math.round(h.temp)}°</span>
             </div>
           ))}

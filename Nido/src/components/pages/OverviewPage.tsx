@@ -217,7 +217,7 @@ export const OverviewPage: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <div className="label-caps">Türen</div>
-                  <div className="text-sm font-medium text-white">{unlocked ? `${unlocked} offen` : `Alle ${doors.length} verschlossen`}</div>
+                  <div className="text-sm font-medium text-white">{unlocked ? `${unlocked} offen` : doors.length === 1 ? 'Verschlossen' : `Alle ${doors.length} verschlossen`}</div>
                 </div>
               </button>
             )}
