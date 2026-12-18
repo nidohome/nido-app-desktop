@@ -1,0 +1,72 @@
+{
+  "appId": "io.nidohome.app",
+  "productName": "Nido",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json",
+    "!node_modules/ffmpeg-for-homebridge/**",
+    "!node_modules/**/*.map",
+    "!node_modules/**/*.md"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "build/icon.ico",
+    "signAndEditExecutable": false
+  },
+  "portable": {
+    "artifactName": "Nido.exe"
+  },
+  "mac": {
+    "target": [
+      {
+        "target": "dmg",
+        "arch": [
+          "arm64",
+          "x64"
+        ]
+      },
+      {
+        "target": "zip",
+        "arch": [
+          "arm64",
+          "x64"
+        ]
+      }
+    ],
+    "icon": "build/icon.png",
+    "category": "public.app-category.lifestyle",
+    "extendInfo": {
+      "NSBluetoothAlwaysUsageDescription": "Nido steuert Lampen und Geräte per Bluetooth.",
+      "NSBluetoothPeripheralUsageDescription": "Nido steuert Lampen und Geräte per Bluetooth."
+    },
+    "identity": null
+  },
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "icon": "build/icon.png",
+    "category": "Utility"
+  },
+  "extraResources": [
+    {
+      "from": "../../node_modules/@shinyoshiaki/binary-data/src/node_modules",
+      "to": "binary-data-modules",
+      "filter": [
+        "**/*"
+      ]
+    }
+  ]
+}

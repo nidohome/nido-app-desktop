@@ -1,0 +1,21 @@
+{
+  "name": "@nido/control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p .",
+    "sync:android": "npm run build && cap sync android"
+  },
+  "dependencies": {
+    "@nido/shared": "*",
+    "@nido/ui": "*",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/cli": "^7.4.3"
+  }
+}
