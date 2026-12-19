@@ -12,7 +12,6 @@
     "build:exe": "npm run build && electron-builder --win",
     "build:win": "npm run build && electron-builder --win",
     "build:mac": "npm run build && electron-builder --mac",
-    "sync:android": "npm run build && npx cap sync android",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -28,8 +27,6 @@
     "ring-client-api": "^14.3.0"
   },
   "devDependencies": {
-    "@capacitor/android": "^7.4.3",
-    "@capacitor/cli": "^7.4.3",
     "@tailwindcss/vite": "^4.1.7",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",

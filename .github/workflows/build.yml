@@ -21,28 +21,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
 
-  android:
-    needs: build
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        include:
-          - { app: dashboard, dir: apps/Nido, name: Nido }
-          - { app: control, dir: apps/Control, name: Nido-Steuerung }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24, cache: npm }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
-      - run: npm ci --ignore-scripts
-      - run: npm run sync:android -w @nido/${{ matrix.app }}
-      - run: chmod +x gradlew && ./gradlew assembleDebug
-        working-directory: ${{ matrix.dir }}/android
-      - run: mv ${{ matrix.dir }}/android/app/build/outputs/apk/debug/app-debug.apk ${{ matrix.name }}.apk
-      - uses: actions/upload-artifact@v4
-        with: { name: "${{ matrix.name }}.apk", path: "${{ matrix.name }}.apk" }
-
   windows:
     needs: build
     runs-on: windows-latest
@@ -57,7 +35,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [android, windows]
+    needs: windows
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:

@@ -6,12 +6,6 @@ release/
 *.exe
 *.dmg
 *.AppImage
-*.apk
-apps/*/android/app/build/
-apps/*/android/.gradle/
-apps/*/android/build/
-apps/*/android/local.properties
-apps/*/android/app/src/main/assets/public/
 .idea/
 .DS_Store
 Thumbs.db
