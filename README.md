@@ -6,14 +6,15 @@ Das Dashboard für Windows und Mac, dazu die Web-Apps für den Browser.
 
 | Ordner | Inhalt |
 | --- | --- |
-| `Nido/` | Dashboard und Wand-Modus, als App für Windows, Mac und Android-Tablets |
-| `Control/` | Steuerung fürs Handy im Browser und als Android-App |
-| `Photos/` | Fotos im Browser |
-| `Files/` | Dateien im Browser |
-| `Media/` | Filme, Serien und Musik im Browser |
+| `apps/Nido/` | Dashboard und Wand-Modus, als App für Windows, Mac und Android-Tablets |
+| `apps/Control/` | Steuerung fürs Handy im Browser und als Android-App |
+| `apps/Photos/` | Fotos im Browser |
+| `apps/Files/` | Dateien im Browser |
+| `apps/Media/` | Filme, Serien und Musik im Browser |
 | `packages/` | Kopie aus nido-server. Änderungen dort machen, dann `npm run sync:shared` |
+| `scripts/` | Hilfsbefehle: Web-Apps sammeln, `packages/` abgleichen |
 
-Die Android-Versionen von `Nido/` und `Control/` bleiben hier, bis es native Apps in [nido-app-android](https://github.com/nidohome/nido-app-android) gibt.
+Die Android-Versionen von `apps/Nido/` und `apps/Control/` bleiben hier, bis es native Apps in [nido-app-android](https://github.com/nidohome/nido-app-android) gibt.
 
 ## Starten
 

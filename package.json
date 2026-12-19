@@ -6,11 +6,7 @@
   "type": "module",
   "workspaces": [
     "packages/*",
-    "Nido",
-    "Control",
-    "Photos",
-    "Files",
-    "Media"
+    "apps/*"
   ],
   "engines": {
     "node": ">=24"

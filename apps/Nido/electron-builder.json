@@ -62,7 +62,7 @@
   },
   "extraResources": [
     {
-      "from": "../node_modules/@shinyoshiaki/binary-data/src/node_modules",
+      "from": "../../node_modules/@shinyoshiaki/binary-data/src/node_modules",
       "to": "binary-data-modules",
       "filter": [
         "**/*"

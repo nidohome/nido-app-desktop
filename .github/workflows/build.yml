@@ -27,8 +27,8 @@ jobs:
     strategy:
       matrix:
         include:
-          - { app: dashboard, dir: Nido, name: Nido }
-          - { app: control, dir: Control, name: Nido-Steuerung }
+          - { app: dashboard, dir: apps/Nido, name: Nido }
+          - { app: control, dir: apps/Control, name: Nido-Steuerung }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,7 +53,7 @@ jobs:
       - run: npm ci
       - run: npm run build:exe -w @nido/dashboard
       - uses: actions/upload-artifact@v4
-        with: { name: Nido.exe, path: Nido/release/Nido.exe }
+        with: { name: Nido.exe, path: apps/Nido/release/Nido.exe }
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

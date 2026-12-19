@@ -3,5 +3,5 @@ import { cpSync, rmSync } from 'node:fs';
 
 const apps = { dashboard: 'Nido', control: 'Control', photos: 'Photos', files: 'Files', media: 'Media' };
 rmSync('web', { recursive: true, force: true });
-for (const [name, dir] of Object.entries(apps)) cpSync(`${dir}/dist`, `web/${name}`, { recursive: true });
+for (const [name, dir] of Object.entries(apps)) cpSync(`apps/${dir}/dist`, `web/${name}`, { recursive: true });
 console.log('Fertig: web/');
