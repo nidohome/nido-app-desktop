@@ -175,7 +175,7 @@ export const ServerButtons: React.FC = () => {
                 </button>
               </div>
               <div className="grid grid-cols-3 gap-2">
-                {APPS.filter((a) => a.who.includes(role) && (!['/photos/', '/files/', '/media/'].includes(a.path) || snap?.services.includes('photos'))).map((a) => (
+                {APPS.filter((a) => a.who.includes(role) && (a.path === '/admin/' || snap?.web.includes(a.path)) && (!['/photos/', '/files/', '/media/'].includes(a.path) || snap?.services.includes('photos'))).map((a) => (
                   <button key={a.path} onClick={() => openServerPage(a.path)} className="glass-btn rounded-[20px] py-4 flex flex-col items-center gap-2 text-[12px]">
                     <a.icon className="w-6 h-6" strokeWidth={1.6} /> {a.name}
                   </button>

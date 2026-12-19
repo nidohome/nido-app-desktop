@@ -42,7 +42,7 @@ export async function startMode() {
     }
   }
   // Das Dashboard ist für Tablets und PCs. Am Handy gibt es die Steuerung.
-  if (!isNative() && nido.sameOrigin && !pairing && Math.min(screen.width, screen.height) < 500) return location.replace('/control/');
+  if (!isNative() && nido.sameOrigin && !pairing && Math.min(screen.width, screen.height) < 500 && (await fetch('/control/', { method: 'HEAD' }).then((r) => r.ok, () => false))) return location.replace('/control/');
   set('server');
   boot();
 }
