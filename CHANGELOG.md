@@ -4,6 +4,10 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-20 · Photos: Live-Album
+
+- „Auf Fernseher zeigen“ bei jedem geteilten Link, mit Code für den Fernseher und QR-Code für Gäste (`apps/Photos/src/links.tsx`).
+
 ## 2026-12-20 · Photos: Upload-Links
 
 - Bei Links auf Alben lässt sich wählen, ob Gäste ansehen, hochladen oder beides dürfen, samt Platzlimit. „Geteilte Links“ zeigt,
