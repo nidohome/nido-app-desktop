@@ -4,6 +4,11 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-20 · Photos: Upload-Links
+
+- Bei Links auf Alben lässt sich wählen, ob Gäste ansehen, hochladen oder beides dürfen, samt Platzlimit. „Geteilte Links“ zeigt,
+  wie viel schon hochgeladen wurde (`apps/Photos/src/links.tsx`).
+
 ## 2026-12-20 · Photos: Hinweis zu Links von überall
 
 - Geht ein Foto-Link nur im WLAN, steht jetzt dabei, wo sich das ändern lässt (`apps/Photos/src/links.tsx`).
