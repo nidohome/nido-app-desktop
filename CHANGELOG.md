@@ -4,6 +4,11 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-20 · Photos: Links für Leute ohne Konto
+
+- Aus der Auswahl und aus einem eigenen Album lässt sich ein Link erstellen, mit Passwort, Ablauf und Download-Schalter.
+  Unter Alben → Geteilte Links stehen alle, dort lassen sie sich kopieren und löschen (`apps/Photos/src/links.tsx`).
+
 ## 2026-12-20 · Photos: Umzug aus Google Fotos
 
 - Unter *Alben* → *Aus Google Fotos* ZIP-Dateien aus dem Google-Export hochladen oder, als Admin, einen Ordner auf dem Server wählen. ZIP-Dateien lassen sich auch ins Fenster ziehen (`apps/Photos/src/import.tsx`).
