@@ -4,6 +4,10 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-20 · Photos: Hinweis zu Links von überall
+
+- Geht ein Foto-Link nur im WLAN, steht jetzt dabei, wo sich das ändern lässt (`apps/Photos/src/links.tsx`).
+
 ## 2026-12-20 · Photos: Links für Leute ohne Konto
 
 - Aus der Auswahl und aus einem eigenen Album lässt sich ein Link erstellen, mit Passwort, Ablauf und Download-Schalter.

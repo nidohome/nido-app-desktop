@@ -16,7 +16,7 @@ export function LinkSheet({ album, ids, name: first, onClose }: { album?: Album;
   if (link) return <Sheet title="Link ist fertig" onClose={onClose}><div className="stack">
     <input className="input" readOnly value={link.url} aria-label="Link" onFocus={(e) => e.target.select()} /><button className="btn primary" onClick={() => copy(link.url)}><Copy size={17} />Kopieren</button>
     {link.password && <p className="small dim">Schick das Passwort am besten auf einem anderen Weg als den Link.</p>}
-    {link.local && <p className="small dim">Dieser Link geht nur in deinem WLAN. Von außen ist dein Server nicht öffentlich erreichbar.</p>}</div></Sheet>;
+    {link.local && <p className="small dim">Dieser Link geht nur in deinem WLAN. Für überall schaltet ein Admin in der Verwaltung unter „Von unterwegs“ die Foto-Links frei.</p>}</div></Sheet>;
   return <Sheet title="Link erstellen" onClose={onClose}><div className="stack">
     <p className="dim">{album ? 'Wer den Link hat, sieht dieses Album ohne Konto, auch Fotos, die später dazukommen. Fotos von anderen im Album bleiben außen vor.' : 'Wer den Link hat, sieht diese Fotos ohne Konto, aber sonst nichts.'}</p>
     <Field label="Name" hint="Den sehen deine Gäste."><input className="input" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} /></Field>
