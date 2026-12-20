@@ -4,6 +4,11 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-20 · Photos: Umzug aus Google Fotos
+
+- Unter *Alben* → *Aus Google Fotos* ZIP-Dateien aus dem Google-Export hochladen oder, als Admin, einen Ordner auf dem Server wählen. ZIP-Dateien lassen sich auch ins Fenster ziehen (`apps/Photos/src/import.tsx`).
+- Fotos zeigen ihre Beschreibung unter *Angaben* (`apps/Photos/src/main.tsx`).
+
 ## 2026-12-19 · Android ausgezogen
 
 - Die Android-Projekte von `Nido` und `Control` und der Tablet-Installer liegen jetzt in `nido-app-android`. Hier bleiben Desktop und Browser.
