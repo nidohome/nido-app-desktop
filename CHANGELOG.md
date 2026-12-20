@@ -4,6 +4,10 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-20 · Gemeinsame Pakete
+
+- `packages/` mit nido-server abgeglichen, neu sind die Angaben zum verschlüsselten Foto-Backup (`packages/shared/src/index.ts`).
+
 ## 2026-12-20 · Photos: Live-Album
 
 - „Auf Fernseher zeigen“ bei jedem geteilten Link, mit Code für den Fernseher und QR-Code für Gäste (`apps/Photos/src/links.tsx`).
