@@ -4,6 +4,11 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-21 · Themes
+
+- `packages/` aus nido-server übernommen. Alle Apps laden jetzt das gewählte Theme und tragen ihr Kennzeichen am `<html>`-Element
+  (`data-app="photos"` usw.), damit Themes jede App einzeln gestalten können (`packages/ui/src/theme.ts`).
+
 ## 2026-12-20 · Gemeinsame Pakete
 
 - `packages/` mit nido-server abgeglichen, neu sind die Angaben zum verschlüsselten Foto-Backup (`packages/shared/src/index.ts`).
