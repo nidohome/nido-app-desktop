@@ -4,6 +4,11 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-21 · Frag Nido
+
+- Unter der Begrüßung im Dashboard steht „Frag Nido“, sobald Nido AI eingerichtet ist. Ein Satz genügt, Nido schaltet und schlägt auf Wunsch einen Ablauf vor, den man mit einem Tipp speichert (`apps/Nido/src/server/AskBar.tsx`, `OverviewPage.tsx`).
+- `packages/` ist auf dem Stand von nido-server.
+
 ## 2026-12-21 · Deutsch und Englisch
 
 - Dashboard, Photos, Files, Media und Control gibt es jetzt auch auf Englisch. Jede App hat ihre Sprachdatei `apps/<App>/lang/en.json`, die `src/i18n.ts` vor allem anderen lädt.

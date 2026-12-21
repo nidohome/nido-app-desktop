@@ -1,4 +1,5 @@
 import { t, locale } from '@nido/ui/lang';
+import { AskBar } from '../../server/AskBar';
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Lock, LockOpen, PiggyBank, Plus, Radar, Sparkles } from 'lucide-react';
@@ -65,6 +66,7 @@ export const OverviewPage: React.FC = () => {
           </h1>
           <p className="mt-2 text-[13.5px] text-white/65">{summary.join('  ·  ')}</p>
           <ViewModeToggle className="mt-3 w-fit" />
+          <AskBar />
         </div>
         <div className="nido-moods flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
           {moods.slice(0, 6).map((m) => {
