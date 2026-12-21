@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useState } from 'react';
 import { Bluetooth, X } from 'lucide-react';
 import { looksLikeElk } from '../../services/bleService';
@@ -34,15 +35,14 @@ export const BlePickerOverlay: React.FC = () => {
       <div className="liquid-glass-strong rounded-3xl p-5 w-full max-w-md text-white space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 font-semibold">
-            <Bluetooth className="w-4 h-4 text-sky-300" /> Bluetooth-Gerät wählen
-          </div>
+            <Bluetooth className="w-4 h-4 text-sky-300" />{' '}{t('Bluetooth-Gerät wählen')}</div>
           <button onClick={() => choose('')} className="p-1.5 rounded-xl bg-white/8 hover:bg-white/16">
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="text-[11px] text-white/60">Suche läuft … neue Geräte erscheinen automatisch.</div>
+        <div className="text-[11px] text-white/60">{t('Suche läuft … neue Geräte erscheinen automatisch.')}</div>
         <div className="max-h-72 overflow-y-auto no-scrollbar space-y-1.5">
-          {sorted.length === 0 && <div className="text-xs text-white/50 py-4 text-center">Noch nichts gefunden</div>}
+          {sorted.length === 0 && <div className="text-xs text-white/50 py-4 text-center">{t('Noch nichts gefunden')}</div>}
           {sorted.map((d) => (
             <button
               key={d.deviceId}
@@ -50,19 +50,17 @@ export const BlePickerOverlay: React.FC = () => {
               className="w-full text-left px-3 py-2 rounded-xl bg-white/6 hover:bg-white/14 border border-white/10 text-xs"
             >
               <div className="font-medium flex items-center gap-2">
-                {d.deviceName || 'Unbenanntes Gerät'}
+                {d.deviceName || t('Unbenanntes Gerät')}
                 {looksLikeElk(d.deviceName) && (
                   <span className="px-1.5 py-0.5 rounded-full text-[9px] bg-amber-300/25 text-amber-100">LotusLamp</span>
                 )}
-                {/hue/i.test(d.deviceName) && <span className="px-1.5 py-0.5 rounded-full text-[9px] bg-white/15">Hue</span>}
+                {/hue/i.test(d.deviceName) && <span className="px-1.5 py-0.5 rounded-full text-[9px] bg-white/15">{t('Hue')}</span>}
               </div>
               <div className="text-[10px] text-white/40 truncate">{d.deviceId}</div>
             </button>
           ))}
         </div>
-        <button onClick={() => choose('')} className="w-full py-2 rounded-xl bg-white/8 hover:bg-white/14 text-xs">
-          Abbrechen
-        </button>
+        <button onClick={() => choose('')} className="w-full py-2 rounded-xl bg-white/8 hover:bg-white/14 text-xs">{t('Abbrechen')}</button>
       </div>
     </div>
   );

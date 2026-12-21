@@ -8,6 +8,7 @@
  * die das Hue-Bluetooth-Protokoll nachgebaut haben, nicht aus einer offiziellen Doku von Signify.
  * An/Aus und Helligkeit sind gut belegt, Farbe ist weniger sicher.
  */
+import { t } from '@nido/ui/lang';
 import type { BluetoothDeviceConfig } from '../types/os';
 
 // ---- Minimale Typen für Web Bluetooth (TypeScript bringt sie nicht mit) ------------
@@ -106,8 +107,8 @@ export interface BleState {
 
 /** Payload-Text eigener Geräte in Bytes: „hex:01ff“ oder „0x01“ → Bytes, sonst als Text (UTF-8) */
 export function payloadToBytes(payload: string): Uint8Array {
-  const t = payload.trim();
-  const hex = t.startsWith('hex:') ? t.slice(4) : /^0x[0-9a-f]+$/i.test(t) ? t.slice(2) : null;
+  const it = payload.trim();
+  const hex = it.startsWith('hex:') ? it.slice(4) : /^0x[0-9a-f]+$/i.test(it) ? it.slice(2) : null;
   if (hex !== null) {
     const clean = hex.replace(/[\s:]/g, '');
     if (clean.length % 2 === 0 && /^[0-9a-f]*$/i.test(clean)) {
@@ -116,7 +117,7 @@ export function payloadToBytes(payload: string): Uint8Array {
       return out;
     }
   }
-  return new TextEncoder().encode(t);
+  return new TextEncoder().encode(it);
 }
 
 export function bytesToHex(bytes: Uint8Array): string {
@@ -135,7 +136,7 @@ export const ELK_BLE = {
 
 export type ElkModel = 'bledom' | 'bledob' | 'bleddm' | 'lampl' | 'melk' | 'ledble';
 
-const ELK_PREFIXES = ['ELK-', 'MELK', 'LEDBLE', 'LED-', 'XSL-', 'ELK_', 'LEDNET', 'BLEDOM', 'Triones', 'QHM-', 'LotusLamp', 'Lotus'];
+const ELK_PREFIXES = ['ELK-', 'MELK', 'LEDBLE', 'LED-', 'XSL-', 'ELK_', 'LEDNET', 'BLEDOM', t('Triones'), 'QHM-', 'LotusLamp', t('Lotus')];
 
 /** Sieht der Bluetooth-Name nach LotusLamp/ELK aus? */
 export function looksLikeElk(name: string | undefined): boolean {
@@ -158,7 +159,7 @@ export const ELK_MODEL_LABEL: Record<ElkModel, string> = {
   bledom: 'ELK-BLEDOM (LED-Streifen)',
   bledob: 'ELK-BLEDOB',
   bleddm: 'ELK-BLEDDM',
-  lampl: 'ELK-LAMPL / Lotus Lamp X',
+  lampl: t('ELK-LAMPL / Lotus Lamp X'),
   melk: 'MELK',
   ledble: 'LEDBLE'
 };
@@ -171,10 +172,10 @@ function hexToRgb(hex: string): [number, number, number] {
 
 function kelvinToRgb(k: number): [number, number, number] {
   // Näherung nach Tanner Helland
-  const t = k / 100;
-  const r = t <= 66 ? 255 : 329.7 * Math.pow(t - 60, -0.1332);
-  const g = t <= 66 ? 99.47 * Math.log(t) - 161.12 : 288.12 * Math.pow(t - 60, -0.0755);
-  const b = t >= 66 ? 255 : t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04;
+  const it = k / 100;
+  const r = it <= 66 ? 255 : 329.7 * Math.pow(it - 60, -0.1332);
+  const g = it <= 66 ? 99.47 * Math.log(it) - 161.12 : 288.12 * Math.pow(it - 60, -0.0755);
+  const b = it >= 66 ? 255 : it <= 19 ? 0 : 138.52 * Math.log(it - 10) - 305.04;
   const c = (x: number) => Math.max(0, Math.min(255, Math.round(x)));
   return [c(r), c(g), c(b)];
 }
@@ -208,27 +209,27 @@ export function planElkWrites(model: ElkModel, state: BleState): BleWrite[] {
         ? [126, 0, 1, i, 255, 0, 255, 0, 239]
         : [126, 4, 1, i, 255, 0, 255, 0, 239];
 
-  if (!state.isOn) return [w(OFF[model], 'Ausschalten')];
+  if (!state.isOn) return [w(OFF[model], t('Ausschalten'))];
   const out: BleWrite[] = [];
   if (model === 'melk') {
-    out.push(w([126, 7, 131], 'Anmelden'), w([126, 4, 4], 'Anmelden'));
+    out.push(w([126, 7, 131], t('Anmelden')), w([126, 4, 4], t('Anmelden')));
   }
   const c = state.changed;
-  if (c.isOn !== undefined || out.length) out.push(w(ON[model], 'Einschalten'));
+  if (c.isOn !== undefined || out.length) out.push(w(ON[model], t('Einschalten')));
   if (c.color) {
     const [r, g, b] = hexToRgb(c.color);
-    out.push(w(color(r, g, b), 'Farbe'));
+    out.push(w(color(r, g, b), t('Farbe')));
   } else if (c.colorTemp) {
     if (model === 'bledom') {
       const warm = Math.round(Math.max(0, Math.min(1, (6500 - c.colorTemp) / 4300)) * 100);
-      out.push(w([126, 0, 5, 2, warm, 100 - warm, 0, 0, 239], 'Farbtemperatur'));
+      out.push(w([126, 0, 5, 2, warm, 100 - warm, 0, 0, 239], t('Farbtemperatur')));
     } else {
       const [r, g, b] = kelvinToRgb(c.colorTemp);
-      out.push(w(color(r, g, b), 'Farbtemperatur'));
+      out.push(w(color(r, g, b), t('Farbtemperatur')));
     }
   }
-  if (c.brightness !== undefined) out.push(w(bri(Math.max(1, Math.min(100, Math.round(c.brightness)))), 'Helligkeit'));
-  if (!out.length) out.push(w(ON[model], 'Einschalten'));
+  if (c.brightness !== undefined) out.push(w(bri(Math.max(1, Math.min(100, Math.round(c.brightness)))), t('Helligkeit')));
+  if (!out.length) out.push(w(ON[model], t('Einschalten')));
   return out;
 }
 
@@ -242,12 +243,12 @@ export function planBleWrites(config: BluetoothDeviceConfig, state: BleState): B
     const writes: BleWrite[] = [];
     const svc = HUE_BLE.lightService;
     if (!state.isOn) {
-      return [{ service: svc, characteristic: HUE_BLE.power, bytes: new Uint8Array([0]), label: 'Ausschalten' }];
+      return [{ service: svc, characteristic: HUE_BLE.power, bytes: new Uint8Array([0]), label: t('Ausschalten') }];
     }
-    writes.push({ service: svc, characteristic: HUE_BLE.power, bytes: new Uint8Array([1]), label: 'Einschalten' });
+    writes.push({ service: svc, characteristic: HUE_BLE.power, bytes: new Uint8Array([1]), label: t('Einschalten') });
     if (c.brightness !== undefined) {
       const level = Math.max(1, Math.min(254, Math.round((c.brightness / 100) * 254)));
-      writes.push({ service: svc, characteristic: HUE_BLE.brightness, bytes: new Uint8Array([level]), label: 'Helligkeit' });
+      writes.push({ service: svc, characteristic: HUE_BLE.brightness, bytes: new Uint8Array([level]), label: t('Helligkeit') });
     }
     if (c.color) {
       const { x, y } = hexToXy(c.color);
@@ -257,7 +258,7 @@ export function planBleWrites(config: BluetoothDeviceConfig, state: BleState): B
         service: svc,
         characteristic: HUE_BLE.color,
         bytes: new Uint8Array([xi & 0xff, xi >> 8, yi & 0xff, yi >> 8]),
-        label: 'Farbe'
+        label: t('Farbe')
       });
     } else if (c.colorTemp) {
       const mired = Math.max(153, Math.min(500, Math.round(1000000 / c.colorTemp)));
@@ -265,7 +266,7 @@ export function planBleWrites(config: BluetoothDeviceConfig, state: BleState): B
         service: svc,
         characteristic: HUE_BLE.temperature,
         bytes: new Uint8Array([mired & 0xff, mired >> 8, 0x01]),
-        label: 'Farbtemperatur'
+        label: t('Farbtemperatur')
       });
     }
     return writes;
@@ -273,7 +274,7 @@ export function planBleWrites(config: BluetoothDeviceConfig, state: BleState): B
 
   // Eigenes Gerät: eine Characteristic, Payload für an bzw. aus
   if (!config.serviceUuid || !config.characteristicUuid) {
-    return { error: 'Service- und Characteristic-UUID fehlen in der Bluetooth-Einrichtung' };
+    return { error: t('Service- und Characteristic-UUID fehlen in der Bluetooth-Einrichtung') };
   }
   const payload = state.isOn ? config.onPayload || 'hex:01' : config.offPayload || 'hex:00';
   return [
@@ -281,7 +282,7 @@ export function planBleWrites(config: BluetoothDeviceConfig, state: BleState): B
       service: config.serviceUuid.toLowerCase(),
       characteristic: config.characteristicUuid.toLowerCase(),
       bytes: payloadToBytes(payload),
-      label: state.isOn ? 'Einschalten' : 'Ausschalten'
+      label: state.isOn ? t('Einschalten') : t('Ausschalten')
     }
   ];
 }
@@ -295,15 +296,15 @@ function errorText(err: unknown): string {
   const e = err as { name?: string; message?: string };
   switch (e?.name) {
     case 'NotFoundError':
-      return 'Keine Lampe ausgewählt';
+      return t('Keine Lampe ausgewählt');
     case 'SecurityError':
-      return 'Bluetooth ist hier nicht erlaubt (nur über https/localhost bzw. nach einem Klick)';
+      return t('Bluetooth ist hier nicht erlaubt (nur über https/localhost bzw. nach einem Klick)');
     case 'NetworkError':
-      return 'Verbindung zur Lampe fehlgeschlagen – in Reichweite? Hue-App am Handy geschlossen?';
+      return t('Verbindung zur Lampe fehlgeschlagen – in Reichweite? Hue-App am Handy geschlossen?');
     case 'NotSupportedError':
-      return 'Das Gerät kennt diesen Befehl nicht';
+      return t('Das Gerät kennt diesen Befehl nicht');
     case 'NotAllowedError':
-      return 'Bluetooth-Zugriff wurde nicht erlaubt';
+      return t('Bluetooth-Zugriff wurde nicht erlaubt');
     default:
       return e?.message || 'Bluetooth-Fehler';
   }
@@ -311,14 +312,14 @@ function errorText(err: unknown): string {
 
 function withTimeout<T>(p: Promise<T>, ms: number, message: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error(message)), ms);
+    const it = setTimeout(() => reject(new Error(message)), ms);
     p.then(
       (v) => {
-        clearTimeout(t);
+        clearTimeout(it);
         resolve(v);
       },
       (err) => {
-        clearTimeout(t);
+        clearTimeout(it);
         reject(err);
       }
     );
@@ -331,18 +332,18 @@ function withTimeout<T>(p: Promise<T>, ms: number, message: string): Promise<T> 
  */
 export async function pickBleDevice(hueOnly: boolean): Promise<{ ok: true; id: string; name: string } | { ok: false; error: string }> {
   const bt = webBluetooth();
-  if (!bt) return { ok: false, error: 'Dieser Browser kann kein Bluetooth – bitte Chrome/Edge oder die Desktop-App nutzen' };
+  if (!bt) return { ok: false, error: t('Dieser Browser kann kein Bluetooth – bitte Chrome/Edge oder die Desktop-App nutzen') };
   try {
     const device = await bt.requestDevice(
       hueOnly
         ? {
-            filters: [{ services: [HUE_BLE.advertisedService] }, { namePrefix: 'Hue' }],
+            filters: [{ services: [HUE_BLE.advertisedService] }, { namePrefix: t('Hue') }],
             optionalServices: [HUE_BLE.lightService, ELK_BLE.service, ELK_BLE.altService]
           }
         : { acceptAllDevices: true, optionalServices: [HUE_BLE.lightService, ELK_BLE.service, ELK_BLE.altService] }
     );
     knownDevices.set(device.id, device);
-    return { ok: true, id: device.id, name: device.name || 'Bluetooth-Gerät' };
+    return { ok: true, id: device.id, name: device.name || t('Bluetooth-Gerät') };
   } catch (err) {
     return { ok: false, error: errorText(err) };
   }
@@ -352,7 +353,7 @@ async function findDevice(id: string, services: string[]): Promise<BleDevice> {
   const cached = knownDevices.get(id);
   if (cached) return cached;
   const bt = webBluetooth();
-  if (!bt) throw new Error('Kein Web Bluetooth verfügbar');
+  if (!bt) throw new Error(t('Kein Web Bluetooth verfügbar'));
   // Chrome/Electron können früher erlaubte Geräte ohne neue Auswahl zurückgeben
   if (bt.getDevices) {
     try {
@@ -375,9 +376,9 @@ async function findDevice(id: string, services: string[]): Promise<BleDevice> {
 }
 
 async function ensureConnected(device: BleDevice): Promise<BleGattServer> {
-  if (!device.gatt) throw new Error('Gerät unterstützt kein GATT');
+  if (!device.gatt) throw new Error(t('Gerät unterstützt kein GATT'));
   if (device.gatt.connected) return device.gatt;
-  return withTimeout(device.gatt.connect(), 12000, 'Lampe antwortet nicht (Zeitüberschreitung beim Verbinden)');
+  return withTimeout(device.gatt.connect(), 12000, t('Lampe antwortet nicht (Zeitüberschreitung beim Verbinden)'));
 }
 
 async function writeViaWebBluetooth(deviceId: string, writes: BleWrite[]): Promise<{ ok: boolean; error?: string }> {
@@ -499,7 +500,7 @@ async function sendBleDeviceStateNow(
   }
 
   if (!isWebBluetoothAvailable()) {
-    return { ok: false, error: 'Bluetooth geht hier nicht – bitte Chrome/Edge, die Desktop-App oder Android nutzen' };
+    return { ok: false, error: t('Bluetooth geht hier nicht – bitte Chrome/Edge, die Desktop-App oder Android nutzen') };
   }
   return writeViaWebBluetooth(config.deviceId, plan);
 }

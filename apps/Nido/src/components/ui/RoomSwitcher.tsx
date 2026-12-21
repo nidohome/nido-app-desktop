@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Plus, Star, LayoutGrid } from 'lucide-react';
@@ -10,8 +11,8 @@ export const RoomSwitcher: React.FC<{ layoutId?: string; size?: 'md' | 'lg' }> =
   const { rooms, devices, selectedRoomId, setSelectedRoomId } = useOSStore();
   const [adding, setAdding] = useState(false);
   const items = [
-    { id: 'all', name: 'Alle', icon: LayoutGrid, accent: '#ffb367', count: devices.length },
-    { id: 'fav', name: 'Favoriten', icon: Star, accent: '#ffd25e', count: devices.filter((d) => d.favorite).length },
+    { id: 'all', name: t('Alle'), icon: LayoutGrid, accent: '#ffb367', count: devices.length },
+    { id: 'fav', name: t('Favoriten'), icon: Star, accent: '#ffd25e', count: devices.filter((d) => d.favorite).length },
     ...rooms.map((r, i) => ({
       id: r.id,
       name: r.name,
@@ -56,9 +57,7 @@ export const RoomSwitcher: React.FC<{ layoutId?: string; size?: 'md' | 'lg' }> =
           onClick={() => setAdding(true)}
           className={`shrink-0 rounded-full ${pad} flex items-center gap-1.5 text-white/55 hover:text-white border border-dashed border-white/20 hover:border-white/40 transition`}
         >
-          <Plus className="w-3.5 h-3.5" />
-          Raum
-        </button>
+          <Plus className="w-3.5 h-3.5" />{t('Raum')}</button>
       </div>
       <AnimatePresence>
         {adding && <RoomEditor onClose={() => setAdding(false)} onSaved={(r) => setSelectedRoomId(r.id)} />}

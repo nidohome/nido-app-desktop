@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, Droplets, Gauge, Lightbulb, Network, ShieldCheck, Sparkles, Thermometer, X, Zap } from 'lucide-react';
@@ -128,7 +129,7 @@ export const SimpleHome: React.FC = () => {
   const humSource = inRoom.find((d) => d.humidityPct !== undefined) || devices.find((d) => d.humidityPct !== undefined);
   const indoor = tempSource?.measuredTemp;
   const unlocked = doors.filter((d) => !d.locked).length;
-  const roomName = selectedRoomId === 'all' ? 'Ganzes Haus' : selectedRoomId === 'fav' ? 'Favoriten' : rooms.find((r) => r.id === selectedRoomId)?.name || '';
+  const roomName = selectedRoomId === 'all' ? t('Ganzes Haus') : selectedRoomId === 'fav' ? t('Favoriten') : rooms.find((r) => r.id === selectedRoomId)?.name || '';
   const house = formatWatts(live.houseW);
 
   const setAllLights = (v: number) => {
@@ -159,12 +160,12 @@ export const SimpleHome: React.FC = () => {
         {/* links: Licht-Dial */}
         <div className="flex justify-end">
           <RingDial
-            label="Licht"
+            label={t('Licht')}
             value={avgBri}
             onChange={lights.length ? setAllLights : undefined}
             disabled={!lights.length}
-            display={lights.length ? (lightsOn.length ? `${avgBri}%` : 'Aus') : '—'}
-            sub={lights.length ? `${lightsOn.length}/${lights.length} an · ${roomName}` : 'keine Lampen'}
+            display={lights.length ? (lightsOn.length ? `${avgBri}%` : t('Aus')) : '—'}
+            sub={lights.length ? t('{0}/{1} an · {2}', lightsOn.length, lights.length, roomName) : t('keine Lampen')}
             onCenterClick={lights.length ? () => setAllLights(lightsOn.length ? 0 : 80) : undefined}
             size={228}
           />
@@ -173,14 +174,14 @@ export const SimpleHome: React.FC = () => {
         {/* Mitte: Haus mit Werten + Ring aus Knöpfen */}
         <div className="relative flex flex-col items-center">
           <div className="flex items-end gap-2 lg:gap-4 mb-1">
-            <Orbit icon={Lightbulb} label="Licht" value={`${lightsOn.length} an`} active={lightsOn.length > 0} onClick={() => setAllLights(lightsOn.length ? 0 : 80)} />
+            <Orbit icon={Lightbulb} label={t('Licht')} value={t('{0} an', lightsOn.length)} active={lightsOn.length > 0} onClick={() => setAllLights(lightsOn.length ? 0 : 80)} />
             <div className="-mb-6">
-              <Orbit icon={Sparkles} label="Szenen" value={activeMoodId ? moods.find((m) => m.id === activeMoodId)?.name : undefined} active={!!activeMoodId} color="#b9a4ff" onClick={() => setScenes(true)} />
+              <Orbit icon={Sparkles} label={t('Szenen')} value={activeMoodId ? moods.find((m) => m.id === activeMoodId)?.name : undefined} active={!!activeMoodId} color="#b9a4ff" onClick={() => setScenes(true)} />
             </div>
             <Orbit
               icon={ShieldCheck}
-              label="Sicherheit"
-              value={doors.length ? (unlocked ? `${unlocked} offen` : 'zu') : undefined}
+              label={t('Sicherheit')}
+              value={doors.length ? (unlocked ? t('{0} offen', unlocked) : t('zu')) : undefined}
               active={doors.length > 0 && unlocked === 0}
               color="#6fe6cc"
               onClick={() => navigate('doors')}
@@ -197,20 +198,20 @@ export const SimpleHome: React.FC = () => {
                 <span>{Math.round(humSource?.humidityPct ?? weather.humidity)}%</span>
               </div>
             </div>
-            <div className="text-[max(10px,3.2cqw)] leading-none text-white/60 mt-[1.6cqw]">{indoor !== undefined ? 'innen' : 'draußen'}</div>
+            <div className="text-[max(10px,3.2cqw)] leading-none text-white/60 mt-[1.6cqw]">{indoor !== undefined ? t('innen') : t('draußen')}</div>
             <div className="mt-[2.2cqw] px-[3cqw] py-[1.1cqw] rounded-full bg-black/30 border border-white/10 text-[max(10px,3.3cqw)] leading-none tabular-nums text-white/85 flex items-center gap-[1cqw]">
               <Zap className="w-[3.6cqw] h-[3.6cqw] shrink-0 text-accent" />
-              {live.grid.connected || live.houseW > 0 ? `${house.value} ${house.unit} · ${formatEuro(live.euroPerHour)}/h` : 'Kein Stromzähler'}
+              {live.grid.connected || live.houseW > 0 ? `${house.value} ${house.unit} · ${formatEuro(live.euroPerHour)}/h` : t('Kein Stromzähler')}
             </div>
           </NeonHouse>
           <div className="flex items-start gap-2 lg:gap-4 -mt-1">
-            <Orbit icon={Camera} label="Kamera" value={ring.connected ? 'Ring' : 'nicht verbunden'} active={ring.connected} color="#ff7f5c" onClick={() => navigate('doors')} />
+            <Orbit icon={Camera} label={t('Kamera')} value={ring.connected ? t('Ring') : t('nicht verbunden')} active={ring.connected} color="#ff7f5c" onClick={() => navigate('doors')} />
             <div className="mt-4">
-              <Orbit icon={Gauge} label="Energie" value={live.costs.costDay !== null ? formatEuro(live.costs.costDay) : undefined} active={live.grid.connected} onClick={() => navigate('energy')} />
+              <Orbit icon={Gauge} label={t('Energie')} value={live.costs.costDay !== null ? formatEuro(live.costs.costDay) : undefined} active={live.grid.connected} onClick={() => navigate('energy')} />
             </div>
             <Orbit
               icon={Network}
-              label="Netzwerk"
+              label={t('Netzwerk')}
               value={netStats.online ? `${netStats.downMbps < 10 ? netStats.downMbps.toFixed(1) : Math.round(netStats.downMbps)} Mbit/s` : 'offline'}
               active={netStats.online}
               color="#b9a4ff"
@@ -223,7 +224,7 @@ export const SimpleHome: React.FC = () => {
         <div className="flex justify-start">
           {heater ? (
             <RingDial
-              label="Heizung"
+              label={t('Heizung')}
               value={heater.targetTemp}
               min={5}
               max={30}
@@ -232,15 +233,15 @@ export const SimpleHome: React.FC = () => {
               color2="#ff5f3e"
               onChange={(v) => setDeviceTemp(heater.id, v)}
               display={`${heater.targetTemp.toFixed(1).replace('.', ',')}°`}
-              sub={heater.measuredTemp !== undefined ? `jetzt ${heater.measuredTemp.toFixed(1).replace('.', ',')}°` : heater.name}
+              sub={heater.measuredTemp !== undefined ? t('jetzt {0}°', heater.measuredTemp.toFixed(1).replace('.', ',')) : heater.name}
               size={228}
             />
           ) : (
             <RingDial
-              label="Strom jetzt"
+              label={t('Strom jetzt')}
               value={Math.min(100, (live.houseW / 3000) * 100)}
               display={live.grid.connected || live.houseW > 0 ? house.value : '—'}
-              sub={live.grid.connected || live.houseW > 0 ? house.unit : 'nicht verbunden'}
+              sub={live.grid.connected || live.houseW > 0 ? house.unit : t('nicht verbunden')}
               color="#ffd25e"
               color2="#ffb367"
               onCenterClick={() => navigate('energy')}
@@ -263,13 +264,13 @@ export const SimpleHome: React.FC = () => {
               className="liquid-glass-strong rounded-[32px] p-5 w-full max-w-xl"
             >
               <div className="flex items-center justify-between mb-3">
-                <div className="font-display text-3xl">Szenen</div>
-                <button onClick={() => setScenes(false)} className="glass-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="Schließen">
+                <div className="font-display text-3xl">{t('Szenen')}</div>
+                <button onClick={() => setScenes(false)} className="glass-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label={t('Schließen')}>
                   <X className="w-4 h-4" />
                 </button>
               </div>
               {moods.length === 0 ? (
-                <div className="text-sm text-white/55">Noch keine Szenen. In der erweiterten Ansicht unter „Szene“ anlegen.</div>
+                <div className="text-sm text-white/55">{t('Noch keine Szenen. In der erweiterten Ansicht unter „Szene“ anlegen.')}</div>
               ) : (
                 <div className="grid grid-cols-3 gap-2.5">
                   {moods.map((m) => {

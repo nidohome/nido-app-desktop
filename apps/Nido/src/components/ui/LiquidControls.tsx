@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -20,7 +21,7 @@ export function LiquidSelect<T extends string = string>({
   value,
   options,
   onChange,
-  placeholder = 'Auswählen',
+  placeholder = t('Auswählen'),
   className = ''
 }: LiquidSelectProps<T>) {
   const [open, setOpen] = useState(false);

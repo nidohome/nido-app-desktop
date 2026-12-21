@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bluetooth, Check, Cpu, Loader2, Network, Plus, Radar, Sparkles, Wifi, X, Zap } from 'lucide-react';
@@ -85,7 +86,7 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
       setBleScanning(true);
       const res = await scanBleNearby(6500);
       setBleScanning(false);
-      if (!res.ok) setBleMsg(res.error || 'Suche fehlgeschlagen');
+      if (!res.ok) setBleMsg(res.error || t('Suche fehlgeschlagen'));
       setBle(
         res.devices
           .filter((d) => d.name)
@@ -94,7 +95,7 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
       return;
     }
     if (!webBle) {
-      setBleMsg('Dieser Browser kann kein Bluetooth. In der Desktop-App (EXE), Chrome/Edge oder auf Android geht es.');
+      setBleMsg(t('Dieser Browser kann kein Bluetooth. In der Desktop-App (EXE), Chrome/Edge oder auf Android geht es.'));
       return;
     }
     // PC: Auswahl-Fenster (in der EXE zeigt die App die Liste live an)
@@ -143,7 +144,7 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
       baseDevice({
         name: looksLikeElk(d.name) ? `LotusLamp ${d.name.replace(/^ELK-|^MELK-?/i, '')}`.trim() : d.name,
         category: 'light',
-        brand: hue ? 'Philips Hue' : looksLikeElk(d.name) ? 'LotusLamp' : 'Bluetooth',
+        brand: hue ? t('Philips Hue') : looksLikeElk(d.name) ? 'LotusLamp' : t('Bluetooth'),
         protocol: 'bluetooth',
         bluetoothConfig: { deviceId: d.id, deviceName: d.name, profile: hue ? 'hue' : 'elk', model: hue ? undefined : model }
       })
@@ -152,16 +153,16 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
   };
 
   const testBle = async (d: BleFound) => {
-    setTestState((t) => ({ ...t, [d.id]: 'läuft …' }));
+    setTestState((it) => ({ ...it, [d.id]: t('läuft …') }));
     const cfg = { deviceId: d.id, deviceName: d.name, profile: 'elk' as const, model: detectElkModel(d.name) };
     const w = androidBleWriter();
     const on = await sendBleDeviceState(cfg, { isOn: true, changed: { isOn: true, color: '#ff8a3d' } }, w);
-    if (!on.ok) return setTestState((t) => ({ ...t, [d.id]: on.error || 'Fehler' }));
+    if (!on.ok) return setTestState((it) => ({ ...it, [d.id]: on.error || t('Fehler') }));
     await new Promise((r) => setTimeout(r, 900));
     await sendBleDeviceState(cfg, { isOn: true, changed: { color: '#6cc8ff' } }, w);
     await new Promise((r) => setTimeout(r, 900));
     await sendBleDeviceState(cfg, { isOn: false, changed: { isOn: false } }, w);
-    setTestState((t) => ({ ...t, [d.id]: 'Hat geblinkt? Dann hinzufügen.' }));
+    setTestState((it) => ({ ...it, [d.id]: t('Hat geblinkt? Dann hinzufügen.') }));
   };
 
   const points = useMemo(
@@ -187,34 +188,32 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
         >
           <div className="flex items-center justify-between px-6 pt-5">
             <div>
-              <div className="label-caps">Geräte koppeln</div>
-              <div className="font-display text-[34px] leading-none mt-1">Was ist in der Nähe?</div>
+              <div className="label-caps">{t('Geräte koppeln')}</div>
+              <div className="font-display text-[34px] leading-none mt-1">{t('Was ist in der Nähe?')}</div>
             </div>
-            <button onClick={onClose} className="glass-btn w-10 h-10 rounded-full flex items-center justify-center" aria-label="Schließen">
+            <button onClick={onClose} className="glass-btn w-10 h-10 rounded-full flex items-center justify-center" aria-label={t('Schließen')}>
               <X className="w-4 h-4" />
             </button>
           </div>
 
           <div className="px-6 mt-4 flex flex-wrap items-center gap-2">
             {([
-              { id: 'all', label: 'WLAN & Netzwerk', icon: Wifi },
-              { id: 'ble', label: 'Bluetooth', icon: Bluetooth },
-              { id: 'matter', label: 'Matter', icon: Cpu }
-            ] as const).map((t) => (
-              <button key={t.id} onClick={() => setTab(t.id)} className="glass-btn rounded-full px-4 py-2 text-[12.5px] flex items-center gap-1.5" data-active={tab === t.id}>
-                <t.icon className="w-4 h-4" /> {t.label}
+              { id: 'all', label: t('WLAN & Netzwerk'), icon: Wifi },
+              { id: 'ble', label: t('Bluetooth'), icon: Bluetooth },
+              { id: 'matter', label: t('Matter'), icon: Cpu }
+            ] as const).map((it) => (
+              <button key={it.id} onClick={() => setTab(it.id)} className="glass-btn rounded-full px-4 py-2 text-[12.5px] flex items-center gap-1.5" data-active={tab === it.id}>
+                <it.icon className="w-4 h-4" /> {it.label}
               </button>
             ))}
             <div className="flex-1" />
-            <span className="text-[11.5px] text-white/50">In Raum:</span>
+            <span className="text-[11.5px] text-white/50">{t('In Raum:')}</span>
             <select
               value={roomId}
               onChange={(e) => setRoomId(e.target.value)}
               className="h-9 rounded-full bg-white/[0.08] border border-white/15 px-3 text-[12.5px] outline-none"
             >
-              <option value="" className="bg-[#15161b]">
-                Ohne Raum
-              </option>
+              <option value="" className="bg-[#15161b]">{t('Ohne Raum')}</option>
               {rooms.map((r) => (
                 <option key={r.id} value={r.id} className="bg-[#15161b]">
                   {r.name}
@@ -227,8 +226,8 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
             <div className="flex md:flex-col items-center gap-4">
               <RadarView scanning={scanning} points={points} />
               <div className="text-center text-[12px] text-white/55 max-w-[230px]">
-                {scanning ? 'Suche läuft …' : `${points.length} ${points.length === 1 ? 'Gerät' : 'Geräte'} gefunden`}
-                {settings.demoMode && <div className="text-amber-200/80 mt-1">Demo-Modus: Befehle werden nur simuliert</div>}
+                {scanning ? t('Suche läuft …') : `${points.length} ${points.length === 1 ? t('Gerät') : t('Geräte')} gefunden`}
+                {settings.demoMode && <div className="text-amber-200/80 mt-1">{t('Demo-Modus: Befehle werden nur simuliert')}</div>}
               </div>
             </div>
 
@@ -237,18 +236,14 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                 {tab === 'all' && (
                   <motion.div key="all" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="text-[12.5px] text-white/60">Shelly, Hue-Bridge, WiZ, Govee, Tapo, Nanoleaf, Fernseher, Matter-Geräte im WLAN …</div>
+                      <div className="text-[12.5px] text-white/60">{t('Shelly, Hue-Bridge, WiZ, Govee, Tapo, Nanoleaf, Fernseher, Matter-Geräte im WLAN …')}</div>
                       <button onClick={() => runLiveDiscovery()} className="glass-btn rounded-full px-3 py-1.5 text-[11.5px] flex items-center gap-1.5">
-                        {scanningHardware ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Radar className="w-3.5 h-3.5" />} Neu suchen
-                      </button>
+                        {scanningHardware ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Radar className="w-3.5 h-3.5" />}{' '}{t('Neu suchen')}</button>
                     </div>
                     {discoveredHardware.filter((d) => d.source !== 'ble').length === 0 && !scanningHardware && (
-                      <div className="rounded-[22px] border border-dashed border-white/15 p-5 text-[12.5px] text-white/55">
-                        Nichts im Netzwerk gefunden.{' '}
-                        {getPlatform() === 'web'
+                      <div className="rounded-[22px] border border-dashed border-white/15 p-5 text-[12.5px] text-white/55">{t('Nichts im Netzwerk gefunden.{0} {1}', ' ', getPlatform() === 'web'
                           ? 'Im Browser darf die App das Netzwerk nicht durchsuchen – in der Desktop-App (EXE) oder auf Android geht es.'
-                          : 'Ist das Gerät im selben WLAN und eingeschaltet?'}
-                      </div>
+                          : 'Ist das Gerät im selben WLAN und eingeschaltet?')}</div>
                     )}
                     {discoveredHardware
                       .filter((d) => d.source !== 'ble')
@@ -263,7 +258,7 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                               <div className="text-[13.5px] font-semibold truncate">{d.name}</div>
                               <div className="text-[11px] text-white/50 truncate">
                                 {d.brand} · {d.model} · {d.ip} · {d.source.toUpperCase()}
-                                {d.matterReady ? ' · Matter' : ''}
+                                {d.matterReady ? t(' · Matter') : ''}
                               </div>
                             </div>
                             <button
@@ -272,14 +267,13 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                               className={`rounded-full px-4 py-2 text-[12px] font-semibold flex items-center gap-1.5 ${done ? 'glass-btn text-mint' : 'liquid-btn-primary'}`}
                             >
                               {done ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                              {done ? 'Drin' : 'Hinzufügen'}
+                              {done ? t('Drin') : t('Hinzufügen')}
                             </button>
                           </div>
                         );
                       })}
                     <button onClick={() => setCatalog(true)} className="w-full rounded-[22px] border border-dashed border-white/18 p-3.5 text-[12.5px] text-white/60 hover:text-white flex items-center justify-center gap-2">
-                      <Sparkles className="w-4 h-4" /> Nicht dabei? Marke aus dem Katalog wählen oder per IP/URL einrichten
-                    </button>
+                      <Sparkles className="w-4 h-4" />{' '}{t('Nicht dabei? Marke aus dem Katalog wählen oder per IP/URL einrichten')}</button>
                   </motion.div>
                 )}
 
@@ -288,12 +282,10 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                     <div className="rounded-[22px] bg-white/[0.05] border border-white/10 p-4 flex items-center gap-3">
                       <Zap className="w-5 h-5 text-accent shrink-0" />
                       <div className="text-[12.5px] text-white/70 flex-1">
-                        <b className="text-white">LotusLamp & No-Name-LEDs</b> (ELK-BLEDOM, MELK, LEDBLE …) werden erkannt und direkt gesteuert – ohne die Hersteller-App.
-                        Wichtig: Die LotusLamp-App am Handy vorher schließen, eine Lampe nimmt nur eine Verbindung an.
-                      </div>
+                        <b className="text-white">{t('LotusLamp & No-Name-LEDs')}</b>{' '}{t('(ELK-BLEDOM, MELK, LEDBLE …) werden erkannt und direkt gesteuert – ohne die Hersteller-App. Wichtig: Die LotusLamp-App am Handy vorher schließen, eine Lampe nimmt nur eine Verbindung an.')}</div>
                       <button onClick={scanBle} className="liquid-btn-primary rounded-full px-4 py-2 text-[12px] font-semibold flex items-center gap-1.5 shrink-0">
                         {bleScanning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Bluetooth className="w-3.5 h-3.5" />}
-                        {android ? 'Suchen' : 'Bluetooth-Suche'}
+                        {android ? t('Suchen') : 'Bluetooth-Suche'}
                       </button>
                     </div>
                     {bleMsg && <div className="rounded-2xl px-3 py-2 text-[12px] bg-rose-500/12 border border-rose-300/20 text-rose-100">{bleMsg}</div>}
@@ -307,19 +299,17 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                           </span>
                           <div className="flex-1 min-w-0">
                             <div className="text-[13.5px] font-semibold truncate flex items-center gap-2">
-                              {d.name || 'Unbenannt'}
-                              {elk && <span className="px-1.5 py-0.5 rounded-full text-[9.5px] bg-amber-300/25 text-amber-100">LotusLamp erkannt</span>}
+                              {d.name || t('Unbenannt')}
+                              {elk && <span className="px-1.5 py-0.5 rounded-full text-[9.5px] bg-amber-300/25 text-amber-100">{t('LotusLamp erkannt')}</span>}
                             </div>
                             <div className="text-[11px] text-white/50 truncate">
-                              {elk ? ELK_MODEL_LABEL[detectElkModel(d.name)] : /hue/i.test(d.name) ? 'Philips Hue (Bluetooth)' : 'Unbekanntes Profil – wird als ELK probiert'}
+                              {elk ? ELK_MODEL_LABEL[detectElkModel(d.name)] : /hue/i.test(d.name) ? t('Philips Hue (Bluetooth)') : t('Unbekanntes Profil – wird als ELK probiert')}
                               {d.rssi !== undefined ? ` · ${d.rssi} dBm` : ''}
                               {testState[d.id] ? ` · ${testState[d.id]}` : ''}
                             </div>
                           </div>
                           {!/hue/i.test(d.name) && (
-                            <button onClick={() => testBle(d)} className="glass-btn rounded-full px-3 py-2 text-[12px]">
-                              Blinken
-                            </button>
+                            <button onClick={() => testBle(d)} className="glass-btn rounded-full px-3 py-2 text-[12px]">{t('Blinken')}</button>
                           )}
                           <button
                             disabled={done}
@@ -327,14 +317,14 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                             className={`rounded-full px-4 py-2 text-[12px] font-semibold flex items-center gap-1.5 ${done ? 'glass-btn text-mint' : 'liquid-btn-primary'}`}
                           >
                             {done ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                            {done ? 'Drin' : 'Hinzufügen'}
+                            {done ? t('Drin') : t('Hinzufügen')}
                           </button>
                         </div>
                       );
                     })}
                     {!ble.length && !bleScanning && (
                       <div className="text-[12px] text-white/45 px-1">
-                        {android ? 'Noch nichts gefunden – Lampe einschalten und nah ans Tablet.' : 'Am PC öffnet „Bluetooth-Suche“ eine Liste mit allem, was gerade funkt.'}
+                        {android ? t('Noch nichts gefunden – Lampe einschalten und nah ans Tablet.') : t('Am PC öffnet „Bluetooth-Suche“ eine Liste mit allem, was gerade funkt.')}
                       </div>
                     )}
                   </motion.div>
@@ -342,9 +332,7 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
 
                 {tab === 'matter' && (
                   <motion.div key="matter" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-3">
-                    <div className="text-[12.5px] text-white/60">
-                      Den 11-stelligen Code oder den QR-Text (MT:…) vom Gerät oder der Verpackung eingeben. Gekoppelt wird über den Matter-Controller aus den Einstellungen.
-                    </div>
+                    <div className="text-[12.5px] text-white/60">{t('Den 11-stelligen Code oder den QR-Text (MT:…) vom Gerät oder der Verpackung eingeben. Gekoppelt wird über den Matter-Controller aus den Einstellungen.')}</div>
                     <input
                       value={code}
                       onChange={(e) => setCode(e.target.value)}
@@ -352,17 +340,17 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                       className="w-full h-12 rounded-2xl bg-white/[0.06] border border-white/12 px-4 text-[14px] tracking-wide outline-none focus:border-accent/60"
                     />
                     <div className="grid grid-cols-2 gap-2">
-                      <input value={mName} onChange={(e) => setMName(e.target.value)} placeholder="Name (optional)" className="h-11 rounded-2xl bg-white/[0.06] border border-white/12 px-3.5 text-[13px] outline-none" />
+                      <input value={mName} onChange={(e) => setMName(e.target.value)} placeholder={t('Name (optional)')} className="h-11 rounded-2xl bg-white/[0.06] border border-white/12 px-3.5 text-[13px] outline-none" />
                       <select value={mCat} onChange={(e) => setMCat(e.target.value as DeviceCategory)} className="h-11 rounded-2xl bg-white/[0.06] border border-white/12 px-3 text-[13px] outline-none">
                         {(
                           [
-                            ['light', 'Licht'],
-                            ['plug', 'Steckdose'],
-                            ['switch', 'Schalter'],
-                            ['blinds', 'Rollladen'],
-                            ['heating', 'Heizung'],
-                            ['door', 'Türschloss'],
-                            ['energy', 'Energie']
+                            ['light', t('Licht')],
+                            ['plug', t('Steckdose')],
+                            ['switch', t('Schalter')],
+                            ['blinds', t('Rollladen')],
+                            ['heating', t('Heizung')],
+                            ['door', t('Türschloss')],
+                            ['energy', t('Energie')]
                           ] as const
                         ).map(([v, l]) => (
                           <option key={v} value={v} className="bg-[#15161b]">
@@ -385,8 +373,7 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                       }}
                       className="w-full h-12 liquid-btn-primary rounded-2xl text-[13px] font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
                     >
-                      {mBusy && <Loader2 className="w-4 h-4 animate-spin" />} Mit Matter koppeln
-                    </button>
+                      {mBusy && <Loader2 className="w-4 h-4 animate-spin" />}{' '}{t('Mit Matter koppeln')}</button>
                   </motion.div>
                 )}
               </AnimatePresence>

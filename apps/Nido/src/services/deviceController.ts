@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import { androidBleWriter, httpRequest, sendUdpCommand } from './nativeBridge';
 import { sendBleDeviceState } from './bleService';
 import { updateHueLight } from './hueService';
@@ -28,7 +29,7 @@ function interpolateTemplate(
 
 type CommandResult = { ok: boolean; error?: string };
 
-const NOT_CONFIGURED = 'Keine Steuerung eingerichtet (IP, Token oder URL fehlt)';
+const NOT_CONFIGURED = t('Keine Steuerung eingerichtet (IP, Token oder URL fehlt)');
 
 // Basis-URL einer eigenen HTTP-Brücke (ws://-Adressen gehen vorher an den python-matter-server)
 function matterBase(url?: string): string {
@@ -65,7 +66,7 @@ export async function dispatchDeviceCommand(
 
   if (device.protocol === 'hue') {
     if (!hue.connected || !hue.bridgeIp || !hue.username || !device.hueLightId) {
-      return { ok: false, error: 'Hue Bridge nicht verbunden' };
+      return { ok: false, error: t('Hue Bridge nicht verbunden') };
     }
     return updateHueLight(hue.bridgeIp, hue.username, device.hueLightId, nextState);
   }
@@ -93,7 +94,7 @@ export async function dispatchDeviceCommand(
         timeoutMs: 3000
       });
     }
-    return { ok: false, error: 'Kein Matter-Controller eingestellt' };
+    return { ok: false, error: t('Kein Matter-Controller eingestellt') };
   }
 
   if (device.protocol === 'wiz-udp' && device.ip) {
@@ -165,7 +166,7 @@ export async function dispatchDeviceCommand(
       url: `http://${device.ip}:1925/6/powerstate`,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ powerstate: isOn ? 'On' : 'Standby' }),
+      body: JSON.stringify({ powerstate: isOn ? 'On' : t('Standby') }),
       timeoutMs: 3500
     });
   }
@@ -174,7 +175,7 @@ export async function dispatchDeviceCommand(
     const rawUrl = isOn
       ? device.httpConfig.onUrl || device.httpConfig.toggleUrl || ''
       : device.httpConfig.offUrl || device.httpConfig.toggleUrl || '';
-    if (!rawUrl.trim()) return { ok: false, error: isOn ? 'Keine Einschalt-URL hinterlegt' : 'Keine Ausschalt-URL hinterlegt' };
+    if (!rawUrl.trim()) return { ok: false, error: isOn ? t('Keine Einschalt-URL hinterlegt') : t('Keine Ausschalt-URL hinterlegt') };
     const vars = {
       brightness,
       color,
@@ -194,7 +195,7 @@ export async function dispatchDeviceCommand(
   }
 
   if (device.protocol === 'bluetooth') {
-    if (!device.bluetoothConfig?.deviceId) return { ok: false, error: 'Kein Bluetooth-Gerät gekoppelt' };
+    if (!device.bluetoothConfig?.deviceId) return { ok: false, error: t('Kein Bluetooth-Gerät gekoppelt') };
     return sendBleDeviceState(device.bluetoothConfig, { isOn, changed: nextState }, androidBleWriter());
   }
 
@@ -242,7 +243,7 @@ export async function dispatchDoorCommand(
         timeoutMs: 4000
       });
     }
-    return { ok: false, error: 'Kein Matter-Controller eingestellt' };
+    return { ok: false, error: t('Kein Matter-Controller eingestellt') };
   }
 
   if (door.protocol === 'http') {
@@ -252,7 +253,7 @@ export async function dispatchDoorCommand(
         : action === 'unlock'
           ? door.unlockUrl
           : door.lockUrl;
-    if (!url || !url.trim()) return { ok: false, error: 'Für diese Aktion ist keine URL hinterlegt' };
+    if (!url || !url.trim()) return { ok: false, error: t('Für diese Aktion ist keine URL hinterlegt') };
     return httpRequest({
       url: url.trim(),
       method: door.method || 'POST',
@@ -263,7 +264,7 @@ export async function dispatchDoorCommand(
   if (door.protocol === 'bluetooth') {
     // Früher wurden hier Texte wie „UNLOCK“ an eine unbekannte Characteristic geschickt, das versteht kein Schloss.
     // Echte Bluetooth-Schlösser (Nuki, tedee …) brauchen verschlüsselte, herstellerspezifische Protokolle.
-    return { ok: false, error: 'Bluetooth-Schlösser werden noch nicht unterstützt – bitte Bridge/Matter/WLAN nutzen' };
+    return { ok: false, error: t('Bluetooth-Schlösser werden noch nicht unterstützt – bitte Bridge/Matter/WLAN nutzen') };
   }
 
   // Gerade beim Schloss darf die App nie „offen“ anzeigen, wenn gar kein Befehl rausging.

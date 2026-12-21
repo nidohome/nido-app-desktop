@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Delete, ShieldCheck, X } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -23,7 +24,7 @@ export const PinModal: React.FC<PinModalProps> = ({ expectedPin = '', verify, ti
   const submit = async (pin: string) => {
     if (!pin || busy) return;
     setBusy(true);
-    const msg = verify ? await verify(pin) : pin === expectedPin ? null : 'Die PIN stimmt nicht';
+    const msg = verify ? await verify(pin) : pin === expectedPin ? null : t('Die PIN stimmt nicht');
     setBusy(false);
     if (msg === null) return onSuccess();
     setError(msg);
@@ -66,18 +67,18 @@ export const PinModal: React.FC<PinModalProps> = ({ expectedPin = '', verify, ti
               <ShieldCheck className="w-5 h-5 text-accent shrink-0" />
               <span className="font-semibold text-[15px] truncate">{title}</span>
             </div>
-            <button onClick={onClose} className="w-9 h-9 shrink-0 rounded-full glass-btn flex items-center justify-center" aria-label="Schließen">
+            <button onClick={onClose} className="w-9 h-9 shrink-0 rounded-full glass-btn flex items-center justify-center" aria-label={t('Schließen')}>
               <X className="w-4 h-4" />
             </button>
           </div>
 
           <div className="h-16 flex flex-col items-center justify-center gap-2" aria-live="polite">
             {missing ? (
-              <p className="text-center text-[12.5px] text-white/70">Es gibt noch keine Tür-PIN. Lege sie in den Einstellungen unter „Matter, Hue & PIN“ fest.</p>
+              <p className="text-center text-[12.5px] text-white/70">{t('Es gibt noch keine Tür-PIN. Lege sie in den Einstellungen unter „Matter, Hue & PIN“ fest.')}</p>
             ) : error ? (
               <p className="text-center text-[12.5px] text-rose-200">{error}</p>
             ) : input.length === 0 ? (
-              <p className="text-center text-[12.5px] text-white/55">{hint || 'Deine PIN, bitte'}</p>
+              <p className="text-center text-[12.5px] text-white/55">{hint || t('Deine PIN, bitte')}</p>
             ) : (
               <div className="flex gap-3">
                 {Array.from({ length: input.length }, (_, i) => (
@@ -93,14 +94,14 @@ export const PinModal: React.FC<PinModalProps> = ({ expectedPin = '', verify, ti
                 {d}
               </button>
             ))}
-            <button onClick={() => setInput((p) => p.slice(0, -1))} disabled={missing} className={key} aria-label="Letzte Ziffer löschen">
+            <button onClick={() => setInput((p) => p.slice(0, -1))} disabled={missing} className={key} aria-label={t('Letzte Ziffer löschen')}>
               <Delete className="w-5 h-5 text-white/75" />
             </button>
             <button onClick={() => push('0')} disabled={missing} className={key}>
               0
             </button>
             {verify ? (
-              <button onClick={() => submit(input)} disabled={busy || input.length < 4} className={key} data-active={input.length >= 4} aria-label="Bestätigen">
+              <button onClick={() => submit(input)} disabled={busy || input.length < 4} className={key} data-active={input.length >= 4} aria-label={t('Bestätigen')}>
                 <Check className="w-5 h-5" />
               </button>
             ) : (

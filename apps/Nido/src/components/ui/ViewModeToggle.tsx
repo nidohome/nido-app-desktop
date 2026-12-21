@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { LayoutGrid, Home } from 'lucide-react';
@@ -5,15 +6,15 @@ import { useOSStore } from '../../store/useOSStore';
 import type { ViewMode } from '../../types/os';
 
 const OPTIONS: { value: ViewMode; label: string; icon: React.ElementType }[] = [
-  { value: 'simple', label: 'Einfach', icon: Home },
-  { value: 'advanced', label: 'Erweitert', icon: LayoutGrid }
+  { value: 'simple', label: t('Einfach'), icon: Home },
+  { value: 'advanced', label: t('Erweitert'), icon: LayoutGrid }
 ];
 
 /** Umschalter Einfach / Erweitert direkt auf der Startseite */
 export const ViewModeToggle: React.FC<{ className?: string }> = ({ className = '' }) => {
   const { settings, updateSettings } = useOSStore();
   return (
-    <div className={`nido-view-mode-toggle lg rounded-full p-1 flex items-center gap-0.5 ${className}`} role="tablist" aria-label="Ansicht">
+    <div className={`nido-view-mode-toggle lg rounded-full p-1 flex items-center gap-0.5 ${className}`} role="tablist" aria-label={t('Ansicht')}>
       {OPTIONS.map(({ value, label, icon: Icon }) => {
         const active = settings.viewMode === value;
         return (

@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useMemo, useState } from 'react';
 import { Droplets, MapPin, RefreshCw, Search, Sunrise, Sunset, Wind, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -8,12 +9,12 @@ import { getMoonInfo } from '../../services/moonService';
 import * as weatherService from '../../services/weatherService';
 
 const QUICK_CITIES = [
-  { name: 'Berlin', lat: 52.52, lon: 13.405 },
-  { name: 'München', lat: 48.137, lon: 11.576 },
-  { name: 'Hamburg', lat: 53.551, lon: 9.993 },
-  { name: 'Köln', lat: 50.937, lon: 6.96 },
-  { name: 'Wien', lat: 48.208, lon: 16.373 },
-  { name: 'Zürich', lat: 47.376, lon: 8.541 }
+  { name: t('Berlin'), lat: 52.52, lon: 13.405 },
+  { name: t('München'), lat: 48.137, lon: 11.576 },
+  { name: t('Hamburg'), lat: 53.551, lon: 9.993 },
+  { name: t('Köln'), lat: 50.937, lon: 6.96 },
+  { name: t('Wien'), lat: 48.208, lon: 16.373 },
+  { name: t('Zürich'), lat: 47.376, lon: 8.541 }
 ];
 
 export const WeatherWidget: React.FC = () => {
@@ -65,7 +66,7 @@ export const WeatherWidget: React.FC = () => {
                 >
                   <MapPin className="w-3.5 h-3.5" />
                   <span>{weather.city}</span>
-                  <span className="text-[10px] text-white/45 normal-case">(Stadt ändern)</span>
+                  <span className="text-[10px] text-white/45 normal-case">{t('(Stadt ändern)')}</span>
                 </button>
                 <div className="flex items-center gap-3 mt-1.5">
                   <AnimatedWeatherIcon code={weather.conditionCode} isDay={weather.isDay} className="w-12 h-12" />
@@ -98,7 +99,7 @@ export const WeatherWidget: React.FC = () => {
                   <input
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Stadt suchen..."
+                    placeholder={t('Stadt suchen...')}
                     className="flex-1 rounded-xl bg-black/35 border border-white/15 px-3 py-1.5 text-xs text-white outline-none focus:border-sky-300/60"
                   />
                   <button
@@ -143,19 +144,17 @@ export const WeatherWidget: React.FC = () => {
 
             <div className="grid grid-cols-3 gap-2 mb-3 text-xs">
               <div className="rounded-2xl bg-white/6 px-3 py-2 border border-white/10">
-                <div className="text-white/50 text-[10px]">Gefühlt</div>
+                <div className="text-white/50 text-[10px]">{t('Gefühlt')}</div>
                 <div className="font-semibold mt-0.5 tabular-nums">{weather.feelsLike}°C</div>
               </div>
               <div className="rounded-2xl bg-white/6 px-3 py-2 border border-white/10">
                 <div className="text-white/50 text-[10px] flex items-center gap-1">
-                  <Droplets className="w-3 h-3 text-sky-300" /> Feuchte
-                </div>
+                  <Droplets className="w-3 h-3 text-sky-300" />{' '}{t('Feuchte')}</div>
                 <div className="font-semibold mt-0.5 tabular-nums">{weather.humidity}%</div>
               </div>
               <div className="rounded-2xl bg-white/6 px-3 py-2 border border-white/10">
                 <div className="text-white/50 text-[10px] flex items-center gap-1">
-                  <Wind className="w-3 h-3 text-cyan-300" /> Wind
-                </div>
+                  <Wind className="w-3 h-3 text-cyan-300" />{' '}{t('Wind')}</div>
                 <div className="font-semibold mt-0.5 tabular-nums">{weather.windSpeed} km/h</div>
               </div>
             </div>
@@ -165,7 +164,7 @@ export const WeatherWidget: React.FC = () => {
                 <MoonPhaseDisc phase={moonInfo.phase} size={26} />
                 <div>
                   <div className="font-semibold text-white">{moonInfo.name}</div>
-                  <div className="text-[10px] text-white/55">Mondtag {moonInfo.ageDays} · Beleuchtung {moonInfo.illuminationPct}%</div>
+                  <div className="text-[10px] text-white/55">{t('Mondtag {0} · Beleuchtung {1}%', moonInfo.ageDays, moonInfo.illuminationPct)}</div>
                 </div>
               </div>
             </div>

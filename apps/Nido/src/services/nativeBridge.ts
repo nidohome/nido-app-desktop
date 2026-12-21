@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import type {
   AlexaStatus,
@@ -33,7 +34,7 @@ interface NidoAndroidPlugin {
   }): Promise<{ ok: boolean; message?: string }>;
 }
 
-const AndroidNative = registerPlugin<NidoAndroidPlugin>('Nido');
+const AndroidNative = registerPlugin<NidoAndroidPlugin>(t('Nido'));
 
 export function getPlatform(): PlatformKind {
   if (typeof window !== 'undefined' && window.nidoNative?.isElectron) {
@@ -77,12 +78,12 @@ export async function getWifiStatus(): Promise<WifiStatus> {
     try {
       return await AndroidNative.getWifiStatus();
     } catch {
-      return { connected: navigator.onLine, ssid: 'Android WLAN', signal: 80, state: 'connected' };
+      return { connected: navigator.onLine, ssid: t('Android WLAN'), signal: 80, state: 'connected' };
     }
   }
   return {
     connected: typeof navigator !== 'undefined' ? navigator.onLine : true,
-    ssid: navigator.onLine ? 'Lokales Netzwerk' : '',
+    ssid: navigator.onLine ? t('Lokales Netzwerk') : '',
     signal: navigator.onLine ? 85 : 0,
     state: navigator.onLine ? 'connected' : 'disconnected'
   };
@@ -113,10 +114,10 @@ export async function connectWifi(ssid: string, password?: string): Promise<{ ok
     try {
       return await AndroidNative.connectWifi({ ssid, password });
     } catch (err) {
-      return { ok: false, message: err instanceof Error ? err.message : 'WLAN Fehler' };
+      return { ok: false, message: err instanceof Error ? err.message : t('WLAN Fehler') };
     }
   }
-  return { ok: false, message: 'Im Browser nicht verfügbar' };
+  return { ok: false, message: t('Im Browser nicht verfügbar') };
 }
 
 export async function disconnectWifi(): Promise<boolean> {
@@ -175,9 +176,9 @@ export async function scanBleWeb(): Promise<BluetoothDeviceInfo | null> {
     }
     return {
       id: device.id,
-      name: device.name || 'BLE Gerät',
+      name: device.name || t('BLE Gerät'),
       connected: Boolean(device.gatt?.connected),
-      status: device.gatt?.connected ? 'Verbunden' : 'Gefunden',
+      status: device.gatt?.connected ? t('Verbunden') : t('Gefunden'),
       source: 'ble'
     };
   } catch {
@@ -187,12 +188,12 @@ export async function scanBleWeb(): Promise<BluetoothDeviceInfo | null> {
 
 /** Android: echte Bluetooth-LE-Suche in der Nähe (auch nicht gekoppelte Lampen) */
 export async function scanBleNearby(durationMs = 6000): Promise<{ ok: boolean; devices: Array<{ id: string; name: string; rssi: number }>; error?: string }> {
-  if (getPlatform() !== 'android') return { ok: false, devices: [], error: 'Nur auf Android' };
+  if (getPlatform() !== 'android') return { ok: false, devices: [], error: t('Nur auf Android') };
   try {
     const res = await AndroidNative.scanBleDevices({ durationMs });
     return { ok: true, devices: res.devices || [] };
   } catch (err) {
-    return { ok: false, devices: [], error: err instanceof Error ? err.message : 'Bluetooth-Suche fehlgeschlagen' };
+    return { ok: false, devices: [], error: err instanceof Error ? err.message : t('Bluetooth-Suche fehlgeschlagen') };
   }
 }
 
@@ -222,7 +223,7 @@ export function androidBleWriter():
     try {
       return await AndroidNative.writeBleCharacteristic(opts);
     } catch (err) {
-      return { ok: false, message: err instanceof Error ? err.message : 'BLE Fehler' };
+      return { ok: false, message: err instanceof Error ? err.message : t('BLE Fehler') };
     }
   };
 }
@@ -254,7 +255,7 @@ export async function sendUdpCommand(host: string, port: number, payload: unknow
     return window.nidoNative.sendUdp({ host, port, payload });
   }
   // Nur die Desktop-App kann UDP senden (Browser und Android haben dafür keinen Weg)
-  return { ok: false, error: 'UDP-Steuerung (WiZ, Govee) geht nur in der Desktop-App' };
+  return { ok: false, error: t('UDP-Steuerung (WiZ, Govee) geht nur in der Desktop-App') };
 }
 
 export async function httpRequest(req: {
@@ -281,10 +282,10 @@ export async function httpRequest(req: {
     try {
       data = JSON.parse(text);
     } catch {}
-    return { ok: response.ok, status: response.status, data, error: response.ok ? undefined : `Gerät meldet HTTP ${response.status}` };
+    return { ok: response.ok, status: response.status, data, error: response.ok ? undefined : t('Gerät meldet HTTP {0}', response.status) };
   } catch (err) {
     const aborted = err instanceof Error && err.name === 'AbortError';
-    return { ok: false, status: 0, error: aborted ? 'Zeitüberschreitung – Gerät antwortet nicht' : 'Nicht erreichbar' };
+    return { ok: false, status: 0, error: aborted ? t('Zeitüberschreitung – Gerät antwortet nicht') : t('Nicht erreichbar') };
   } finally {
     clearTimeout(timeout);
   }
@@ -329,7 +330,7 @@ export async function getSystemInfo() {
   }
   return {
     platform: getPlatform(),
-    hostname: 'Tablet',
+    hostname: t('Tablet'),
     uptimeSec: 0,
     width: typeof window !== 'undefined' ? window.innerWidth : 1280,
     height: typeof window !== 'undefined' ? window.innerHeight : 800,
@@ -396,8 +397,8 @@ export async function getAndroidOsStatus(): Promise<{
   return {
     osEnabled: true,
     isDefaultHome: p !== 'web',
-    manufacturer: p === 'macos' ? 'Apple Mac' : p === 'windows' ? 'Windows Desktop' : 'Tablet',
-    model: p === 'web' ? 'Web' : 'Nido Shell'
+    manufacturer: p === 'macos' ? t('Apple Mac') : p === 'windows' ? t('Windows Desktop') : t('Tablet'),
+    model: p === 'web' ? t('Web') : t('Nido Shell')
   };
 }
 
@@ -497,7 +498,7 @@ export async function ringStatus(): Promise<RingStatus> {
   }
 }
 export async function ringLogin(opts: { email?: string; password?: string; code?: string }): Promise<{ ok: boolean; needsCode?: boolean; message?: string; status?: RingStatus }> {
-  if (!window.nidoNative?.ringLogin) return { ok: false, message: 'Ring geht nur in der Desktop-App' };
+  if (!window.nidoNative?.ringLogin) return { ok: false, message: t('Ring geht nur in der Desktop-App') };
   return window.nidoNative.ringLogin(opts);
 }
 export async function ringLogout(): Promise<RingStatus> {
@@ -505,11 +506,11 @@ export async function ringLogout(): Promise<RingStatus> {
   return window.nidoNative.ringLogout();
 }
 export async function ringSnapshot(cameraId: string): Promise<{ ok: boolean; dataUrl?: string; error?: string }> {
-  if (!window.nidoNative?.ringSnapshot) return { ok: false, error: 'Ring geht nur in der Desktop-App' };
+  if (!window.nidoNative?.ringSnapshot) return { ok: false, error: t('Ring geht nur in der Desktop-App') };
   return window.nidoNative.ringSnapshot(cameraId);
 }
 export async function ringLight(cameraId: string, on: boolean): Promise<{ ok: boolean; error?: string }> {
-  if (!window.nidoNative?.ringLight) return { ok: false, error: 'Ring geht nur in der Desktop-App' };
+  if (!window.nidoNative?.ringLight) return { ok: false, error: t('Ring geht nur in der Desktop-App') };
   return window.nidoNative.ringLight(cameraId, on);
 }
 export function onRingEvent(cb: (ev: RingEvent) => void): () => void {

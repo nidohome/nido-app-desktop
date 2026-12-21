@@ -1,3 +1,4 @@
+import { t, locale } from '@nido/ui/lang';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Gauge, Play, RotateCw } from 'lucide-react';
@@ -11,11 +12,11 @@ const fmt = (v: number) => formatNumberDe(v, v < 10 ? 1 : 0);
 
 function ago(ts: number) {
   const min = Math.round((Date.now() - ts) / 60000);
-  if (min < 1) return 'gerade eben';
-  if (min < 60) return `vor ${min} Min.`;
+  if (min < 1) return t('gerade eben');
+  if (min < 60) return t('vor {0} Min.', min);
   const h = Math.round(min / 60);
-  if (h < 24) return `vor ${h} Std.`;
-  return new Date(ts).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  if (h < 24) return t('vor {0} Std.', h);
+  return new Date(ts).toLocaleDateString(locale, { day: '2-digit', month: '2-digit' });
 }
 
 export const InternetCard: React.FC = () => {
@@ -34,16 +35,16 @@ export const InternetCard: React.FC = () => {
 
   const phaseText =
     speedTest.phase === 'ping'
-      ? 'Antwortzeit wird gemessen …'
+      ? t('Antwortzeit wird gemessen …')
       : speedTest.phase === 'down'
-        ? 'Download wird gemessen …'
+        ? t('Download wird gemessen …')
         : speedTest.phase === 'up'
-          ? 'Upload wird gemessen …'
+          ? t('Upload wird gemessen …')
           : speedTest.phase === 'error'
-            ? speedTest.error || 'Test fehlgeschlagen'
+            ? speedTest.error || t('Test fehlgeschlagen')
             : last
-              ? `Zuletzt gemessen ${ago(last.at)}`
-              : 'Noch nicht gemessen';
+              ? t('Zuletzt gemessen {0}', ago(last.at))
+              : t('Noch nicht gemessen');
 
   return (
     <section className="nido-internet-card lg liquid-specular rounded-[30px] p-5">
@@ -65,7 +66,7 @@ export const InternetCard: React.FC = () => {
           className="liquid-btn-primary rounded-full px-4 py-2 text-[13px] font-semibold flex items-center gap-1.5 disabled:opacity-60"
         >
           {running ? <RotateCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
-          {running ? 'Misst …' : last ? 'Neu messen' : 'Jetzt messen'}
+          {running ? t('Misst …') : last ? t('Neu messen') : t('Jetzt messen')}
         </motion.button>
       </div>
 
@@ -105,16 +106,16 @@ export const InternetCard: React.FC = () => {
               <AnimatedNumber value={shown} duration={running ? 0.25 : 0.9} format={fmt} className="font-display text-[40px] leading-none text-white" />
               <span className="text-xs text-white/55">Mbit/s</span>
             </div>
-            <div className="text-[10.5px] text-white/45">{running ? (speedTest.phase === 'up' ? 'Upload' : 'Download') : 'Download'}</div>
+            <div className="text-[10.5px] text-white/45">{running ? (speedTest.phase === 'up' ? t('Upload') : t('Download')) : t('Download')}</div>
           </div>
         </div>
 
         <div className="space-y-3 min-w-0">
           <div className="grid grid-cols-3 gap-2">
             {[
-              { k: 'Download', v: last ? `${fmt(last.down)}` : '—', u: 'Mbit/s' },
-              { k: 'Upload', v: last ? `${fmt(last.up)}` : '—', u: 'Mbit/s' },
-              { k: 'Ping', v: last ? `${last.ping}` : netStats.latencyMs !== null ? `${netStats.latencyMs}` : '—', u: 'ms' }
+              { k: t('Download'), v: last ? `${fmt(last.down)}` : '—', u: 'Mbit/s' },
+              { k: t('Upload'), v: last ? `${fmt(last.up)}` : '—', u: 'Mbit/s' },
+              { k: t('Ping'), v: last ? `${last.ping}` : netStats.latencyMs !== null ? `${netStats.latencyMs}` : '—', u: 'ms' }
             ].map((x) => (
               <div key={x.k} className="rounded-2xl bg-white/[0.05] border border-white/10 px-3 py-2">
                 <div className="label-caps !text-[9px]">{x.k}</div>
@@ -126,7 +127,7 @@ export const InternetCard: React.FC = () => {
           </div>
           <div>
             <div className="flex justify-between text-[11px] text-white/50">
-              <span>Gerade genutzt{netStats.source === 'estimate' ? ' (Schätzung)' : ''}</span>
+              <span>{t('Gerade genutzt')}{netStats.source === 'estimate' ? t(' (Schätzung)') : ''}</span>
               <span className="tabular-nums">
                 ↓ {fmt(netStats.downMbps)} · ↑ {fmt(netStats.upMbps)} Mbit/s
               </span>

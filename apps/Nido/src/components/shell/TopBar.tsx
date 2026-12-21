@@ -1,3 +1,4 @@
+import { t, locale } from '@nido/ui/lang';
 import React, { useEffect, useState } from 'react';
 import { Bluetooth, Mic, Plus, SlidersHorizontal, Wifi, WifiOff } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
@@ -13,8 +14,8 @@ export const TopBar: React.FC = () => {
     return () => clearInterval(id);
   }, []);
 
-  const time = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-  const date = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+  const time = now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+  const date = now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
   const online = wifiStatus.connected || netStats.online;
   const btOn = bluetoothDevices.some((b) => b.connected);
 
@@ -30,7 +31,7 @@ export const TopBar: React.FC = () => {
         )}
         {ringEvent && (
           <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-ember/25 border border-ember/40 text-white anim-soft-pulse">
-            {ringEvent.kind === 'ding' ? 'Es klingelt' : 'Bewegung'} · {ringEvent.cameraName}
+            {ringEvent.kind === 'ding' ? t('Es klingelt') : t('Bewegung')} · {ringEvent.cameraName}
           </span>
         )}
       </div>
@@ -40,15 +41,15 @@ export const TopBar: React.FC = () => {
         {server?.me?.role !== 'wall' && <button
           onClick={() => setScannerOpen(true)}
           className="lg w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90"
-          aria-label="Gerät hinzufügen"
-          title="Geräte suchen & koppeln"
+          aria-label={t('Gerät hinzufügen')}
+          title={t('Geräte suchen & koppeln')}
         >
           <Plus className="w-[18px] h-[18px] text-white/90" />
         </button>}
         <button
           onClick={() => setControlCenterOpen(!controlCenterOpen)}
           className="lg liquid-specular h-10 rounded-full pl-3.5 pr-3 flex items-center gap-2.5 transition active:scale-95"
-          aria-label="Kontrollzentrum"
+          aria-label={t('Kontrollzentrum')}
         >
           {online ? <Wifi className="w-4 h-4 text-white/90" /> : <WifiOff className="w-4 h-4 text-ember" />}
           {netStats.source !== 'none' && online && (

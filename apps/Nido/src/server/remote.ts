@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { DeviceCommand, DeviceType, NidoDevice, Scene } from '@nido/shared';
 import { nido } from '@nido/shared/client';
@@ -50,7 +51,7 @@ function toDoor(d: NidoDevice, rooms: Room[], latched: boolean): SmartDoor {
   return {
     id: d.id,
     name: d.name,
-    location: rooms.find((r) => r.id === d.roomId)?.name || 'Ohne Raum',
+    location: rooms.find((r) => r.id === d.roomId)?.name || t('Ohne Raum'),
     brand: d.brand as SmartDoor['brand'],
     locked: d.state.locked !== false,
     latchOpen: latched,
@@ -203,7 +204,7 @@ export function useRemote() {
         if (!d) return;
         if (d.type === 'cover') void control(id, { position: (d.state.position ?? 0) > 0 ? 0 : 100 });
         else if (d.capabilities.includes('on')) void control(id, { on: !d.state.on });
-        else if (d.capabilities.includes('wake') && !d.online) void attempt(() => nido.command(id, { wake: true }), `„${d.name}“ wird geweckt`);
+        else if (d.capabilities.includes('wake') && !d.online) void attempt(() => nido.command(id, { wake: true }), t('„{0}“ wird geweckt', d.name));
       },
       addRoom: (r: Room) => void attempt(() => nido.post('/api/rooms', { name: r.name, icon: r.icon, accent: r.accent })),
       updateRoom: (id: string, p: Partial<Room>) => void attempt(() => nido.patch(`/api/rooms/${id}`, p)),
@@ -226,8 +227,8 @@ export function useRemote() {
       door: async (id: string, action: 'unlock' | 'lock' | 'latch'): Promise<{ ok: boolean; error?: string }> => {
         const res = await lockCommand(id, action);
         if (res === 'pin' && action !== 'lock') {
-          const ok = await new Promise<boolean>((done) => setPin({ deviceId: id, name: find(id)?.name || 'Tür', action, done }));
-          if (!ok) return { ok: false, error: 'Abgebrochen' };
+          const ok = await new Promise<boolean>((done) => setPin({ deviceId: id, name: find(id)?.name || t('Tür'), action, done }));
+          if (!ok) return { ok: false, error: t('Abgebrochen') };
         } else if (res !== 'ok') {
           toast(res, true);
           return { ok: false, error: res };
@@ -243,10 +244,10 @@ export function useRemote() {
         void attempt(async () => {
           const s = await nido.post<Scene>('/api/scenes', sceneBody(m));
           saveLook(s.id, m);
-        }, 'Stimmung gespeichert'),
+        }, t('Stimmung gespeichert')),
       updateScene: (id: string, m: Partial<Mood>) => {
         saveLook(id, m);
-        void attempt(() => nido.patch(`/api/scenes/${id}`, sceneBody(m, snapRef.current?.scenes.find((s) => s.id === id))), 'Stimmung gespeichert');
+        void attempt(() => nido.patch(`/api/scenes/${id}`, sceneBody(m, snapRef.current?.scenes.find((s) => s.id === id))), t('Stimmung gespeichert'));
       },
       deleteScene: (id: string) => void attempt(() => nido.del(`/api/scenes/${id}`))
     };

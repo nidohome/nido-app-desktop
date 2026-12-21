@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Globe, Home, Plus, RotateCw, Star, X } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
@@ -22,7 +23,7 @@ function normalizeUrlInput(raw: string): string {
 
 export const BrowserPage: React.FC = () => {
   const { tabs, activeTabId, setActiveTabId, setTabs, bookmarks, addBookmark, removeBookmark } = useOSStore();
-  const activeTab = tabs.find((t) => t.id === activeTabId) || tabs[0];
+  const activeTab = tabs.find((it) => it.id === activeTabId) || tabs[0];
   const [address, setAddress] = useState(activeTab?.url || 'https://www.google.com');
   const webviewRef = useRef<ElectronWebViewElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -37,19 +38,19 @@ export const BrowserPage: React.FC = () => {
     if (!isElectron || !wv) return;
 
     const onStart = () => {
-      setTabs((prev) => prev.map((t) => (t.id === activeTabId ? { ...t, loading: true } : t)));
+      setTabs((prev) => prev.map((it) => (it.id === activeTabId ? { ...it, loading: true } : it)));
     };
     const onStop = () => {
-      setTabs((prev) => prev.map((t) => (t.id === activeTabId ? { ...t, loading: false } : t)));
+      setTabs((prev) => prev.map((it) => (it.id === activeTabId ? { ...it, loading: false } : it)));
     };
     const onNav = (e: Event & { url?: string }) => {
       if (!e.url) return;
       setAddress(e.url);
-      setTabs((prev) => prev.map((t) => (t.id === activeTabId ? { ...t, url: e.url! } : t)));
+      setTabs((prev) => prev.map((it) => (it.id === activeTabId ? { ...it, url: e.url! } : it)));
     };
     const onTitle = (e: Event & { title?: string }) => {
       if (!e.title) return;
-      setTabs((prev) => prev.map((t) => (t.id === activeTabId ? { ...t, title: e.title! } : t)));
+      setTabs((prev) => prev.map((it) => (it.id === activeTabId ? { ...it, title: e.title! } : it)));
     };
 
     wv.addEventListener('did-start-loading', onStart);
@@ -70,7 +71,7 @@ export const BrowserPage: React.FC = () => {
   const navigateTo = (raw: string) => {
     const target = normalizeUrlInput(raw);
     setAddress(target);
-    setTabs((prev) => prev.map((t) => (t.id === activeTab.id ? { ...t, url: target } : t)));
+    setTabs((prev) => prev.map((it) => (it.id === activeTab.id ? { ...it, url: target } : it)));
     if (isElectron && webviewRef.current) {
       webviewRef.current.src = target;
     }
@@ -84,7 +85,7 @@ export const BrowserPage: React.FC = () => {
   const addNewTab = () => {
     const created = {
       id: `tab-${Date.now()}`,
-      title: 'Google',
+      title: t('Google'),
       url: 'https://www.google.com',
       loading: false
     };
@@ -94,7 +95,7 @@ export const BrowserPage: React.FC = () => {
 
   const closeTab = (id: string) => {
     if (tabs.length <= 1) return;
-    const next = tabs.filter((t) => t.id !== id);
+    const next = tabs.filter((it) => it.id !== id);
     setTabs(next);
     if (activeTabId === id) setActiveTabId(next[0].id);
   };
@@ -174,7 +175,7 @@ export const BrowserPage: React.FC = () => {
           <input
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            placeholder="Google suchen oder URL eingeben..."
+            placeholder={t('Google suchen oder URL eingeben...')}
             className="flex-1 rounded-xl bg-black/35 border border-white/15 px-3.5 py-2 text-xs sm:text-sm text-white outline-none focus:border-sky-300/60"
           />
 

@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import { httpRequest } from './nativeBridge';
 import {
   CLUSTER,
@@ -108,15 +109,15 @@ export function parseMatterCode(raw: string): ParsedMatterCode {
     const payload = trimmed.slice(3).toUpperCase().split('*')[0];
     const formattedCode = `MT:${payload}`;
     const bytes = base38Decode(payload);
-    if (!bytes || bytes.length < 11) return invalid('qr', formattedCode, 'QR-Inhalt ist kein gültiger Matter-Code');
+    if (!bytes || bytes.length < 11) return invalid('qr', formattedCode, t('QR-Inhalt ist kein gültiger Matter-Code'));
     const version = readBits(bytes, 0, 3);
     const vendorId = readBits(bytes, 3, 16);
     const productId = readBits(bytes, 19, 16);
     const discriminator = readBits(bytes, 45, 12);
     const passcode = readBits(bytes, 57, 27);
-    if (version !== 0) return invalid('qr', formattedCode, 'Unbekannte Matter-QR-Version');
+    if (version !== 0) return invalid('qr', formattedCode, t('Unbekannte Matter-QR-Version'));
     if (passcode < 1 || passcode > 99999998 || INVALID_PASSCODES.has(passcode)) {
-      return invalid('qr', formattedCode, 'QR-Code enthält keinen gültigen Passcode');
+      return invalid('qr', formattedCode, t('QR-Code enthält keinen gültigen Passcode'));
     }
     return {
       valid: true,
@@ -131,25 +132,25 @@ export function parseMatterCode(raw: string): ParsedMatterCode {
 
   const digits = trimmed.replace(/[\s-]/g, '');
   if (!/^\d+$/.test(digits) || (digits.length !== 11 && digits.length !== 21)) {
-    return invalid('manual', trimmed, 'Erwartet: 11- oder 21-stelliger Zahlencode oder QR-Inhalt „MT:…“');
+    return invalid('manual', trimmed, t('Erwartet: 11- oder 21-stelliger Zahlencode oder QR-Inhalt „MT:…“'));
   }
   const formattedCode =
     digits.length === 11
       ? `${digits.slice(0, 4)}-${digits.slice(4, 7)}-${digits.slice(7, 11)}`
       : `${digits.slice(0, 4)}-${digits.slice(4, 7)}-${digits.slice(7, 11)}-${digits.slice(11, 16)}-${digits.slice(16, 21)}`;
-  if (!verhoeffValid(digits)) return invalid('manual', formattedCode, 'Prüfziffer stimmt nicht – bitte Code kontrollieren');
+  if (!verhoeffValid(digits)) return invalid('manual', formattedCode, t('Prüfziffer stimmt nicht – bitte Code kontrollieren'));
 
   const chunk1 = Number(digits.slice(0, 1));
   const chunk2 = Number(digits.slice(1, 6));
   const chunk3 = Number(digits.slice(6, 10));
   const hasVidPid = (chunk1 & 0b100) !== 0;
   if (hasVidPid !== (digits.length === 21)) {
-    return invalid('manual', formattedCode, 'Codelänge passt nicht zum Inhalt');
+    return invalid('manual', formattedCode, t('Codelänge passt nicht zum Inhalt'));
   }
   const shortDiscriminator = ((chunk1 & 0b11) << 2) | (chunk2 >> 14);
   const passcode = (chunk2 & 0x3fff) + chunk3 * 2 ** 14;
   if (passcode < 1 || passcode > 99999998 || INVALID_PASSCODES.has(passcode)) {
-    return invalid('manual', formattedCode, 'Code enthält keinen gültigen Passcode');
+    return invalid('manual', formattedCode, t('Code enthält keinen gültigen Passcode'));
   }
   return {
     valid: true,
@@ -191,13 +192,13 @@ export async function testMatterController(
   controllerUrl: string
 ): Promise<{ ok: boolean; message: string; info?: MatterServerInfo }> {
   if (!isWebSocketUrl(controllerUrl)) {
-    return { ok: false, message: 'Statusabfrage geht nur mit python-matter-server (ws://…/ws)' };
+    return { ok: false, message: t('Statusabfrage geht nur mit python-matter-server (ws://…/ws)') };
   }
   try {
     const info = await getMatterServer(controllerUrl).connect();
-    return { ok: true, message: `Verbunden · SDK ${info.sdk_version} · Schema ${info.schema_version}`, info };
+    return { ok: true, message: t('Verbunden · SDK {0} · Schema {1}', info.sdk_version, info.schema_version), info };
   } catch (err) {
-    return { ok: false, message: errorText(err, 'Matter-Server nicht erreichbar') };
+    return { ok: false, message: errorText(err, t('Matter-Server nicht erreichbar')) };
   }
 }
 
@@ -207,7 +208,7 @@ async function commissionViaMatterServer(controllerUrl: string, code: string, ip
   try {
     info = await server.connect();
   } catch (err) {
-    return { ok: false, nodeId: '', controllerConnected: false, message: errorText(err, 'Matter-Server nicht erreichbar') };
+    return { ok: false, nodeId: '', controllerConnected: false, message: errorText(err, t('Matter-Server nicht erreichbar')) };
   }
 
   // Ohne Bluetooth bzw. ohne WLAN-/Thread-Zugangsdaten auf dem Server kann er nur Geräte koppeln,
@@ -231,16 +232,16 @@ async function commissionViaMatterServer(controllerUrl: string, code: string, ip
       ok: true,
       nodeId: String(node.node_id),
       controllerConnected: true,
-      message: `Gekoppelt als Matter Node ${node.node_id}${productName ? ` (${productName})` : ''}`,
+      message: t('Gekoppelt als Matter Node {0}{1}', node.node_id, productName ? ` (${productName})` : ''),
       productName: productName || undefined,
       vendorName: vendorName || undefined,
       isOn: typeof onOff === 'boolean' ? onOff : undefined,
       brightness: typeof level === 'number' ? Math.max(1, Math.round((level / 254) * 100)) : undefined
     };
   } catch (err) {
-    let message = errorText(err, 'Kopplung fehlgeschlagen');
+    let message = errorText(err, t('Kopplung fehlgeschlagen'));
     if (!canUseBle) {
-      message += ' · Hinweis: Der Server hat kein Bluetooth bzw. keine WLAN-/Thread-Daten, er kann nur Geräte koppeln, die schon im Netzwerk sind.';
+      message += t(' · Hinweis: Der Server hat kein Bluetooth bzw. keine WLAN-/Thread-Daten, er kann nur Geräte koppeln, die schon im Netzwerk sind.');
     }
     return { ok: false, nodeId: '', controllerConnected: true, message };
   }
@@ -254,7 +255,7 @@ export async function commissionMatterDevice(opts: {
 }): Promise<CommissionResult> {
   const parsed = parseMatterCode(opts.code);
   if (!parsed.valid) {
-    return { ok: false, nodeId: '', controllerConnected: false, message: parsed.error || 'Ungültiger Matter-Code' };
+    return { ok: false, nodeId: '', controllerConnected: false, message: parsed.error || t('Ungültiger Matter-Code') };
   }
 
   if (opts.demoMode) {
@@ -262,7 +263,7 @@ export async function commissionMatterDevice(opts: {
       ok: true,
       nodeId: `demo-${Date.now().toString(36)}`,
       controllerConnected: false,
-      message: `Demo: Gerät angelegt (Discriminator ${parsed.discriminator}), nicht wirklich gekoppelt`
+      message: t('Demo: Gerät angelegt (Discriminator {0}), nicht wirklich gekoppelt', parsed.discriminator)
     };
   }
 
@@ -279,7 +280,7 @@ export async function commissionMatterDevice(opts: {
       ok: false,
       nodeId: '',
       controllerConnected: false,
-      message: 'Kein Matter-Controller eingestellt (Einstellungen → Matter, Hue & PIN)'
+      message: t('Kein Matter-Controller eingestellt (Einstellungen → Matter, Hue & PIN)')
     };
   }
 
@@ -298,8 +299,8 @@ export async function commissionMatterDevice(opts: {
       controllerConnected: res.status !== 0,
       message:
         res.status === 0
-          ? `Matter-Controller unter ${httpBase} nicht erreichbar`
-          : `Controller hat die Kopplung abgelehnt (HTTP ${res.status})`
+          ? t('Matter-Controller unter {0} nicht erreichbar', httpBase)
+          : t('Controller hat die Kopplung abgelehnt (HTTP {0})', res.status)
     };
   }
 
@@ -307,13 +308,13 @@ export async function commissionMatterDevice(opts: {
   const data = (res.data && typeof res.data === 'object' ? res.data : {}) as Record<string, unknown>;
   const rawNodeId = data.nodeId ?? data.node_id;
   if (rawNodeId === undefined || rawNodeId === null || rawNodeId === '') {
-    return { ok: false, nodeId: '', controllerConnected: true, message: 'Controller hat keine Node-ID zurückgegeben' };
+    return { ok: false, nodeId: '', controllerConnected: true, message: t('Controller hat keine Node-ID zurückgegeben') };
   }
   return {
     ok: true,
     nodeId: String(rawNodeId),
     controllerConnected: true,
-    message: `Gekoppelt als Matter Node ${String(rawNodeId)}`
+    message: t('Gekoppelt als Matter Node {0}', String(rawNodeId))
   };
 }
 
@@ -372,7 +373,7 @@ async function invoke(
 
 function requireEndpoint(attrs: Record<string, unknown>, clusterId: number, what: string): number {
   const ep = findEndpoint(attrs, clusterId);
-  if (ep === null) throw new MatterServerError(`Gerät unterstützt kein ${what}`);
+  if (ep === null) throw new MatterServerError(t('Gerät unterstützt kein {0}', what));
   return ep;
 }
 
@@ -385,10 +386,10 @@ export async function sendMatterDeviceCommand(
   }
 ): Promise<CommandResult> {
   const nodeId = parseNodeId(device.matterNodeId);
-  if (nodeId === null) return { ok: false, error: 'Keine gültige Matter-Node-ID (Gerät neu koppeln)' };
+  if (nodeId === null) return { ok: false, error: t('Keine gültige Matter-Node-ID (Gerät neu koppeln)') };
   try {
     const node = await getNode(serverUrl, nodeId);
-    if (!node.available) return { ok: false, error: 'Gerät ist laut Matter-Server offline' };
+    if (!node.available) return { ok: false, error: t('Gerät ist laut Matter-Server offline') };
     const attrs = node.attributes || {};
     const c = { ...state.changed };
     // Rollos haben in Matter kein An/Aus: „an“ = öffnen, „aus“ = schließen
@@ -406,7 +407,7 @@ export async function sendMatterDeviceCommand(
     }
 
     if (c.targetTemp !== undefined) {
-      const ep = requireEndpoint(attrs, CLUSTER.THERMOSTAT, 'Thermostat');
+      const ep = requireEndpoint(attrs, CLUSTER.THERMOSTAT, t('Thermostat'));
       // OccupiedHeatingSetpoint (0x0012) in 1/100 °C
       await getMatterServer(serverUrl).send('write_attribute', {
         node_id: nodeId,
@@ -448,7 +449,7 @@ export async function sendMatterDeviceCommand(
     }
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Matter-Befehl fehlgeschlagen') };
+    return { ok: false, error: errorText(err, t('Matter-Befehl fehlgeschlagen')) };
   }
 }
 
@@ -458,12 +459,12 @@ export async function sendMatterDoorCommand(
   action: 'unlock' | 'lock' | 'latch'
 ): Promise<CommandResult> {
   const nodeId = parseNodeId(door.matterNodeId);
-  if (nodeId === null) return { ok: false, error: 'Keine gültige Matter-Node-ID (Schloss neu koppeln)' };
+  if (nodeId === null) return { ok: false, error: t('Keine gültige Matter-Node-ID (Schloss neu koppeln)') };
   try {
     const node = await getNode(serverUrl, nodeId);
-    if (!node.available) return { ok: false, error: 'Schloss ist laut Matter-Server offline' };
+    if (!node.available) return { ok: false, error: t('Schloss ist laut Matter-Server offline') };
     const attrs = node.attributes || {};
-    const ep = requireEndpoint(attrs, CLUSTER.DOOR_LOCK, 'Türschloss');
+    const ep = requireEndpoint(attrs, CLUSTER.DOOR_LOCK, t('Türschloss'));
     // FeatureMap (0xFFFC) Bit 12 = „Unbolting“: Dann zieht UnlockDoor die Falle, UnboltDoor öffnet nur den Riegel
     const featureMap = Number(attrs[`${ep}/${CLUSTER.DOOR_LOCK}/65532`] ?? 0);
     const supportsUnbolt = (featureMap & (1 << 12)) !== 0;
@@ -473,6 +474,6 @@ export async function sendMatterDoorCommand(
     await invoke(serverUrl, nodeId, ep, CLUSTER.DOOR_LOCK, command, {}, true);
     return { ok: true };
   } catch (err) {
-    return { ok: false, error: errorText(err, 'Matter-Befehl fehlgeschlagen') };
+    return { ok: false, error: errorText(err, t('Matter-Befehl fehlgeschlagen')) };
   }
 }

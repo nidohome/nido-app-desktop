@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Droplets, Globe, Sun, Zap } from 'lucide-react';
@@ -65,10 +66,10 @@ const Satellite: React.FC<SatProps> = ({ icon: Icon, label, color, connected, fa
           </div>
         ) : (
           <div className="text-[12.5px] font-medium text-white/50 leading-tight mt-0.5">
-            {failing ? 'Keine Antwort' : 'Nicht verbunden'}
+            {failing ? t('Keine Antwort') : t('Nicht verbunden')}
           </div>
         )}
-        <div className="text-[10.5px] text-white/40 truncate">{connected ? sub : 'Tippen zum Koppeln'}</div>
+        <div className="text-[10.5px] text-white/40 truncate">{connected ? sub : t('Tippen zum Koppeln')}</div>
       </div>
     </div>
   </button>
@@ -103,27 +104,27 @@ export const EnergyCore: React.FC<{ compact?: boolean }> = ({ compact = false })
       <div className="flex flex-col gap-3 min-w-0">
         <Satellite
           icon={Zap}
-          label={live.exporting ? 'Einspeisung' : 'Netz'}
+          label={live.exporting ? t('Einspeisung') : t('Netz')}
           color="#ffb367"
           connected={live.grid.connected}
           failing={live.grid.failing}
           value={<AnimatedNumber value={Math.abs(live.grid.value)} format={(v) => formatWatts(v).value} />}
           unit={gridVal.unit}
           flowing={Math.abs(live.grid.value) > 5}
-          sub={live.exporting ? 'fließt ins Netz' : `${formatEuro(live.euroPerHour)} pro Stunde`}
+          sub={live.exporting ? t('fließt ins Netz') : t('{0} pro Stunde', formatEuro(live.euroPerHour))}
           onClick={toEnergy}
           align="left"
         />
         <Satellite
           icon={Droplets}
-          label="Wasser"
+          label={t('Wasser')}
           color="#6cc8ff"
           connected={live.water.connected}
           failing={live.water.failing}
           value={<AnimatedNumber value={live.water.value} format={(v) => formatNumberDe(v, 1)} />}
           flowing={live.water.value > 0.05}
           unit="l/min"
-          sub={live.costs.waterDayM3 !== null ? `heute ${formatNumberDe(live.costs.waterDayM3 * 1000, 0)} l` : 'Durchfluss'}
+          sub={live.costs.waterDayM3 !== null ? t('heute {0} l', formatNumberDe(live.costs.waterDayM3 * 1000, 0)) : t('Durchfluss')}
           onClick={toEnergy}
           align="left"
         />
@@ -199,7 +200,7 @@ export const EnergyCore: React.FC<{ compact?: boolean }> = ({ compact = false })
 
         {/* Innere Glaslinse */}
         <div className="absolute inset-[26px] rounded-full lg flex flex-col items-center justify-center text-center">
-          <div className="label-caps !text-[9px]">Haus jetzt</div>
+          <div className="label-caps !text-[9px]">{t('Haus jetzt')}</div>
           {anyPower ? (
             <>
               <div className="flex items-baseline gap-1 tabular-nums mt-0.5">
@@ -207,15 +208,13 @@ export const EnergyCore: React.FC<{ compact?: boolean }> = ({ compact = false })
                 <span className="text-sm text-white/60">{house.unit}</span>
               </div>
               <div className="text-[10.5px] text-white/45 mt-1">
-                {live.houseFromDevices ? 'aus Geräte-Messung' : live.solarShare > 0.02 ? `${Math.round(live.solarShare * 100)} % Solar` : 'vom Zähler'}
+                {live.houseFromDevices ? t('aus Geräte-Messung') : live.solarShare > 0.02 ? t('{0} % Solar', Math.round(live.solarShare * 100)) : t('vom Zähler')}
               </div>
             </>
           ) : (
             <>
               <div className="font-display text-[30px] leading-none text-white/70 mt-1">—</div>
-              <button onClick={toEnergy} className="text-[10.5px] text-accent mt-1.5 hover:underline">
-                Stromzähler koppeln
-              </button>
+              <button onClick={toEnergy} className="text-[10.5px] text-accent mt-1.5 hover:underline">{t('Stromzähler koppeln')}</button>
             </>
           )}
           {spark && (
@@ -230,20 +229,20 @@ export const EnergyCore: React.FC<{ compact?: boolean }> = ({ compact = false })
       <div className="flex flex-col gap-3 min-w-0">
         <Satellite
           icon={Sun}
-          label="Solar"
+          label={t('Solar')}
           color="#ffd25e"
           connected={live.solar.connected}
           failing={live.solar.failing}
           value={<AnimatedNumber value={live.solar.value} format={(v) => formatWatts(v).value} />}
           unit={solarVal.unit}
           flowing={live.solar.value > 5}
-          sub={live.costs.solarDay !== null ? `heute ${formatNumberDe(live.costs.solarDay, 2)} kWh` : 'Erzeugung'}
+          sub={live.costs.solarDay !== null ? t('heute {0} kWh', formatNumberDe(live.costs.solarDay, 2)) : t('Erzeugung')}
           onClick={toEnergy}
           align="right"
         />
         <Satellite
           icon={Globe}
-          label="Internet"
+          label={t('Internet')}
           color="#b9a4ff"
           connected={netOk || Boolean(line)}
           value={
@@ -255,15 +254,15 @@ export const EnergyCore: React.FC<{ compact?: boolean }> = ({ compact = false })
               <AnimatedNumber value={netStats.downMbps} format={(v) => formatNumberDe(v, v < 10 ? 1 : 0)} />
             )
           }
-          unit={speedTest.running ? (speedTest.phase === 'up' ? 'Mbit/s ↑' : 'Mbit/s ↓') : 'Mbit/s'}
+          unit={speedTest.running ? (speedTest.phase === 'up' ? t('Mbit/s ↑') : t('Mbit/s ↓')) : 'Mbit/s'}
           sub={
             speedTest.running
               ? speedTest.phase === 'ping'
-                ? 'Messe Antwortzeit …'
+                ? t('Messe Antwortzeit …')
                 : speedTest.phase === 'down'
-                  ? 'Messe Download …'
-                  : 'Messe Upload …'
-              : `jetzt ↓ ${formatNumberDe(netStats.downMbps, 1)} · ↑ ${formatNumberDe(netStats.upMbps, 1)}${netStats.latencyMs !== null ? ` · ${netStats.latencyMs} ms` : ''}`
+                  ? t('Messe Download …')
+                  : t('Messe Upload …')
+              : t('jetzt ↓ {0} · ↑ {1}', formatNumberDe(netStats.downMbps, 1), formatNumberDe(netStats.upMbps, 1)) + (netStats.latencyMs !== null ? ` · ${netStats.latencyMs} ms` : '')
           }
           flowing={netStats.downMbps > 0.05 || speedTest.running}
           onClick={() => navigate('connectivity')}

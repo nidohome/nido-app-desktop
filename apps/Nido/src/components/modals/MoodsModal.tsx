@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useState } from 'react';
 import {
   Check,
@@ -166,8 +167,8 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
               <Palette className="w-4 h-4 text-sky-200" />
             </div>
             <div>
-              <h2 className="text-base font-semibold">Mood Studio</h2>
-              <p className="text-[11px] text-white/55">Eigene Smart-Home Lichtstimmungen & Szenen erstellen</p>
+              <h2 className="text-base font-semibold">{t('Mood Studio')}</h2>
+              <p className="text-[11px] text-white/55">{t('Eigene Smart-Home Lichtstimmungen & Szenen erstellen')}</p>
             </div>
           </div>
           <button onClick={onClose} className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition">
@@ -178,30 +179,28 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
         <form onSubmit={handleSave} className="liquid-glass rounded-3xl p-4 sm:p-5 space-y-4 text-xs">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-white">
-              {editingId ? 'Mood bearbeiten' : 'Neuen Mood erstellen'}
+              {editingId ? t('Mood bearbeiten') : t('Neuen Mood erstellen')}
             </span>
             {editingId && (
               <button
                 type="button"
                 onClick={resetForm}
                 className="text-xs text-sky-300 hover:text-white"
-              >
-                + Neu anlegen
-              </button>
+              >{t('+ Neu anlegen')}</button>
             )}
           </div>
 
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Name für deinen Mood (z.B. Kino Abend, Cozy Licht, Fokus, Party)"
+            placeholder={t('Name für deinen Mood (z.B. Kino Abend, Cozy Licht, Fokus, Party)')}
             className="w-full rounded-2xl bg-black/35 border border-white/18 px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-300/60"
             required
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <div className="text-white/65 mb-2">Symbol wählen</div>
+              <div className="text-white/65 mb-2">{t('Symbol wählen')}</div>
               <div className="flex flex-wrap gap-1.5">
                 {MOOD_ICONS.map((item) => {
                   const Ic = item.icon;
@@ -225,7 +224,7 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
             </div>
 
             <div>
-              <div className="text-white/65 mb-2">Mood-Farbe & Glow</div>
+              <div className="text-white/65 mb-2">{t('Mood-Farbe & Glow')}</div>
               <div className="flex items-center gap-2 flex-wrap">
                 {ACCENTS.map((c) => (
                   <button
@@ -250,9 +249,7 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-white/75 font-medium">
-                Geräte im Mood ({Object.keys(draftActions).length} ausgewählt)
-              </span>
+              <span className="text-white/75 font-medium">{t('Geräte im Mood ({0} ausgewählt)', Object.keys(draftActions).length)}</span>
               {devices.length > 0 && (
                 <button
                   type="button"
@@ -271,16 +268,12 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
                     setDraftActions(next);
                   }}
                   className="text-[11px] text-sky-300 hover:text-white"
-                >
-                  Mood-Farbe auf alle anwenden
-                </button>
+                >{t('Mood-Farbe auf alle anwenden')}</button>
               )}
             </div>
 
             {devices.length === 0 ? (
-              <div className="rounded-2xl bg-black/25 border border-white/10 p-3.5 text-white/55">
-                Du kannst diesen Mood jetzt schon anlegen und später verbundene Lampen, Rollos oder Heizungen zuweisen.
-              </div>
+              <div className="rounded-2xl bg-black/25 border border-white/10 p-3.5 text-white/55">{t('Du kannst diesen Mood jetzt schon anlegen und später verbundene Lampen, Rollos oder Heizungen zuweisen.')}</div>
             ) : (
               <div className="space-y-2 max-h-52 overflow-y-auto no-scrollbar pr-1">
                 {devices.map((dev) => {
@@ -333,7 +326,7 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
                       {act && act.isOn && dev.category === 'light' && (
                         <div className="mt-2.5">
                           <LiquidSlider
-                            label="Helligkeit"
+                            label={t('Helligkeit')}
                             value={act.brightness ?? 80}
                             min={1}
                             max={100}
@@ -346,7 +339,7 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
                       {act && dev.category === 'blinds' && (
                         <div className="mt-2.5">
                           <LiquidSlider
-                            label="Rollo Position"
+                            label={t('Rollo Position')}
                             value={act.positionPct ?? 50}
                             min={0}
                             max={100}
@@ -366,7 +359,7 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
             <LiquidToggle
               checked={applyScreenBrightness}
               onChange={setApplyScreenBrightness}
-              label="Tablet-Displayhelligkeit beim Aktivieren mit anpassen"
+              label={t('Tablet-Displayhelligkeit beim Aktivieren mit anpassen')}
             />
             {applyScreenBrightness && (
               <LiquidSlider
@@ -385,21 +378,19 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
               type="button"
               onClick={onClose}
               className="px-4 py-2 rounded-2xl bg-white/8 hover:bg-white/15 text-xs"
-            >
-              Schließen
-            </button>
+            >{t('Schließen')}</button>
             <button
               type="submit"
               className="liquid-btn-primary px-5 py-2 rounded-2xl text-xs font-semibold flex items-center gap-1.5 active:scale-95"
             >
-              <Plus className="w-4 h-4" /> {editingId ? 'Änderungen speichern' : 'Mood speichern'}
+              <Plus className="w-4 h-4" /> {editingId ? t('Änderungen speichern') : t('Mood speichern')}
             </button>
           </div>
         </form>
 
         {moods.length > 0 && (
           <div className="space-y-2">
-            <div className="text-xs uppercase tracking-widest text-white/55 font-medium">Deine Moods ({moods.length})</div>
+            <div className="text-xs uppercase tracking-widest text-white/55 font-medium">{t('Deine Moods ({0})', moods.length)}</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {moods.map((m) => {
                 const Ic = getMoodIconComponent(m.icon);
@@ -423,9 +414,7 @@ export const MoodsModal: React.FC<{ editMood?: Mood | null; onClose: () => void 
                       </div>
                       <div className="min-w-0">
                         <div className="text-xs font-semibold text-white truncate">{m.name}</div>
-                        <div className="text-[10px] text-white/55">
-                          {m.actions.length} Geräte verknüpft
-                        </div>
+                        <div className="text-[10px] text-white/55">{t('{0} Geräte verknüpft', m.actions.length)}</div>
                       </div>
                     </button>
                     <div className="flex items-center gap-1">

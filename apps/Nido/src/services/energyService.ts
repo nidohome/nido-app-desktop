@@ -5,6 +5,7 @@
  * - Tasmota (Smart-Meter-Lesekopf oder Steckdose): /cm?cmnd=Status%2010
  * - Eigene JSON-Quelle: URL + Pfad zum Wert
  */
+import { t, locale } from '@nido/ui/lang';
 import { httpRequest } from './nativeBridge';
 import type { EnergySnapshot, MeterConfig, MeterReading } from '../types/os';
 
@@ -49,15 +50,15 @@ export async function readMeter(meter: MeterConfig): Promise<MeterReading> {
   if (meter.kind === 'homewizard') {
     if (!ip) return fail('IP fehlt');
     const res = await httpRequest({ url: `http://${ip}/api/v1/data`, timeoutMs: 2500 });
-    if (!res.ok || !res.data || typeof res.data !== 'object') return fail(res.error || 'Keine Antwort');
+    if (!res.ok || !res.data || typeof res.data !== 'object') return fail(res.error || t('Keine Antwort'));
     const d = res.data as Record<string, unknown>;
     if (meter.role === 'water') {
       const lpm = num(d.active_liter_lpm);
-      if (lpm === undefined) return fail('Kein Wasserzähler (lokale API in der HomeWizard-App aktiviert?)');
+      if (lpm === undefined) return fail(t('Kein Wasserzähler (lokale API in der HomeWizard-App aktiviert?)'));
       return { ok: true, value: lpm, total: num(d.total_liter_m3), at };
     }
     const w = num(d.active_power_w);
-    if (w === undefined) return fail('Keine Leistung gemeldet (lokale API aktiviert?)');
+    if (w === undefined) return fail(t('Keine Leistung gemeldet (lokale API aktiviert?)'));
     if (meter.role === 'solar') {
       // kWh-Zähler am Wechselrichter: Erzeugung kommt je nach Einbaurichtung negativ oder positiv
       const produced = num(d.total_power_export_kwh) ?? num(d.total_power_export_t1_kwh);
@@ -103,7 +104,7 @@ export async function readMeter(meter: MeterConfig): Promise<MeterReading> {
           totalWh += num(e?.total) ?? 0;
         }
       }
-      if (!found) return fail('Dieser Shelly misst keinen Strom');
+      if (!found) return fail(t('Dieser Shelly misst keinen Strom'));
       return {
         ok: true,
         value: meter.role === 'solar' ? Math.abs(power) : power,
@@ -112,10 +113,10 @@ export async function readMeter(meter: MeterConfig): Promise<MeterReading> {
       };
     }
     const g1 = await httpRequest({ url: `http://${ip}/status`, timeoutMs: 2500 });
-    if (!g1.ok || !g1.data || typeof g1.data !== 'object') return fail(g2.error || g1.error || 'Keine Antwort');
+    if (!g1.ok || !g1.data || typeof g1.data !== 'object') return fail(g2.error || g1.error || t('Keine Antwort'));
     const d = g1.data as Record<string, unknown>;
     const list = (Array.isArray(d.emeters) ? d.emeters : Array.isArray(d.meters) ? d.meters : []) as Array<Record<string, unknown>>;
-    if (list.length === 0) return fail('Dieser Shelly misst keinen Strom');
+    if (list.length === 0) return fail(t('Dieser Shelly misst keinen Strom'));
     const power = list.reduce((s, m) => s + (num(m.power) ?? 0), 0);
     // Gen1: total in Wattminuten (meters) bzw. Wh (emeters)
     const total = Array.isArray(d.emeters)
@@ -127,9 +128,9 @@ export async function readMeter(meter: MeterConfig): Promise<MeterReading> {
   if (meter.kind === 'tasmota') {
     if (!ip) return fail('IP fehlt');
     const res = await httpRequest({ url: `http://${ip}/cm?cmnd=Status%2010`, timeoutMs: 2500 });
-    if (!res.ok || !res.data || typeof res.data !== 'object') return fail(res.error || 'Keine Antwort');
+    if (!res.ok || !res.data || typeof res.data !== 'object') return fail(res.error || t('Keine Antwort'));
     const power = deepFind(res.data, ['power', 'power_curr', 'curr_w', 'p_in', 'power_in', '16_7_0', 'leistung']);
-    if (power === undefined) return fail('Kein Leistungswert gefunden');
+    if (power === undefined) return fail(t('Kein Leistungswert gefunden'));
     const total = deepFind(res.data, ['total', 'total_in', 'e_in', '1_8_0', 'energy_in', 'zaehlerstand']);
     return { ok: true, value: meter.role === 'solar' ? Math.abs(power) : power, total, at };
   }
@@ -138,9 +139,9 @@ export async function readMeter(meter: MeterConfig): Promise<MeterReading> {
   const url = (meter.url || '').trim();
   if (!url) return fail('URL fehlt');
   const res = await httpRequest({ url, timeoutMs: 3000 });
-  if (!res.ok) return fail(res.error || 'Keine Antwort');
+  if (!res.ok) return fail(res.error || t('Keine Antwort'));
   const value = num(pickPath(res.data, meter.powerPath));
-  if (value === undefined) return fail(`Kein Zahlenwert unter „${meter.powerPath || '?'}“`);
+  if (value === undefined) return fail(t('Kein Zahlenwert unter „{0}“', meter.powerPath || '?'));
   return { ok: true, value, total: num(pickPath(res.data, meter.totalPath)), at };
 }
 
@@ -233,5 +234,5 @@ export function formatWatts(w: number): { value: string; unit: string } {
 
 export function formatEuro(v: number | null): string {
   if (v === null || !Number.isFinite(v)) return '—';
-  return v.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+  return v.toLocaleString(locale, { style: 'currency', currency: 'EUR' });
 }

@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BluetoothDeviceInfo,
@@ -89,7 +90,7 @@ const DEFAULT_SETTINGS: OSSettings = {
   aodShowEnergy: true,
   aodBrightness: 38,
   aodPixelShift: true,
-  weatherCity: 'Berlin',
+  weatherCity: t('Berlin'),
   weatherLat: 52.52,
   weatherLon: 13.405,
   // Kein Standard-PIN: ohne eigene PIN lässt sich keine Tür mit PIN-Schutz öffnen
@@ -123,21 +124,21 @@ function freshLedger(): EnergyLedger {
 }
 
 const DEFAULT_BOOKMARKS: Bookmark[] = [
-  { id: 'bm-1', title: 'Google', url: 'https://www.google.com' },
+  { id: 'bm-1', title: t('Google'), url: 'https://www.google.com' },
   { id: 'bm-2', title: 'YouTube', url: 'https://www.youtube.com' },
-  { id: 'bm-3', title: 'Wikipedia', url: 'https://de.wikipedia.org' },
-  { id: 'bm-4', title: 'Wetter', url: 'https://www.wetteronline.de' }
+  { id: 'bm-3', title: t('Wikipedia'), url: 'https://de.wikipedia.org' },
+  { id: 'bm-4', title: t('Wetter'), url: 'https://www.wetteronline.de' }
 ];
 
 const DEFAULT_TABS: BrowserTab[] = [
-  { id: 'tab-1', title: 'Google', url: 'https://www.google.com', loading: false }
+  { id: 'tab-1', title: t('Google'), url: 'https://www.google.com', loading: false }
 ];
 
 const DEFAULT_WEATHER: WeatherData = {
   temp: 2,
   feelsLike: -1,
   conditionCode: 73,
-  description: 'Leichter Schneefall',
+  description: t('Leichter Schneefall'),
   high: 4,
   low: -2,
   humidity: 78,
@@ -147,9 +148,9 @@ const DEFAULT_WEATHER: WeatherData = {
   isDay: false,
   snowfall: 0.4,
   cloudCover: 65,
-  city: 'Berlin',
+  city: t('Berlin'),
   hourly: [
-    { time: 'Jetzt', temp: 2, code: 73 },
+    { time: t('Jetzt'), temp: 2, code: 73 },
     { time: '+1h', temp: 1, code: 73 },
     { time: '+2h', temp: 1, code: 71 },
     { time: '+3h', temp: 0, code: 3 },
@@ -157,9 +158,9 @@ const DEFAULT_WEATHER: WeatherData = {
     { time: '+5h', temp: -1, code: 0 }
   ],
   daily: [
-    { day: 'Heute', high: 4, low: -2, code: 73 },
-    { day: 'Morgen', high: 5, low: -1, code: 2 },
-    { day: 'Überm.', high: 3, low: -3, code: 71 }
+    { day: t('Heute'), high: 4, low: -2, code: 73 },
+    { day: t('Morgen'), high: 5, low: -1, code: 2 },
+    { day: t('Überm.'), high: 3, low: -3, code: 71 }
   ],
   updatedAt: Date.now()
 };
@@ -308,7 +309,7 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [weather, setWeather] = useState<WeatherData>(DEFAULT_WEATHER);
   const [wifiStatus, setWifiStatus] = useState<WifiStatus>({
     connected: true,
-    ssid: 'Heimnetz',
+    ssid: t('Heimnetz'),
     signal: 92,
     state: 'connected'
   });
@@ -343,7 +344,7 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       setSettings((prev) => ({ ...prev, lastSpeedTest: res }));
       setSpeedTest({ running: false, phase: 'done', liveMbps: res.down });
     } catch (err) {
-      setSpeedTest({ running: false, phase: 'error', liveMbps: 0, error: err instanceof Error ? err.message : 'Test fehlgeschlagen' });
+      setSpeedTest({ running: false, phase: 'error', liveMbps: 0, error: err instanceof Error ? err.message : t('Test fehlgeschlagen') });
     } finally {
       speedRunning.current = false;
     }
@@ -722,7 +723,7 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
       id: `bt-${b.id}`,
       name: b.name,
       ip: b.id,
-      brand: b.name.split(' ')[0] || 'Bluetooth',
+      brand: b.name.split(' ')[0] || t('Bluetooth'),
       category: 'switch',
       protocol: 'bluetooth',
       model: 'Bluetooth / BLE Gerät',
@@ -872,7 +873,7 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         prev.map((d) => {
           if (d.id !== target.id) return d;
           if (res.ok) return d.lastError ? { ...d, lastError: undefined } : d;
-          return { ...d, ...(revert ? revert(d) : {}), lastError: res.error || 'Gerät antwortet nicht' };
+          return { ...d, ...(revert ? revert(d) : {}), lastError: res.error || t('Gerät antwortet nicht') };
         })
       );
     },
@@ -997,12 +998,12 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
     async (doorId: string, action: 'unlock' | 'lock' | 'latch') => {
     if (api) return api.door(doorId, action);
       const door = doors.find((d) => d.id === doorId);
-      if (!door) return { ok: false, error: 'Tür nicht gefunden' };
+      if (!door) return { ok: false, error: t('Tür nicht gefunden') };
       if (!settings.demoMode) {
         const res = await deviceController.dispatchDoorCommand(door, action, settings.matterControllerUrl);
         if (!res.ok) {
           // Zustand bleibt wie er ist, die Karte zeigt stattdessen den Fehler
-          const error = res.error || 'Schloss antwortet nicht';
+          const error = res.error || t('Schloss antwortet nicht');
           setDoors((prev) => prev.map((d) => (d.id === doorId ? { ...d, lastError: error } : d)));
           return { ok: false, error };
         }
@@ -1113,8 +1114,8 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
 
       if (opts.category === 'door') {
         addDoor({
-          name: opts.name.trim() || res.productName || 'Matter Türschloss',
-          location: rooms.find((r) => r.id === opts.roomId)?.name || 'Eingang',
+          name: opts.name.trim() || res.productName || t('Matter Türschloss'),
+          location: rooms.find((r) => r.id === opts.roomId)?.name || t('Eingang'),
           brand: 'Matter',
           locked: true,
           doorSensor: 'closed',
@@ -1132,11 +1133,11 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         });
       } else {
         addDevice({
-          name: opts.name.trim() || res.productName || 'Matter Gerät',
+          name: opts.name.trim() || res.productName || t('Matter Gerät'),
           roomId: opts.roomId,
           category: opts.category,
           // Vom Gerät gemeldeter Hersteller, falls im Dialog nichts Eigenes eingetragen wurde
-          brand: opts.brand && opts.brand !== 'Universal Matter' ? opts.brand : res.vendorName || opts.brand || 'Matter',
+          brand: opts.brand && opts.brand !== 'Universal Matter' ? opts.brand : res.vendorName || opts.brand || t('Matter'),
           protocol: 'matter',
           isOn: res.isOn ?? true,
           online: true,

@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useOSStore } from '../../store/useOSStore';
 import { getMoonIllumination, getMoonPosition, getSunPosition, getSunTimes, compassLabel, formatClock } from '../../services/astro';
@@ -20,13 +21,13 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
   const moonIll = getMoonIllumination(now);
 
   // Position der Sonne auf dem Bogen: 0 = Aufgang, 1 = Untergang
-  let t = 0.5;
+  let it = 0.5;
   let daytime = sun.altitude > -0.83;
   if (sunrise && sunset) {
-    t = (now.getTime() - sunrise.getTime()) / (sunset.getTime() - sunrise.getTime());
-    daytime = t >= 0 && t <= 1;
+    it = (now.getTime() - sunrise.getTime()) / (sunset.getTime() - sunrise.getTime());
+    daytime = it >= 0 && it <= 1;
   }
-  const tc = daytime ? Math.max(0, Math.min(1, t)) : 0;
+  const tc = daytime ? Math.max(0, Math.min(1, it)) : 0;
   const W = 260;
   const H = 86;
   const px = 14 + tc * (W - 28);
@@ -43,9 +44,7 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
             <span className="font-display text-[54px] leading-none text-white tabular-nums">{Math.round(weather.temp)}°</span>
             <span className="text-sm text-white/60">{weather.description}</span>
           </div>
-          <div className="text-[11.5px] text-white/45 mt-1 tabular-nums">
-            H {Math.round(weather.high)}° · T {Math.round(weather.low)}° · gefühlt {Math.round(weather.feelsLike)}° · {Math.round(weather.humidity)} % Feuchte
-          </div>
+          <div className="text-[11.5px] text-white/45 mt-1 tabular-nums">{t('H {0}° · T {1}° · gefühlt {2}° · {3} % Feuchte', Math.round(weather.high), Math.round(weather.low), Math.round(weather.feelsLike), Math.round(weather.humidity))}</div>
         </div>
         <AnimatedWeatherIcon code={weather.conditionCode} isDay={weather.isDay} className="w-14 h-14 shrink-0" />
       </div>
@@ -91,17 +90,13 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
               <circle cx={px} cy={py} r="5.5" fill="#fff3cf" />
             </>
           ) : (
-            <text x={W / 2} y={H - 22} textAnchor="middle" fill="color-mix(in srgb, var(--ink,#fff) 45%, transparent)" fontSize="10.5">
-              Sonne unter dem Horizont ({Math.round(sun.altitude)}°)
-            </text>
+            <text x={W / 2} y={H - 22} textAnchor="middle" fill="color-mix(in srgb, var(--ink,#fff) 45%, transparent)" fontSize="10.5">{t('Sonne unter dem Horizont ({0}°)', Math.round(sun.altitude))}</text>
           )}
         </svg>
         <div className="flex justify-between text-[11px] text-white/55 tabular-nums -mt-1">
           <span>↑ {formatClock(sunrise)}</span>
           {dayLenMin !== null && (
-            <span className="text-white/35">
-              {Math.floor(dayLenMin / 60)} h {dayLenMin % 60} min Tag
-            </span>
+            <span className="text-white/35">{t('{0} h {1} min Tag', Math.floor(dayLenMin / 60), dayLenMin % 60)}</span>
           )}
           <span>↓ {formatClock(sunset)}</span>
         </div>
@@ -109,19 +104,19 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
 
       <div className="mt-auto pt-3 grid grid-cols-3 gap-2 text-[11px]">
         <div className="rounded-2xl bg-white/[0.05] border border-white/[0.07] px-2.5 py-2">
-          <div className="text-white/40">Sonne</div>
+          <div className="text-white/40">{t('Sonne')}</div>
           <div className="text-white/85 tabular-nums">
             {Math.round(sun.altitude)}° {compassLabel(sun.azimuth)}
           </div>
         </div>
         <div className="rounded-2xl bg-white/[0.05] border border-white/[0.07] px-2.5 py-2">
-          <div className="text-white/40">Mond</div>
+          <div className="text-white/40">{t('Mond')}</div>
           <div className="text-white/85 tabular-nums">
-            {Math.round(moonIll.fraction * 100)} % · {moon.altitude > 0 ? `${Math.round(moon.altitude)}°` : 'unter'}
+            {Math.round(moonIll.fraction * 100)} % · {moon.altitude > 0 ? `${Math.round(moon.altitude)}°` : t('unter')}
           </div>
         </div>
         <div className="rounded-2xl bg-white/[0.05] border border-white/[0.07] px-2.5 py-2">
-          <div className="text-white/40">Wind</div>
+          <div className="text-white/40">{t('Wind')}</div>
           <div className="text-white/85 tabular-nums whitespace-nowrap">
             {Math.round(weather.windSpeed)} km/h
           </div>

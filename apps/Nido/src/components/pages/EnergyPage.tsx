@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Droplets, Loader2, Pencil, Plug, Sun, Trash2, XCircle, Zap } from 'lucide-react';
@@ -11,16 +12,16 @@ import { LiquidSelect } from '../ui/LiquidControls';
 import type { MeterConfig, MeterKind, MeterReading, MeterRole } from '../../types/os';
 
 const ROLE_META: Record<MeterRole, { label: string; icon: LucideIcon; color: string; hint: string; unit: string }> = {
-  grid: { label: 'Stromzähler (Netz)', icon: Zap, color: '#ffb367', hint: 'z. B. HomeWizard P1, Shelly Pro 3EM, Tasmota-Lesekopf', unit: 'W' },
-  solar: { label: 'Solar / Balkonkraftwerk', icon: Sun, color: '#ffd25e', hint: 'z. B. Shelly Plus PM, HomeWizard kWh-Zähler', unit: 'W' },
-  water: { label: 'Wasserzähler', icon: Droplets, color: '#6cc8ff', hint: 'HomeWizard Watermeter oder eigene JSON-Quelle', unit: 'l/min' }
+  grid: { label: t('Stromzähler (Netz)'), icon: Zap, color: '#ffb367', hint: t('z. B. HomeWizard P1, Shelly Pro 3EM, Tasmota-Lesekopf'), unit: 'W' },
+  solar: { label: t('Solar / Balkonkraftwerk'), icon: Sun, color: '#ffd25e', hint: t('z. B. Shelly Plus PM, HomeWizard kWh-Zähler'), unit: 'W' },
+  water: { label: t('Wasserzähler'), icon: Droplets, color: '#6cc8ff', hint: t('HomeWizard Watermeter oder eigene JSON-Quelle'), unit: 'l/min' }
 };
 
 const KIND_OPTIONS: { value: MeterKind; label: string; subtitle: string }[] = [
-  { value: 'homewizard', label: 'HomeWizard', subtitle: 'P1-Meter, kWh-Zähler, Watermeter (lokale API an)' },
-  { value: 'shelly', label: 'Shelly', subtitle: 'Gen1, Plus/Pro (Gen2/3), EM, 3EM, PM' },
-  { value: 'tasmota', label: 'Tasmota', subtitle: 'IR-Lesekopf / SML am digitalen Zähler' },
-  { value: 'http-json', label: 'Eigene Quelle (JSON)', subtitle: 'Beliebige URL + Pfad zum Wert' }
+  { value: 'homewizard', label: 'HomeWizard', subtitle: t('P1-Meter, kWh-Zähler, Watermeter (lokale API an)') },
+  { value: 'shelly', label: t('Shelly'), subtitle: t('Gen1, Plus/Pro (Gen2/3), EM, 3EM, PM') },
+  { value: 'tasmota', label: t('Tasmota'), subtitle: t('IR-Lesekopf / SML am digitalen Zähler') },
+  { value: 'http-json', label: t('Eigene Quelle (JSON)'), subtitle: t('Beliebige URL + Pfad zum Wert') }
 ];
 
 const PriceField: React.FC<{ label: string; value: number; unit: string; step?: number; onChange: (v: number) => void }> = ({
@@ -91,28 +92,26 @@ const MeterCard: React.FC<{ role: MeterRole }> = ({ role }) => {
           <div className="text-[14px] font-semibold">{meta.label}</div>
           <div className="text-[11.5px] text-white/50 truncate">
             {!meter
-              ? 'Nicht verbunden'
+              ? t('Nicht verbunden')
               : reading?.ok
                 ? `${KIND_OPTIONS.find((k) => k.value === meter.kind)?.label} · ${meter.ip || meter.url} · ${formatNumberDe(reading.value, role === 'water' ? 1 : 0)} ${meta.unit}${
-                    reading.total !== undefined ? ` · Stand ${formatNumberDe(reading.total, 2)} ${role === 'water' ? 'm³' : 'kWh'}` : ''
+                    reading.total !== undefined ? t(' · Stand {0} {1}', formatNumberDe(reading.total, 2), role === 'water' ? 'm³' : 'kWh') : ''
                   }`
-                : `Keine Antwort: ${reading?.error || 'wird geprüft …'}`}
+                : t('Keine Antwort: {0}', reading?.error || 'wird geprüft …')}
           </div>
         </div>
         {meter && !editing && (
           <>
-            <button onClick={() => setEditing(true)} className="glass-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label="Bearbeiten">
+            <button onClick={() => setEditing(true)} className="glass-btn w-9 h-9 rounded-full flex items-center justify-center" aria-label={t('Bearbeiten')}>
               <Pencil className="w-3.5 h-3.5" />
             </button>
-            <button onClick={() => deleteMeter(meter.id)} className="glass-btn w-9 h-9 rounded-full flex items-center justify-center text-rose-200" aria-label="Entfernen">
+            <button onClick={() => deleteMeter(meter.id)} className="glass-btn w-9 h-9 rounded-full flex items-center justify-center text-rose-200" aria-label={t('Entfernen')}>
               <Trash2 className="w-3.5 h-3.5" />
             </button>
           </>
         )}
         {!meter && !editing && (
-          <button onClick={() => setEditing(true)} className="liquid-btn-primary rounded-full px-4 py-2 text-[12px] font-semibold">
-            Koppeln
-          </button>
+          <button onClick={() => setEditing(true)} className="liquid-btn-primary rounded-full px-4 py-2 text-[12px] font-semibold">{t('Koppeln')}</button>
         )}
       </div>
 
@@ -130,8 +129,8 @@ const MeterCard: React.FC<{ role: MeterRole }> = ({ role }) => {
                 <>
                   <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="http://192.168.178.50/api/status" className="w-full h-11 rounded-2xl bg-white/[0.06] border border-white/12 px-3.5 text-[13px] outline-none" />
                   <div className="grid grid-cols-2 gap-2">
-                    <input value={powerPath} onChange={(e) => setPowerPath(e.target.value)} placeholder="Pfad Leistung, z. B. data.power" className="h-11 rounded-2xl bg-white/[0.06] border border-white/12 px-3.5 text-[13px] outline-none" />
-                    <input value={totalPath} onChange={(e) => setTotalPath(e.target.value)} placeholder="Pfad Zählerstand (optional)" className="h-11 rounded-2xl bg-white/[0.06] border border-white/12 px-3.5 text-[13px] outline-none" />
+                    <input value={powerPath} onChange={(e) => setPowerPath(e.target.value)} placeholder={t('Pfad Leistung, z. B. data.power')} className="h-11 rounded-2xl bg-white/[0.06] border border-white/12 px-3.5 text-[13px] outline-none" />
+                    <input value={totalPath} onChange={(e) => setTotalPath(e.target.value)} placeholder={t('Pfad Zählerstand (optional)')} className="h-11 rounded-2xl bg-white/[0.06] border border-white/12 px-3.5 text-[13px] outline-none" />
                   </div>
                 </>
               ) : (
@@ -141,14 +140,12 @@ const MeterCard: React.FC<{ role: MeterRole }> = ({ role }) => {
                 <div className={`rounded-2xl px-3 py-2 text-[12px] flex items-center gap-2 ${test.ok ? 'bg-emerald-400/12 text-emerald-100' : 'bg-rose-500/12 text-rose-100'}`}>
                   {test.ok ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
                   {test.ok
-                    ? `Verbunden: ${formatNumberDe(test.value, role === 'water' ? 1 : 0)} ${meta.unit}${test.total !== undefined ? ` · Stand ${formatNumberDe(test.total, 2)}` : ''}`
+                    ? `Verbunden: ${formatNumberDe(test.value, role === 'water' ? 1 : 0)} ${meta.unit}${test.total !== undefined ? t(' · Stand {0}', formatNumberDe(test.total, 2)) : ''}`
                     : test.error}
                 </div>
               )}
               <div className="flex gap-2">
-                <button onClick={() => setEditing(false)} className="glass-btn rounded-2xl px-4 h-11 text-[12.5px]">
-                  Abbrechen
-                </button>
+                <button onClick={() => setEditing(false)} className="glass-btn rounded-2xl px-4 h-11 text-[12.5px]">{t('Abbrechen')}</button>
                 <button
                   onClick={async () => {
                     setTesting(true);
@@ -157,8 +154,7 @@ const MeterCard: React.FC<{ role: MeterRole }> = ({ role }) => {
                   }}
                   className="glass-btn rounded-2xl px-4 h-11 text-[12.5px] flex items-center gap-1.5"
                 >
-                  {testing && <Loader2 className="w-3.5 h-3.5 animate-spin" />} Testen
-                </button>
+                  {testing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}{' '}{t('Testen')}</button>
                 <button
                   onClick={() => {
                     const { id: _id, ...rest } = draft();
@@ -166,9 +162,7 @@ const MeterCard: React.FC<{ role: MeterRole }> = ({ role }) => {
                     setEditing(false);
                   }}
                   className="flex-1 liquid-btn-primary rounded-2xl h-11 text-[12.5px] font-semibold"
-                >
-                  Speichern
-                </button>
+                >{t('Speichern')}</button>
               </div>
             </div>
           </motion.div>
@@ -194,8 +188,8 @@ export const EnergyPage: React.FC = () => {
   return (
     <div className="nido-energy-page pb-4 space-y-4">
       <div className="pt-1">
-        <h1 className="font-display text-[48px] leading-none">Energie</h1>
-        <p className="text-[13px] text-white/55 mt-1.5">Was dein Haus gerade verbraucht und was es kostet.</p>
+        <h1 className="font-display text-[48px] leading-none">{t('Energie')}</h1>
+        <p className="text-[13px] text-white/55 mt-1.5">{t('Was dein Haus gerade verbraucht und was es kostet.')}</p>
       </div>
 
       <section className="lg liquid-specular rounded-[30px] p-5">
@@ -203,62 +197,62 @@ export const EnergyPage: React.FC = () => {
         <EnergyCore />
         <div className="mt-4 rounded-[22px] bg-black/20 border border-white/[0.06] p-3">
           <div className="flex justify-between text-[11px] text-white/45 mb-1">
-            <span>Hausverbrauch, letzte 3 Minuten</span>
-            <span className="tabular-nums">{live.houseFromDevices ? 'aus Geräten' : 'vom Zähler'}</span>
+            <span>{t('Hausverbrauch, letzte 3 Minuten')}</span>
+            <span className="tabular-nums">{live.houseFromDevices ? t('aus Geräten') : t('vom Zähler')}</span>
           </div>
           {powerHistory.length > 2 ? (
             <SmoothEnergyChart values={powerHistory} height={110} accent="#ffb367" />
           ) : (
-            <div className="h-[110px] flex items-center justify-center text-[12px] text-white/40">Noch keine Messwerte</div>
+            <div className="h-[110px] flex items-center justify-center text-[12px] text-white/40">{t('Noch keine Messwerte')}</div>
           )}
         </div>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section className="lg rounded-[30px] p-5">
-          <div className="label-caps mb-3">Kosten & Verbrauch</div>
+          <div className="label-caps mb-3">{t('Kosten & Verbrauch')}</div>
           <div className="flex items-end gap-6">
             <div>
-              <div className="text-[11px] text-white/45">Heute</div>
+              <div className="text-[11px] text-white/45">{t('Heute')}</div>
               <div className="font-display text-[44px] leading-none tabular-nums">{formatEuro(c.costDay)}</div>
             </div>
             <div>
-              <div className="text-[11px] text-white/45">Monat bisher</div>
+              <div className="text-[11px] text-white/45">{t('Monat bisher')}</div>
               <div className="font-display text-[30px] leading-none tabular-nums text-white/85">{formatEuro(c.costMonth)}</div>
             </div>
             <div>
-              <div className="text-[11px] text-white/45">Hochrechnung</div>
+              <div className="text-[11px] text-white/45">{t('Hochrechnung')}</div>
               <div className="font-display text-[30px] leading-none tabular-nums text-accent">{formatEuro(c.forecastMonth)}</div>
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4">
-            {stat('Netz heute', c.importDay, 'kWh')}
-            {stat('Netz Monat', c.importMonth, 'kWh', 1)}
-            {stat('Eingespeist heute', c.exportDay, 'kWh')}
-            {stat('Solar heute', c.solarDay, 'kWh')}
-            {stat('Solar Monat', c.solarMonth, 'kWh', 1)}
-            {stat('Wasser heute', c.waterDayM3 !== null ? c.waterDayM3 * 1000 : null, 'l', 0)}
+            {stat(t('Netz heute'), c.importDay, 'kWh')}
+            {stat(t('Netz Monat'), c.importMonth, 'kWh', 1)}
+            {stat(t('Eingespeist heute'), c.exportDay, 'kWh')}
+            {stat(t('Solar heute'), c.solarDay, 'kWh')}
+            {stat(t('Solar Monat'), c.solarMonth, 'kWh', 1)}
+            {stat(t('Wasser heute'), c.waterDayM3 !== null ? c.waterDayM3 * 1000 : null, 'l', 0)}
           </div>
-          {c.estimated && <div className="text-[11px] text-white/45 mt-2">Ohne Stromzähler: aus den Messungen der Geräte aufaddiert (Schätzung).</div>}
+          {c.estimated && <div className="text-[11px] text-white/45 mt-2">{t('Ohne Stromzähler: aus den Messungen der Geräte aufaddiert (Schätzung).')}</div>}
 
-          <div className="label-caps mt-5 mb-2">Deine Preise</div>
+          <div className="label-caps mt-5 mb-2">{t('Deine Preise')}</div>
           <div className="grid grid-cols-2 gap-2">
-            <PriceField label="Strompreis" value={settings.energyPrice} unit="€/kWh" onChange={(v) => updateSettings({ energyPrice: v })} />
-            <PriceField label="Einspeisung" value={settings.feedInPrice} unit="€/kWh" onChange={(v) => updateSettings({ feedInPrice: v })} />
-            <PriceField label="Wasser + Abwasser" value={settings.waterPrice} unit="€/m³" step={0.1} onChange={(v) => updateSettings({ waterPrice: v })} />
-            <PriceField label="Grundgebühr Strom" value={settings.baseFeeMonthly} unit="€/Monat" step={0.5} onChange={(v) => updateSettings({ baseFeeMonthly: v })} />
+            <PriceField label={t('Strompreis')} value={settings.energyPrice} unit="€/kWh" onChange={(v) => updateSettings({ energyPrice: v })} />
+            <PriceField label={t('Einspeisung')} value={settings.feedInPrice} unit="€/kWh" onChange={(v) => updateSettings({ feedInPrice: v })} />
+            <PriceField label={t('Wasser + Abwasser')} value={settings.waterPrice} unit="€/m³" step={0.1} onChange={(v) => updateSettings({ waterPrice: v })} />
+            <PriceField label={t('Grundgebühr Strom')} value={settings.baseFeeMonthly} unit="€/Monat" step={0.5} onChange={(v) => updateSettings({ baseFeeMonthly: v })} />
           </div>
         </section>
 
         <section className="space-y-3">
-          <div className="label-caps px-1">Zähler koppeln</div>
+          <div className="label-caps px-1">{t('Zähler koppeln')}</div>
           <MeterCard role="grid" />
           <MeterCard role="solar" />
           <MeterCard role="water" />
           <div className="lg rounded-[26px] p-4">
             <div className="flex items-center gap-2 mb-2">
               <Plug className="w-4 h-4 text-white/60" />
-              <span className="label-caps">Größte Verbraucher jetzt</span>
+              <span className="label-caps">{t('Größte Verbraucher jetzt')}</span>
             </div>
             {consumers.length ? (
               <div className="space-y-1.5">
@@ -277,7 +271,7 @@ export const EnergyPage: React.FC = () => {
                 })}
               </div>
             ) : (
-              <div className="text-[12px] text-white/45">Steckdosen mit Strommessung (Shelly, Tapo, …) erscheinen hier.</div>
+              <div className="text-[12px] text-white/45">{t('Steckdosen mit Strommessung (Shelly, Tapo, …) erscheinen hier.')}</div>
             )}
           </div>
         </section>

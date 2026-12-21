@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import { httpRequest } from './nativeBridge';
 import type { SmartDevice } from '../types/os';
 
@@ -39,7 +40,7 @@ export async function discoverBridges(): Promise<DiscoveredHueBridge[]> {
 
 export async function pairBridge(ip: string): Promise<{ ok: boolean; username?: string; message: string }> {
   const cleanIp = ip.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
-  if (!cleanIp) return { ok: false, message: 'Bitte Bridge IP angeben' };
+  if (!cleanIp) return { ok: false, message: t('Bitte Bridge IP angeben') };
   const res = await httpRequest({
     url: `http://${cleanIp}/api`,
     method: 'POST',
@@ -48,16 +49,16 @@ export async function pairBridge(ip: string): Promise<{ ok: boolean; username?: 
     timeoutMs: 5000
   });
   if (!res.ok || !Array.isArray(res.data) || res.data.length === 0) {
-    return { ok: false, message: res.error || 'Bridge nicht erreichbar' };
+    return { ok: false, message: res.error || t('Bridge nicht erreichbar') };
   }
   const entry = res.data[0] as { success?: { username: string }; error?: { type: number; description: string } };
   if (entry.success?.username) {
-    return { ok: true, username: entry.success.username, message: 'Bridge gekoppelt' };
+    return { ok: true, username: entry.success.username, message: t('Bridge gekoppelt') };
   }
   if (entry.error?.type === 101) {
-    return { ok: false, message: 'Bitte Link-Taste auf der Hue Bridge drücken und erneut versuchen' };
+    return { ok: false, message: t('Bitte Link-Taste auf der Hue Bridge drücken und erneut versuchen') };
   }
-  return { ok: false, message: entry.error?.description || 'Kopplung fehlgeschlagen' };
+  return { ok: false, message: entry.error?.description || t('Kopplung fehlgeschlagen') };
 }
 
 export async function fetchHueLights(ip: string, username: string, defaultRoomId: string): Promise<SmartDevice[]> {
@@ -89,7 +90,7 @@ export async function fetchHueLights(ip: string, username: string, defaultRoomId
     const bri = info.state?.bri ?? 200;
     return {
       id: `hue-${lightId}`,
-      name: info.name || `Hue Lampe ${lightId}`,
+      name: info.name || t('Hue Lampe {0}', lightId),
       roomId: defaultRoomId,
       category: 'light',
       brand: 'Philips Hue',

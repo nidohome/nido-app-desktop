@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { nido, toast } from '@nido/ui';
 
@@ -10,7 +11,7 @@ export function useUpload() {
   const put = (p: Partial<UploadState>) => { st.current = { ...(st.current || { total: 0, done: 0, dup: 0, running: false, failed: [] }), ...p }; setState(st.current); };
   const run = useCallback(async () => {
     if (running.current) return; running.current = true; put({ running: true });
-    const lock = await (navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } }).wakeLock?.request('screen').catch(() => null);
+    const lock = await (navigator as Navigator & { wakeLock?: { request(it: 'screen'): Promise<{ release(): Promise<void> }> } }).wakeLock?.request('screen').catch(() => null);
     while (queue.current.length) {
       const f = queue.current.shift()!; abort.current = new AbortController();
       try {
@@ -27,7 +28,7 @@ export function useUpload() {
   }, []);
   const add = useCallback((files: File[]) => {
     const ok = files.filter((f) => /^(image|video)\//.test(f.type) || /\.(heic|heif|dng|cr2|cr3|nef|arw|raf|mov)$/i.test(f.name));
-    if (!ok.length) { if (files.length) toast('Das sind keine Fotos oder Videos', true); return; }
+    if (!ok.length) { if (files.length) toast(t('Das sind keine Fotos oder Videos'), true); return; }
     if (!running.current) st.current = null;
     queue.current.push(...ok); put({ total: (st.current?.total || 0) + ok.length }); void run();
   }, [run]);

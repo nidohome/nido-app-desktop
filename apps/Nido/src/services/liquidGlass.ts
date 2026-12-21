@@ -85,8 +85,8 @@ function buildMap(w: number, h: number, radius: number): string {
           ny = Math.sign(py);
         }
         // Gewölbte Kante: steil am Rand, weich auslaufend (Kreisprofil)
-        const t = 1 - Math.max(0, inside) / bezel;
-        const mag = 1 - Math.sqrt(1 - t * t);
+        const it = 1 - Math.max(0, inside) / bezel;
+        const mag = 1 - Math.sqrt(1 - it * it);
         dx = -nx * mag;
         dy = -ny * mag;
       }

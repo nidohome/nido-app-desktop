@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 export interface MoonInfo {
   phase: number;
   illuminationPct: number;
@@ -19,15 +20,15 @@ export function getMoonInfo(date: Date = new Date()): MoonInfo {
   const illuminationPct = Math.round(illumination * 100);
   const waxing = cycle <= 0.5;
 
-  let name = 'Neumond';
-  if (cycle < 0.03 || cycle >= 0.97) name = 'Neumond';
-  else if (cycle < 0.22) name = 'Zunehmende Sichel';
-  else if (cycle < 0.28) name = 'Erstes Viertel';
-  else if (cycle < 0.47) name = 'Zunehmender Mond';
-  else if (cycle < 0.53) name = 'Vollmond';
-  else if (cycle < 0.72) name = 'Abnehmender Mond';
-  else if (cycle < 0.78) name = 'Letztes Viertel';
-  else name = 'Abnehmende Sichel';
+  let name = t('Neumond');
+  if (cycle < 0.03 || cycle >= 0.97) name = t('Neumond');
+  else if (cycle < 0.22) name = t('Zunehmende Sichel');
+  else if (cycle < 0.28) name = t('Erstes Viertel');
+  else if (cycle < 0.47) name = t('Zunehmender Mond');
+  else if (cycle < 0.53) name = t('Vollmond');
+  else if (cycle < 0.72) name = t('Abnehmender Mond');
+  else if (cycle < 0.78) name = t('Letztes Viertel');
+  else name = t('Abnehmende Sichel');
 
   return {
     phase: cycle,

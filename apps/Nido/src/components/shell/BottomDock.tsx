@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React from 'react';
 import { DoorOpen, Gauge, Globe, LayoutGrid, Lightbulb, Settings, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -5,13 +6,13 @@ import { useOSStore } from '../../store/useOSStore';
 import type { PageId } from '../../types/os';
 
 const DOCK_ITEMS: { id: PageId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'home', label: 'Übersicht', icon: LayoutGrid },
-  { id: 'rooms', label: 'Räume', icon: DoorOpen },
-  { id: 'devices', label: 'Geräte', icon: Lightbulb },
-  { id: 'energy', label: 'Energie', icon: Gauge },
-  { id: 'doors', label: 'Sicherheit', icon: ShieldCheck },
-  { id: 'browser', label: 'Web', icon: Globe },
-  { id: 'settings', label: 'Einstellungen', icon: Settings }
+  { id: 'home', label: t('Übersicht'), icon: LayoutGrid },
+  { id: 'rooms', label: t('Räume'), icon: DoorOpen },
+  { id: 'devices', label: t('Geräte'), icon: Lightbulb },
+  { id: 'energy', label: t('Energie'), icon: Gauge },
+  { id: 'doors', label: t('Sicherheit'), icon: ShieldCheck },
+  { id: 'browser', label: t('Web'), icon: Globe },
+  { id: 'settings', label: t('Einstellungen'), icon: Settings }
 ];
 
 /** Schwebendes Glas-Dock der erweiterten Ansicht */
@@ -21,7 +22,7 @@ const WALL_HIDDEN: PageId[] = ['browser', 'connectivity', 'settings'];
 
 export const BottomDock: React.FC<{ simple?: boolean; locked?: boolean }> = ({ simple = false, locked = false }) => {
   const { activePage, navigate } = useOSStore();
-  const all = simple ? DOCK_ITEMS.filter((i) => SIMPLE_IDS.includes(i.id)).map((i) => (i.id === 'home' ? { ...i, label: 'Zuhause' } : i)) : DOCK_ITEMS;
+  const all = simple ? DOCK_ITEMS.filter((i) => SIMPLE_IDS.includes(i.id)).map((i) => (i.id === 'home' ? { ...i, label: t('Zuhause') } : i)) : DOCK_ITEMS;
   const items = locked ? all.filter((i) => !WALL_HIDDEN.includes(i.id)) : all;
 
   return (

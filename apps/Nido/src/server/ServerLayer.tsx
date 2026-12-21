@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FolderOpen, Images, LayoutGrid, Lock, PlayCircle, Settings2, Smartphone, X } from 'lucide-react';
@@ -11,7 +12,7 @@ import { closePin, usePinRequest } from './remote';
 import { becomeWall, lockWall, rememberAsked, unlockWall, useWallLocked, wallAsked } from './wall';
 import { openServerPage } from './ServerAddModal';
 
-const asText = (e: unknown) => (e instanceof Error ? e.message : 'Das hat nicht geklappt');
+const asText = (e: unknown) => (e instanceof Error ? e.message : t('Das hat nicht geklappt'));
 
 /** Alles, was mit Nido Server über der Oberfläche liegt: Meldungen, Tür-PIN, Wand-Sperre und die Frage nach dem Wand-Dashboard */
 export const ServerLayer: React.FC = () => {
@@ -39,15 +40,15 @@ export const ServerLayer: React.FC = () => {
     <Portal>
       <div className="nido-server-layer fixed z-[120] bottom-24 left-0 right-0 flex flex-col items-center gap-2 px-4 pointer-events-none" aria-live="polite">
         <AnimatePresence>
-          {toasts.map((t) => (
+          {toasts.map((it) => (
             <motion.div
-              key={t.id}
+              key={it.id}
               initial={{ opacity: 0, y: 14, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6 }}
-              className={`liquid-glass-strong rounded-full px-5 py-2.5 text-[13px] font-medium ${t.bad ? 'text-rose-100' : 'text-white'}`}
+              className={`liquid-glass-strong rounded-full px-5 py-2.5 text-[13px] font-medium ${it.bad ? 'text-rose-100' : 'text-white'}`}
             >
-              {t.text}
+              {it.text}
             </motion.div>
           ))}
         </AnimatePresence>
@@ -56,7 +57,7 @@ export const ServerLayer: React.FC = () => {
       {pin && (
         <PinModal
           title={pin.name}
-          hint={pin.action === 'latch' ? 'PIN zum Öffnen der Tür' : 'PIN zum Aufschließen'}
+          hint={pin.action === 'latch' ? t('PIN zum Öffnen der Tür') : t('PIN zum Aufschließen')}
           verify={async (p) => {
             const r = await lockCommand(pin.deviceId, pin.action, p);
             return r === 'ok' ? null : r;
@@ -96,23 +97,14 @@ export const WallDialog: React.FC<{ onClose: () => void; rooms: number }> = ({ o
             setBusy(false);
           }}
         >
-          <h2 className="font-display text-[34px] leading-[1.05]">Dieses Gerät als festes Wand-Dashboard nutzen?</h2>
-          <p className="mt-3 text-[13.5px] leading-relaxed text-white/65">
-            Dann bleibt der Bildschirm an, zeigt in Ruhe Uhr, Wetter und Fotos, und in die Einstellungen kommt nur, wer die Admin-PIN kennt. Das Tablet
-            sieht {rooms === 1 ? 'deinen Raum' : `deine ${rooms} Räume`}; ändern kannst du das in der Verwaltung.
-          </p>
-          <label className="block mt-5 text-[12.5px] text-white/60" htmlFor="wn">
-            Name
-          </label>
+          <h2 className="font-display text-[34px] leading-[1.05]">{t('Dieses Gerät als festes Wand-Dashboard nutzen?')}</h2>
+          <p className="mt-3 text-[13.5px] leading-relaxed text-white/65">{t('Dann bleibt der Bildschirm an, zeigt in Ruhe Uhr, Wetter und Fotos, und in die Einstellungen kommt nur, wer die Admin-PIN kennt. Das Tablet sieht {0}; ändern kannst du das in der Verwaltung.', rooms === 1 ? 'deinen Raum' : `deine ${rooms} Räume`)}</p>
+          <label className="block mt-5 text-[12.5px] text-white/60" htmlFor="wn">{t('Name')}</label>
           <input id="wn" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} className="mt-1.5 w-full h-12 rounded-2xl bg-black/30 border border-white/15 px-4 text-[15px] outline-none focus:border-[#ffbe7a]/70" />
           {error && <p role="alert" className="mt-3 text-[13px] text-rose-200">{error}</p>}
           <div className="mt-6 grid grid-cols-2 gap-2.5">
-            <button type="button" className="glass-btn h-12 rounded-2xl text-[14px]" onClick={() => { rememberAsked(); onClose(); }}>
-              Nein
-            </button>
-            <button className="liquid-btn-primary h-12 rounded-2xl text-[14px] font-semibold" disabled={busy}>
-              Als Wand-Dashboard
-            </button>
+            <button type="button" className="glass-btn h-12 rounded-2xl text-[14px]" onClick={() => { rememberAsked(); onClose(); }}>{t('Nein')}</button>
+            <button className="liquid-btn-primary h-12 rounded-2xl text-[14px] font-semibold" disabled={busy}>{t('Als Wand-Dashboard')}</button>
           </div>
         </motion.form>
       </div>
@@ -121,11 +113,11 @@ export const WallDialog: React.FC<{ onClose: () => void; rooms: number }> = ({ o
 };
 
 const APPS = [
-  { path: '/photos/', name: 'Photos', icon: Images, who: ['admin', 'member'] },
-  { path: '/files/', name: 'Files', icon: FolderOpen, who: ['admin', 'member'] },
-  { path: '/media/', name: 'Media', icon: PlayCircle, who: ['admin', 'member'] },
-  { path: '/control/', name: 'Steuerung', icon: Smartphone, who: ['admin', 'member', 'guest'] },
-  { path: '/admin/', name: 'Verwaltung', icon: Settings2, who: ['admin'] }
+  { path: '/photos/', name: t('Photos'), icon: Images, who: ['admin', 'member'] },
+  { path: '/files/', name: t('Files'), icon: FolderOpen, who: ['admin', 'member'] },
+  { path: '/media/', name: t('Media'), icon: PlayCircle, who: ['admin', 'member'] },
+  { path: '/control/', name: t('Steuerung'), icon: Smartphone, who: ['admin', 'member', 'guest'] },
+  { path: '/admin/', name: t('Verwaltung'), icon: Settings2, who: ['admin'] }
 ];
 
 /** Oberleiste: andere Nido Apps bzw. am Wand-Tablet das Schloss */
@@ -140,19 +132,19 @@ export const ServerButtons: React.FC = () => {
   const btn = 'lg w-10 h-10 rounded-full flex items-center justify-center transition active:scale-90';
   return (
     <>
-      {!server.online && <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-rose-500/25 border border-rose-300/40 text-rose-50">Server nicht erreichbar</span>}
+      {!server.online && <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-rose-500/25 border border-rose-300/40 text-rose-50">{t('Server nicht erreichbar')}</span>}
       {role === 'wall' ? (
-        <button className={btn} aria-label={locked ? 'Entsperren' : 'Sperren'} onClick={() => (locked ? setPin(true) : lockWall())}>
+        <button className={btn} aria-label={locked ? t('Entsperren') : t('Sperren')} onClick={() => (locked ? setPin(true) : lockWall())}>
           <Lock className={`w-4 h-4 ${locked ? 'text-white/60' : 'text-accent'}`} />
         </button>
       ) : (
-        <button className={btn} aria-label="Nido Apps" onClick={() => setOpen(true)}>
+        <button className={btn} aria-label={t('Nido Apps')} onClick={() => setOpen(true)}>
           <LayoutGrid className="w-4 h-4" />
         </button>
       )}
       {pin && (
         <PinModal
-          title="Wand-Modus entsperren"
+          title={t('Wand-Modus entsperren')}
           hint="Admin-PIN"
           verify={(p) => unlockWall(p).then(() => null, asText)}
           onSuccess={() => setPin(false)}
@@ -169,8 +161,8 @@ export const ServerButtons: React.FC = () => {
               className="absolute top-16 right-3 sm:right-4 w-[min(340px,calc(100vw-24px))] liquid-glass-strong rounded-[30px] p-4 text-white"
             >
               <div className="flex items-center justify-between pl-2 pb-3">
-                <span className="text-[14px] font-semibold truncate">{server.settings?.homeName || 'Nido'}</span>
-                <button onClick={() => setOpen(false)} className="w-9 h-9 rounded-full glass-btn flex items-center justify-center" aria-label="Schließen">
+                <span className="text-[14px] font-semibold truncate">{server.settings?.homeName || t('Nido')}</span>
+                <button onClick={() => setOpen(false)} className="w-9 h-9 rounded-full glass-btn flex items-center justify-center" aria-label={t('Schließen')}>
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -181,7 +173,7 @@ export const ServerButtons: React.FC = () => {
                   </button>
                 ))}
               </div>
-              {!nido.sameOrigin && <p className="mt-3 px-2 text-[11.5px] text-white/50">Öffnet sich im Browser.</p>}
+              {!nido.sameOrigin && <p className="mt-3 px-2 text-[11.5px] text-white/50">{t('Öffnet sich im Browser.')}</p>}
             </motion.div>
           </div>
         </Portal>

@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import type { SmartDevice } from '../../types/os';
@@ -12,21 +13,21 @@ import { hexToHsv, hsvToHex, hueName, kelvinName, kelvinToHex } from '../../serv
  */
 
 const WHITE_PRESETS = [
-  { kelvin: 2200, label: 'Kerze' },
-  { kelvin: 2700, label: 'Warm' },
-  { kelvin: 4000, label: 'Neutral' },
-  { kelvin: 6500, label: 'Tag' }
+  { kelvin: 2200, label: t('Kerze') },
+  { kelvin: 2700, label: t('Warm') },
+  { kelvin: 4000, label: t('Neutral') },
+  { kelvin: 6500, label: t('Tag') }
 ];
 
 const COLOR_PRESETS = [
-  { h: 0, label: 'Rot' },
-  { h: 28, label: 'Orange' },
-  { h: 52, label: 'Gelb' },
-  { h: 120, label: 'Grün' },
-  { h: 178, label: 'Türkis' },
-  { h: 220, label: 'Blau' },
-  { h: 268, label: 'Lila' },
-  { h: 318, label: 'Pink' }
+  { h: 0, label: t('Rot') },
+  { h: 28, label: t('Orange') },
+  { h: 52, label: t('Gelb') },
+  { h: 120, label: t('Grün') },
+  { h: 178, label: t('Türkis') },
+  { h: 220, label: t('Blau') },
+  { h: 268, label: t('Lila') },
+  { h: 318, label: t('Pink') }
 ];
 
 const K_MIN = 2200;
@@ -80,8 +81,8 @@ export const LightColorControl: React.FC<Props> = ({ device, onColor, onColorTem
       <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-black/30 border border-white/12 text-xs">
         {(
           [
-            { id: 'temp', label: 'Weiß', swatch: KELVIN_GRADIENT },
-            { id: 'color', label: 'Farbe', swatch: HUE_GRADIENT }
+            { id: 'temp', label: t('Weiß'), swatch: KELVIN_GRADIENT },
+            { id: 'color', label: t('Farbe'), swatch: HUE_GRADIENT }
           ] as const
         ).map((tab) => (
           <button
@@ -120,7 +121,7 @@ export const LightColorControl: React.FC<Props> = ({ device, onColor, onColorTem
             })}
           </div>
           <LiquidSlider
-            label="Weißton"
+            label={t('Weißton')}
             value={kelvin}
             min={K_MIN}
             max={K_MAX}
@@ -157,7 +158,7 @@ export const LightColorControl: React.FC<Props> = ({ device, onColor, onColorTem
             })}
           </div>
           <LiquidSlider
-            label="Farbton"
+            label={t('Farbton')}
             value={hsv.h}
             min={0}
             max={359}
@@ -167,14 +168,14 @@ export const LightColorControl: React.FC<Props> = ({ device, onColor, onColorTem
             valueLabel={(h) => hueName(h)}
           />
           <LiquidSlider
-            label="Intensität"
+            label={t('Intensität')}
             value={hsv.s}
             min={0}
             max={100}
             onChange={(s) => sendHsv(hsv.h, s)}
             trackBackground={`linear-gradient(90deg, #ffffff, ${hsvToHex(hsv.h, 1)})`}
             thumbColor={hsvToHex(hsv.h, hsv.s / 100)}
-            valueLabel={(s) => (s < 15 ? `fast Weiß · ${s} %` : `${s} %`)}
+            valueLabel={(s) => (s < 15 ? t('fast Weiß · {0} %', s) : `${s} %`)}
           />
         </>
       )}

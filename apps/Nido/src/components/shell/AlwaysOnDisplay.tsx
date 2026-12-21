@@ -1,3 +1,4 @@
+import { t, locale } from '@nido/ui/lang';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { animate, AnimatePresence, motion, useMotionValue, useTransform } from 'framer-motion';
 import { ChevronUp, Lightbulb, Lock, LockOpen, Zap } from 'lucide-react';
@@ -33,8 +34,8 @@ export const AlwaysOnDisplay: React.FC = () => {
   const startT = useRef(0);
 
   useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(t);
+    const it = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(it);
   }, []);
 
   useEffect(() => {
@@ -101,7 +102,7 @@ export const AlwaysOnDisplay: React.FC = () => {
   const hh = String(now.getHours()).padStart(2, '0');
   const mm = String(now.getMinutes()).padStart(2, '0');
   const ss = String(now.getSeconds()).padStart(2, '0');
-  const dateStr = now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dateStr = now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
   const lightsOn = devices.filter((d) => d.isOn && d.category === 'light').length;
   const unlocked = doors.filter((d) => !d.locked).length;
   const power = formatWatts(live.houseW);
@@ -192,12 +193,12 @@ export const AlwaysOnDisplay: React.FC = () => {
                 {settings.aodShowStatus && (
                   <>
                     <span className="lg rounded-full px-3.5 py-1.5 flex items-center gap-1.5 text-[13px] text-white/85">
-                      <Lightbulb className="w-3.5 h-3.5 text-solar" /> {lightsOn ? `${lightsOn} an` : 'Lichter aus'}
+                      <Lightbulb className="w-3.5 h-3.5 text-solar" /> {lightsOn ? t('{0} an', lightsOn) : t('Lichter aus')}
                     </span>
                     {doors.length > 0 && (
                       <span className="lg rounded-full px-3.5 py-1.5 flex items-center gap-1.5 text-[13px] text-white/85">
                         {unlocked ? <LockOpen className="w-3.5 h-3.5 text-ember" /> : <Lock className="w-3.5 h-3.5 text-mint" />}
-                        {unlocked ? `${unlocked} offen` : 'verschlossen'}
+                        {unlocked ? t('{0} offen', unlocked) : t('verschlossen')}
                       </span>
                     )}
                   </>
@@ -206,7 +207,7 @@ export const AlwaysOnDisplay: React.FC = () => {
 
               {ringEvent && (
                 <div className="mt-5 lg rounded-2xl px-4 py-2.5 text-[13px] text-white anim-soft-pulse">
-                  {ringEvent.kind === 'ding' ? 'Es klingelt' : 'Bewegung'} · {ringEvent.cameraName}
+                  {ringEvent.kind === 'ding' ? t('Es klingelt') : t('Bewegung')} · {ringEvent.cameraName}
                 </div>
               )}
             </motion.div>
@@ -216,7 +217,7 @@ export const AlwaysOnDisplay: React.FC = () => {
         {/* Griff + Hinweis */}
         <motion.div style={{ opacity: hintOpacity }} className="absolute bottom-7 left-0 right-0 flex flex-col items-center gap-2 pointer-events-none">
           <ChevronUp className="w-5 h-5 text-white/60 anim-hint" />
-          <span className="text-[12px] tracking-wide text-white/50">Nach oben wischen zum Entsperren</span>
+          <span className="text-[12px] tracking-wide text-white/50">{t('Nach oben wischen zum Entsperren')}</span>
           <span className="mt-1 w-32 h-[5px] rounded-full bg-white/55 shadow-[0_0_12px_color-mix(in_srgb,_var(--ink,#fff)_35%,_transparent)]" />
         </motion.div>
       </motion.div>

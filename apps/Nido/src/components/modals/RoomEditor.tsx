@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Trash2, X } from 'lucide-react';
@@ -16,7 +17,7 @@ export const RoomEditor: React.FC<{ room?: Room | null; onClose: () => void; onS
   const count = room ? devices.filter((d) => d.roomId === room.id).length : 0;
 
   const save = () => {
-    const n = name.trim() || ROOM_ICONS[icon]?.label || 'Raum';
+    const n = name.trim() || ROOM_ICONS[icon]?.label || t('Raum');
     if (room) {
       updateRoom(room.id, { name: n, icon, accent });
       onSaved?.({ ...room, name: n, icon, accent });
@@ -46,10 +47,10 @@ export const RoomEditor: React.FC<{ room?: Room | null; onClose: () => void; onS
       >
         <div className="flex items-center justify-between">
           <div>
-            <div className="label-caps">{room ? 'Raum bearbeiten' : 'Neuer Raum'}</div>
+            <div className="label-caps">{room ? t('Raum bearbeiten') : t('Neuer Raum')}</div>
             <div className="font-display text-3xl mt-0.5">{name.trim() || ROOM_ICONS[icon]?.label}</div>
           </div>
-          <button onClick={onClose} className="w-9 h-9 rounded-full glass-btn flex items-center justify-center" aria-label="Schließen">
+          <button onClick={onClose} className="w-9 h-9 rounded-full glass-btn flex items-center justify-center" aria-label={t('Schließen')}>
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -59,11 +60,11 @@ export const RoomEditor: React.FC<{ room?: Room | null; onClose: () => void; onS
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && save()}
-          placeholder={`Name, z. B. ${ROOM_ICONS[icon]?.label}`}
+          placeholder={t('Name, z. B. {0}', ROOM_ICONS[icon]?.label)}
           className="mt-5 w-full h-12 rounded-2xl bg-white/[0.06] border border-white/12 px-4 text-[15px] outline-none focus:border-accent/60 placeholder:text-white/35"
         />
 
-        <div className="label-caps mt-5 mb-2">Symbol</div>
+        <div className="label-caps mt-5 mb-2">{t('Symbol')}</div>
         <div className="grid grid-cols-10 gap-1.5">
           {Object.entries(ROOM_ICONS).map(([key, meta]) => {
             const Icon = meta.icon;
@@ -89,7 +90,7 @@ export const RoomEditor: React.FC<{ room?: Room | null; onClose: () => void; onS
           })}
         </div>
 
-        <div className="label-caps mt-5 mb-2">Farbe</div>
+        <div className="label-caps mt-5 mb-2">{t('Farbe')}</div>
         <div className="flex gap-2">
           {ROOM_ACCENTS.map((c) => (
             <button
@@ -118,11 +119,11 @@ export const RoomEditor: React.FC<{ room?: Room | null; onClose: () => void; onS
               }`}
             >
               <Trash2 className="w-4 h-4" />
-              {confirmDelete ? (count ? `Löschen (${count} Geräte → ohne Raum)` : 'Wirklich löschen') : 'Löschen'}
+              {confirmDelete ? (count ? t('Löschen ({0} Geräte → ohne Raum)', count) : t('Wirklich löschen')) : t('Löschen')}
             </button>
           )}
           <button onClick={save} className="flex-1 h-12 rounded-2xl liquid-btn-primary text-sm font-semibold">
-            {room ? 'Speichern' : 'Raum anlegen'}
+            {room ? t('Speichern') : t('Raum anlegen')}
           </button>
         </div>
       </motion.div>

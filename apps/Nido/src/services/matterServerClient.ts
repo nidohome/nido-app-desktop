@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 /**
  * Client für den python-matter-server (https://github.com/home-assistant-libs/python-matter-server),
  * den Standard-Matter-Controller aus dem Home-Assistant-Umfeld. Er spricht JSON über WebSocket
@@ -76,14 +77,14 @@ class MatterServerConnection {
         this.reset(msg);
         reject(new MatterServerError(msg));
       };
-      const timer = setTimeout(() => fail(`Matter-Server unter ${this.url} antwortet nicht`), CONNECT_TIMEOUT_MS);
+      const timer = setTimeout(() => fail(t('Matter-Server unter {0} antwortet nicht', this.url)), CONNECT_TIMEOUT_MS);
 
       let ws: WebSocket;
       try {
         ws = new WebSocket(this.url);
       } catch {
         clearTimeout(timer);
-        fail(`Ungültige Matter-Server-Adresse: ${this.url}`);
+        fail(t('Ungültige Matter-Server-Adresse: {0}', this.url));
         return;
       }
       this.ws = ws;
@@ -107,12 +108,12 @@ class MatterServerConnection {
       };
       ws.onerror = () => {
         clearTimeout(timer);
-        fail(`Matter-Server unter ${this.url} nicht erreichbar`);
+        fail(t('Matter-Server unter {0} nicht erreichbar', this.url));
       };
       ws.onclose = () => {
         clearTimeout(timer);
-        if (!settled) fail(`Matter-Server unter ${this.url} hat die Verbindung geschlossen`);
-        else this.reset('Verbindung zum Matter-Server getrennt');
+        if (!settled) fail(t('Matter-Server unter {0} hat die Verbindung geschlossen', this.url));
+        else this.reset(t('Verbindung zum Matter-Server getrennt'));
       };
     });
     return this.ready;
@@ -133,7 +134,7 @@ class MatterServerConnection {
     this.pending.delete(id);
     clearTimeout(p.timer);
     if ('error_code' in msg) {
-      const details = typeof msg.details === 'string' && msg.details ? msg.details : `Fehlercode ${String(msg.error_code)}`;
+      const details = typeof msg.details === 'string' && msg.details ? msg.details : t('Fehlercode {0}', String(msg.error_code));
       p.reject(new MatterServerError(details, Number(msg.error_code)));
     } else {
       p.resolve(msg.result);
@@ -176,12 +177,12 @@ class MatterServerConnection {
   async send<T>(command: string, args: Record<string, unknown> = {}, timeoutMs = 15000): Promise<T> {
     await this.connect();
     const ws = this.ws;
-    if (!ws || ws.readyState !== WebSocket.OPEN) throw new MatterServerError('Keine Verbindung zum Matter-Server');
+    if (!ws || ws.readyState !== WebSocket.OPEN) throw new MatterServerError(t('Keine Verbindung zum Matter-Server'));
     const messageId = String(this.nextId++);
     return new Promise<T>((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(messageId);
-        reject(new MatterServerError(`Zeitüberschreitung bei „${command}“`));
+        reject(new MatterServerError(t('Zeitüberschreitung bei „{0}“', command)));
       }, timeoutMs);
       this.pending.set(messageId, { resolve: resolve as (v: unknown) => void, reject, timer });
       ws.send(JSON.stringify({ message_id: messageId, command, args }));
@@ -252,7 +253,7 @@ export async function getNode(serverUrl: string, nodeId: number, refresh = false
   const cached = nodeCache.get(key);
   if (cached && !refresh) return cached;
   const node = await getMatterServer(serverUrl).send<MatterNode | null>('get_node', { node_id: nodeId });
-  if (!node) throw new MatterServerError(`Node ${nodeId} ist dem Matter-Server nicht bekannt`);
+  if (!node) throw new MatterServerError(t('Node {0} ist dem Matter-Server nicht bekannt', nodeId));
   nodeCache.set(key, node);
   return node;
 }

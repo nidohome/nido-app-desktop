@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Lock, LockOpen, PiggyBank, Plus, Radar, Sparkles } from 'lucide-react';
@@ -16,11 +17,11 @@ import { ViewModeToggle } from '../ui/ViewModeToggle';
 
 export function greeting(d = new Date()): string {
   const h = d.getHours();
-  if (h < 5) return 'Gute Nacht';
-  if (h < 11) return 'Guten Morgen';
-  if (h < 17) return 'Hallo';
-  if (h < 22) return 'Guten Abend';
-  return 'Gute Nacht';
+  if (h < 5) return t('Gute Nacht');
+  if (h < 11) return t('Guten Morgen');
+  if (h < 17) return t('Hallo');
+  if (h < 22) return t('Guten Abend');
+  return t('Gute Nacht');
 }
 
 const stagger = {
@@ -48,9 +49,9 @@ export const OverviewPage: React.FC = () => {
   );
 
   const summary = [
-    lightsOn ? `${lightsOn} ${lightsOn === 1 ? 'Licht' : 'Lichter'} an` : 'Alle Lichter aus',
-    heating ? `${heating.measuredTemp!.toFixed(1).replace('.', ',')}° innen` : null,
-    doors.length ? (unlocked ? `${unlocked} ${unlocked === 1 ? 'Tür' : 'Türen'} offen` : 'Alles verschlossen') : null
+    lightsOn ? (lightsOn === 1 ? t('1 Licht an') : t('{0} Lichter an', lightsOn)) : t('Alle Lichter aus'),
+    heating ? t('{0}° innen', heating.measuredTemp!.toFixed(1).replace('.', ',')) : null,
+    doors.length ? (unlocked ? (unlocked === 1 ? t('1 Tür offen') : t('{0} Türen offen', unlocked)) : t('Alles verschlossen')) : null
   ].filter(Boolean);
 
   return (
@@ -87,9 +88,7 @@ export const OverviewPage: React.FC = () => {
             onClick={() => setMoodOpen(true)}
             className="shrink-0 rounded-2xl px-3.5 py-2.5 flex items-center gap-1.5 text-[12.5px] text-white/60 border border-dashed border-white/20 hover:text-white hover:border-white/40 transition"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            Szene
-          </button>}
+            <Sparkles className="w-3.5 h-3.5" />{t('Szene')}</button>}
         </div>
       </motion.section>
 
@@ -102,11 +101,10 @@ export const OverviewPage: React.FC = () => {
           <span className="sheen" aria-hidden style={{ ['--sheen-delay' as string]: '1.5s' }} />
           <div className="flex items-center justify-between mb-3">
             <div>
-              <div className="label-caps">Energie live</div>
-              <div className="text-[12px] text-white/50 mt-0.5">Strom · Solar · Wasser · Internet</div>
+              <div className="label-caps">{t('Energie live')}</div>
+              <div className="text-[12px] text-white/50 mt-0.5">{t('Strom · Solar · Wasser · Internet')}</div>
             </div>
-            <button onClick={() => navigate('energy')} className="glass-btn rounded-full pl-3 pr-2 py-1.5 text-[11.5px] flex items-center gap-1">
-              Details <ArrowUpRight className="w-3.5 h-3.5" />
+            <button onClick={() => navigate('energy')} className="glass-btn rounded-full pl-3 pr-2 py-1.5 text-[11.5px] flex items-center gap-1">{t('Details')}{' '}<ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
           <EnergyCore />
@@ -118,34 +116,29 @@ export const OverviewPage: React.FC = () => {
         <motion.section custom={3} variants={stagger} initial="hidden" animate="show" className="nido-block-rooms lg:col-span-8 lg rounded-[30px] p-4 sm:p-5 min-w-0">
           <span className="sheen" aria-hidden style={{ ['--sheen-delay' as string]: '6s' }} />
           <div className="flex items-center justify-between gap-3 mb-2">
-            <div className="label-caps">Räume & Geräte</div>
+            <div className="label-caps">{t('Räume & Geräte')}</div>
             {canManage && <button onClick={() => setScannerOpen(true)} className="glass-btn rounded-full px-3 py-1.5 text-[11.5px] flex items-center gap-1.5">
-              <Radar className="w-3.5 h-3.5" /> Geräte suchen
-            </button>}
+              <Radar className="w-3.5 h-3.5" />{' '}{t('Geräte suchen')}</button>}
           </div>
           <RoomSwitcher layoutId="overview-room" />
           <div className="mt-3">
             {rooms.length === 0 && devices.length === 0 ? (
               <div className="rounded-[24px] border border-dashed border-white/18 p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
                 <div className="flex-1">
-                  <div className="font-display text-2xl text-white">Dein Zuhause ist noch leer</div>
-                  <div className="text-[12.5px] text-white/55 mt-1">Lege zuerst deine Räume an und such dann nach Lampen, Steckdosen & Co. – per WLAN, Bluetooth oder Matter.</div>
+                  <div className="font-display text-2xl text-white">{t('Dein Zuhause ist noch leer')}</div>
+                  <div className="text-[12.5px] text-white/55 mt-1">{t('Lege zuerst deine Räume an und such dann nach Lampen, Steckdosen & Co. – per WLAN, Bluetooth oder Matter.')}</div>
                 </div>
                 <div className="flex gap-2">
                   <button onClick={() => setRoomOpen(true)} className="glass-btn rounded-2xl px-4 py-2.5 text-[12.5px] flex items-center gap-1.5">
-                    <Plus className="w-4 h-4" /> Raum
-                  </button>
+                    <Plus className="w-4 h-4" />{' '}{t('Raum')}</button>
                   <button onClick={() => setScannerOpen(true)} className="liquid-btn-primary rounded-2xl px-4 py-2.5 text-[12.5px] font-semibold flex items-center gap-1.5">
-                    <Radar className="w-4 h-4" /> Geräte suchen
-                  </button>
+                    <Radar className="w-4 h-4" />{' '}{t('Geräte suchen')}</button>
                 </div>
               </div>
             ) : visible.length === 0 ? (
               <div className="rounded-[24px] border border-dashed border-white/18 p-5 text-center text-[12.5px] text-white/55">
-                {selectedRoomId === 'fav' ? 'Noch keine Favoriten – im Gerät auf ☆ tippen.' : 'In diesem Raum ist noch nichts.'}{' '}
-                <button onClick={() => setScannerOpen(true)} className="text-accent hover:underline">
-                  Gerät hinzufügen
-                </button>
+                {selectedRoomId === 'fav' ? t('Noch keine Favoriten – im Gerät auf ☆ tippen.') : t('In diesem Raum ist noch nichts.')}{' '}
+                <button onClick={() => setScannerOpen(true)} className="text-accent hover:underline">{t('Gerät hinzufügen')}</button>
               </div>
             ) : (
               <motion.div layout className="nido-tiles grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
@@ -157,9 +150,7 @@ export const OverviewPage: React.FC = () => {
               </motion.div>
             )}
             {visible.length > 12 && (
-              <button onClick={() => navigate('devices')} className="mt-2.5 w-full text-[12px] text-white/55 hover:text-white">
-                Alle {visible.length} Geräte zeigen →
-              </button>
+              <button onClick={() => navigate('devices')} className="mt-2.5 w-full text-[12px] text-white/55 hover:text-white">{t('Alle {0} Geräte zeigen →', visible.length)}</button>
             )}
           </div>
         </motion.section>
@@ -168,7 +159,7 @@ export const OverviewPage: React.FC = () => {
           <motion.section custom={4} variants={stagger} initial="hidden" animate="show" className="nido-block-costs lg liquid-specular rounded-[30px] p-5">
             <span className="sheen" aria-hidden style={{ ['--sheen-delay' as string]: '9.5s' }} />
             <div className="flex items-center justify-between">
-              <div className="label-caps">Kosten</div>
+              <div className="label-caps">{t('Kosten')}</div>
               <PiggyBank className="w-4 h-4 text-white/40" />
             </div>
             {live.costs.costDay !== null ? (
@@ -179,29 +170,25 @@ export const OverviewPage: React.FC = () => {
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
                   <div className="rounded-2xl bg-white/[0.05] border border-white/[0.07] px-3 py-2">
-                    <div className="text-white/45">Monat bisher</div>
+                    <div className="text-white/45">{t('Monat bisher')}</div>
                     <div className="tabular-nums text-white/90 text-[13px]">{formatEuro(live.costs.costMonth)}</div>
                   </div>
                   <div className="rounded-2xl bg-white/[0.05] border border-white/[0.07] px-3 py-2">
-                    <div className="text-white/45">Hochrechnung</div>
+                    <div className="text-white/45">{t('Hochrechnung')}</div>
                     <div className="tabular-nums text-white/90 text-[13px]">{formatEuro(live.costs.forecastMonth)}</div>
                   </div>
                 </div>
                 <div className="mt-2 text-[11px] text-white/45">
-                  {live.costs.importDay !== null && `${formatNumberDe(live.costs.importDay, 2)} kWh heute · `}
+                  {live.costs.importDay !== null && t('{0} kWh heute · ', formatNumberDe(live.costs.importDay, 2))}
                   {formatNumberDe(settings.energyPrice * 100, 1)} ct/kWh
-                  {live.costs.estimated && ' · geschätzt aus Geräten'}
+                  {live.costs.estimated && t(' · geschätzt aus Geräten')}
                 </div>
               </>
             ) : (
               <div className="mt-2">
                 <div className="font-display text-[28px] text-white/60 leading-none">— €</div>
-                <div className="text-[12px] text-white/50 mt-2">
-                  Echte Kosten erscheinen, sobald ein Stromzähler (z. B. HomeWizard, Shelly) oder Steckdosen mit Strommessung verbunden sind.
-                </div>
-                <button onClick={() => navigate('energy')} className="mt-3 glass-btn rounded-full px-3 py-1.5 text-[11.5px]">
-                  Zähler koppeln
-                </button>
+                <div className="text-[12px] text-white/50 mt-2">{t('Echte Kosten erscheinen, sobald ein Stromzähler (z. B. HomeWizard, Shelly) oder Steckdosen mit Strommessung verbunden sind.')}</div>
+                <button onClick={() => navigate('energy')} className="mt-3 glass-btn rounded-full px-3 py-1.5 text-[11.5px]">{t('Zähler koppeln')}</button>
               </div>
             )}
           </motion.section>
@@ -216,8 +203,8 @@ export const OverviewPage: React.FC = () => {
                   {unlocked ? <LockOpen className="w-5 h-5 text-ember" /> : <Lock className="w-5 h-5 text-mint" />}
                 </div>
                 <div className="min-w-0">
-                  <div className="label-caps">Türen</div>
-                  <div className="text-sm font-medium text-white">{unlocked ? `${unlocked} offen` : doors.length === 1 ? 'Verschlossen' : `Alle ${doors.length} verschlossen`}</div>
+                  <div className="label-caps">{t('Türen')}</div>
+                  <div className="text-sm font-medium text-white">{unlocked ? t('{0} offen', unlocked) : doors.length === 1 ? t('Verschlossen') : t('Alle {0} verschlossen', doors.length)}</div>
                 </div>
               </button>
             )}

@@ -1,3 +1,4 @@
+import { t, locale } from '@nido/ui/lang';
 import React, { useState } from 'react';
 import { Battery, Cpu, History, KeyRound, Lock, LockOpen, Plus, Settings2, Shield, Trash2 } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
@@ -27,16 +28,15 @@ export const DoorsPage: React.FC = () => {
     <div className="nido-doors-page space-y-5 pb-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-white">Türen & Smart Locks</h1>
-          <p className="text-xs text-white/60">Nuki, tedee, Aqara, Yale & Matter over Thread</p>
+          <h1 className="text-xl sm:text-2xl font-semibold text-white">{t('Türen & Smart Locks')}</h1>
+          <p className="text-xs text-white/60">{t('Nuki, tedee, Aqara, Yale & Matter over Thread')}</p>
         </div>
 
         {canManage && <button
           onClick={() => setShowAddDoor(true)}
           className="liquid-btn-primary px-4 py-2 rounded-2xl text-xs font-semibold flex items-center gap-1.5 active:scale-95"
         >
-          <Plus className="w-4 h-4" /> Schloss / Matter verknüpfen
-        </button>}
+          <Plus className="w-4 h-4" />{' '}{t('Schloss / Matter verknüpfen')}</button>}
       </div>
 
       {doors.length === 0 ? (
@@ -44,16 +44,13 @@ export const DoorsPage: React.FC = () => {
           <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 mx-auto flex items-center justify-center">
             <KeyRound className="w-6 h-6 text-sky-200" />
           </div>
-          <div className="text-base font-semibold text-white">Noch kein Türschloss verbunden</div>
-          <p className="text-xs text-white/60 max-w-md mx-auto">
-            Koppeln per Matter-Code, lokaler Bridge-IP (Nuki / tedee) oder Bluetooth — nach dem Hinzufügen erscheint dein Schloss hier und auf dem Dashboard.
-          </p>
+          <div className="text-base font-semibold text-white">{t('Noch kein Türschloss verbunden')}</div>
+          <p className="text-xs text-white/60 max-w-md mx-auto">{t('Koppeln per Matter-Code, lokaler Bridge-IP (Nuki / tedee) oder Bluetooth — nach dem Hinzufügen erscheint dein Schloss hier und auf dem Dashboard.')}</p>
           <button
             onClick={() => setShowAddDoor(true)}
             className="liquid-btn-primary px-5 py-2.5 rounded-2xl text-xs font-semibold inline-flex items-center gap-1.5 active:scale-95"
           >
-            <Plus className="w-4 h-4" /> Türschloss verbinden
-          </button>
+            <Plus className="w-4 h-4" />{' '}{t('Türschloss verbinden')}</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -92,13 +89,10 @@ export const DoorsPage: React.FC = () => {
                         </span>
                         {door.matterSupported && (
                           <span className="px-2 py-0.5 rounded-full bg-white/12 text-[10px] text-sky-200 flex items-center gap-1">
-                            <Cpu className="w-2.5 h-2.5" /> Matter
-                          </span>
+                            <Cpu className="w-2.5 h-2.5" />{' '}{t('Matter')}</span>
                         )}
                         {door.online === false && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/20 border border-rose-400/40 text-rose-200">
-                          Offline
-                        </span>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/20 border border-rose-400/40 text-rose-200">{t('Offline')}</span>
                       )}
                       </div>
                       <div className="text-xs text-white/60 flex items-center gap-2 mt-0.5 flex-wrap">
@@ -132,9 +126,7 @@ export const DoorsPage: React.FC = () => {
                 </div>
 
                 {door.lastError && (
-                  <div className="rounded-xl bg-rose-500/15 border border-rose-400/35 px-3 py-2 text-[11px] text-rose-200">
-                    Befehl fehlgeschlagen: {door.lastError}
-                  </div>
+                  <div className="rounded-xl bg-rose-500/15 border border-rose-400/35 px-3 py-2 text-[11px] text-rose-200">{t('Befehl fehlgeschlagen: {0}', door.lastError)}</div>
                 )}
 
                 {editing && (
@@ -143,32 +135,32 @@ export const DoorsPage: React.FC = () => {
                       <input
                         value={door.ip || ''}
                         onChange={(e) => updateDoor(door.id, { ip: e.target.value })}
-                        placeholder="Bridge / Lock IP"
+                        placeholder={t('Bridge / Lock IP')}
                         className="rounded-xl bg-white/8 border border-white/15 px-3 py-2 text-white outline-none"
                       />
                       <input
                         value={door.token || ''}
                         onChange={(e) => updateDoor(door.id, { token: e.target.value })}
-                        placeholder="API Token"
+                        placeholder={t('API Token')}
                         className="rounded-xl bg-white/8 border border-white/15 px-3 py-2 text-white outline-none"
                       />
                     </div>
                     <LiquidToggle
                       checked={door.autoLock}
                       onChange={(v) => updateDoor(door.id, { autoLock: v })}
-                      label="Auto-Lock aktivieren"
+                      label={t('Auto-Lock aktivieren')}
                     />
                     <LiquidToggle
                       checked={door.requirePin}
                       onChange={(v) => updateDoor(door.id, { requirePin: v })}
-                      label="PIN für dieses Schloss abfragen"
+                      label={t('PIN für dieses Schloss abfragen')}
                     />
                   </div>
                 )}
 
                 <div className="space-y-2.5">
                   <HoldDoorButton
-                    label="Tür öffnen (Falle ziehen)"
+                    label={t('Tür öffnen (Falle ziehen)')}
                     active={door.latchOpen}
                     onTrigger={() => requestAction(door.id, 'latch', door.requirePin)}
                   />
@@ -181,9 +173,7 @@ export const DoorsPage: React.FC = () => {
                           ? 'bg-amber-500/25 border-amber-400/55 text-amber-100'
                           : 'bg-white/8 hover:bg-white/16 border-white/15 text-white/90'
                       }`}
-                    >
-                      Entriegeln
-                    </button>
+                    >{t('Entriegeln')}</button>
                     <button
                       onClick={() => requestAction(door.id, 'lock', door.requirePin)}
                       className={`py-2.5 rounded-2xl border text-xs font-medium transition ${
@@ -191,9 +181,7 @@ export const DoorsPage: React.FC = () => {
                           ? 'bg-emerald-500/25 border-emerald-400/50 text-emerald-100'
                           : 'bg-white/8 hover:bg-white/16 border-white/15 text-white/90'
                       }`}
-                    >
-                      Verriegeln
-                    </button>
+                    >{t('Verriegeln')}</button>
                   </div>
                 </div>
               </div>
@@ -205,8 +193,7 @@ export const DoorsPage: React.FC = () => {
       {doorLogs.length > 0 && (
         <div className="liquid-glass rounded-3xl p-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-white mb-3">
-            <History className="w-4 h-4 text-sky-200" /> Zugangsprotokoll
-          </div>
+            <History className="w-4 h-4 text-sky-200" />{' '}{t('Zugangsprotokoll')}</div>
           <div className="space-y-2 max-h-52 overflow-y-auto no-scrollbar">
             {doorLogs.map((log) => (
               <div
@@ -216,13 +203,13 @@ export const DoorsPage: React.FC = () => {
                 <span className="font-medium text-white/90">{log.doorName}</span>
                 <span className="text-sky-200">
                   {log.action === 'latch'
-                    ? 'Türfalle geöffnet'
+                    ? t('Türfalle geöffnet')
                     : log.action === 'unlock'
-                      ? 'Entriegelt'
-                      : 'Verriegelt'}
+                      ? t('Entriegelt')
+                      : t('Verriegelt')}
                 </span>
                 <span className="text-white/50 tabular-nums">
-                  {new Date(log.timestamp).toLocaleTimeString('de-DE', {
+                  {new Date(log.timestamp).toLocaleTimeString(locale, {
                     hour: '2-digit',
                     minute: '2-digit',
                     second: '2-digit'
@@ -238,7 +225,7 @@ export const DoorsPage: React.FC = () => {
       {pendingAction && (
         <PinModal
           expectedPin={settings.doorPin}
-          title="Tür-PIN bestätigen"
+          title={t('Tür-PIN bestätigen')}
           onSuccess={() => {
             triggerDoorAction(pendingAction.doorId, pendingAction.action);
             setPendingAction(null);

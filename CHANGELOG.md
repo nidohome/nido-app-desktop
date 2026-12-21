@@ -4,6 +4,14 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-21 · Deutsch und Englisch
+
+- Dashboard, Photos, Files, Media und Control gibt es jetzt auch auf Englisch. Jede App hat ihre Sprachdatei `apps/<App>/lang/en.json`, die `src/i18n.ts` vor allem anderen lädt.
+- Texte stehen weiter auf Deutsch im Code, eingepackt in `t('…')`. Zusammengesetzte Zeilen wie „1 Licht an · 20,9° innen“ sind ganze Sätze mit Platzhaltern geworden, damit sie sich übersetzen lassen (`OverviewPage.tsx`, `SimpleHome.tsx`, `EnergyCore.tsx` und andere).
+- Im Dashboard unter Einstellungen, „Zuhause & Ansicht“, wählt man die Sprache für dieses Gerät (`apps/Nido/src/server/LanguagePanel.tsx`). Ohne Wahl gilt die des Zuhauses, ohne Server die des Systems.
+- Datum und Zahlen folgen der Sprache statt fest `de-DE`. Meldungen und Ordnernamen vom Server werden mit übersetzt.
+- `packages/` ist auf dem Stand von nido-server (Sprachkern, Sprachauswahl, Fehler in der Sprache des Geräts).
+
 ## 2026-12-21 · Push-Mitteilungen im Dashboard
 
 - Unter Einstellungen, Nido Server lassen sich Mitteilungen für dieses Gerät einschalten, Stufen wählen und eine Probe senden

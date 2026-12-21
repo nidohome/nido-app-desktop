@@ -1,3 +1,4 @@
+import { t, locale } from '@nido/ui/lang';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BatteryCharging,
@@ -34,24 +35,24 @@ import type { Mood } from '../../types/os';
 
 function getGreeting(): string {
   const h = new Date().getHours();
-  if (h < 11) return 'Guten Morgen';
-  if (h < 17) return 'Guten Tag';
-  if (h < 22) return 'Guten Abend';
-  return 'Gute Nacht';
+  if (h < 11) return t('Guten Morgen');
+  if (h < 17) return t('Guten Tag');
+  if (h < 22) return t('Guten Abend');
+  return t('Gute Nacht');
 }
 
 const SKY_BADGE: Record<string, string> = {
-  night: 'Nacht',
-  sunrise: 'Sonnenaufgang',
-  day: 'Tageslicht',
-  sunset: 'Abenddämmerung'
+  night: t('Nacht'),
+  sunrise: t('Sonnenaufgang'),
+  day: t('Tageslicht'),
+  sunset: t('Abenddämmerung')
 };
 
 const SEASON_BADGE: Record<string, string> = {
-  winter: 'Winter',
-  spring: 'Frühling',
-  summer: 'Sommer',
-  autumn: 'Herbst'
+  winter: t('Winter'),
+  spring: t('Frühling'),
+  summer: t('Sommer'),
+  autumn: t('Herbst')
 };
 
 export const HomePage: React.FC = () => {
@@ -132,7 +133,7 @@ export const HomePage: React.FC = () => {
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="uppercase tracking-[0.2em] text-sky-200/90 font-medium">
-                  {now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}
+                  {now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-sky-400/18 border border-sky-300/35 text-sky-100">
                   {SKY_BADGE[activeSky]} · {SEASON_BADGE[activeSeason]}
@@ -145,7 +146,7 @@ export const HomePage: React.FC = () => {
 
             <div className="text-right tabular-nums">
               <div className="text-4xl sm:text-5xl font-extralight tracking-tight bg-gradient-to-b from-white via-sky-50 to-sky-200/80 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(56,189,248,0.3)]">
-                {now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}
+                {now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}
                 <span className="text-xl sm:text-2xl text-sky-300/90 ml-1">
                   :{String(now.getSeconds()).padStart(2, '0')}
                 </span>
@@ -181,14 +182,13 @@ export const HomePage: React.FC = () => {
               className="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/18 border border-white/18 flex items-center gap-2 text-xs font-medium text-sky-100 transition"
             >
               <Radar className={`w-4 h-4 text-cyan-300 ${scanningHardware ? 'animate-spin' : ''}`} />
-              <span>{discoveredHardware.length} im Netzwerk erkannt</span>
+              <span>{discoveredHardware.length}{' '}{t('im Netzwerk erkannt')}</span>
             </button>
             <button
               onClick={() => openModal('device', 'matter')}
               className="ml-auto liquid-btn-primary px-4 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-semibold active:scale-95"
             >
-              <Plus className="w-4 h-4" /> Gerät / Matter koppeln
-            </button>
+              <Plus className="w-4 h-4" />{' '}{t('Gerät / Matter koppeln')}</button>
           </div>
         </div>
 
@@ -197,11 +197,9 @@ export const HomePage: React.FC = () => {
             <div className="flex items-center gap-3">
               <MoonPhaseDisc phase={moonInfo.phase} size={44} />
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-sky-200/80 font-medium">Mondphase Live</div>
+                <div className="text-[11px] uppercase tracking-wider text-sky-200/80 font-medium">{t('Mondphase Live')}</div>
                 <div className="text-base font-semibold text-white">{moonInfo.name}</div>
-                <div className="text-xs text-white/60 tabular-nums">
-                  {moonInfo.illuminationPct}% beleuchtet · Tag {moonInfo.ageDays}
-                </div>
+                <div className="text-xs text-white/60 tabular-nums">{t('{0}% beleuchtet · Tag {1}', moonInfo.illuminationPct, moonInfo.ageDays)}</div>
               </div>
             </div>
             <AnimatedWeatherIcon code={weather.conditionCode} isDay={weather.isDay} className="w-10 h-10" />
@@ -221,7 +219,7 @@ export const HomePage: React.FC = () => {
 
       <div>
         <div className="flex items-center justify-between mb-2.5 px-1">
-          <span className="text-xs uppercase tracking-widest text-sky-200/75 font-semibold">Deine Moods</span>
+          <span className="text-xs uppercase tracking-widest text-sky-200/75 font-semibold">{t('Deine Moods')}</span>
           <button
             onClick={() => {
               setEditingMood(null);
@@ -229,8 +227,7 @@ export const HomePage: React.FC = () => {
             }}
             className="text-xs text-sky-200 hover:text-white flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-400/15 border border-sky-300/35 transition"
           >
-            <Palette className="w-3.5 h-3.5" /> + Mood erstellen
-          </button>
+            <Palette className="w-3.5 h-3.5" />{' '}{t('+ Mood erstellen')}</button>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
@@ -257,7 +254,7 @@ export const HomePage: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-semibold text-white truncate">{mood.name}</div>
-                    <div className="text-[10px] text-white/55">{mood.actions.length} Geräte</div>
+                    <div className="text-[10px] text-white/55">{mood.actions.length}{' '}{t('Geräte')}</div>
                   </div>
                 </button>
                 <button
@@ -284,8 +281,8 @@ export const HomePage: React.FC = () => {
               <Plus className="w-4 h-4 text-sky-200" />
             </div>
             <div>
-              <div className="text-xs font-semibold text-white">Eigenen Mood</div>
-              <div className="text-[10px] text-sky-200/75">Szene erstellen</div>
+              <div className="text-xs font-semibold text-white">{t('Eigenen Mood')}</div>
+              <div className="text-[10px] text-sky-200/75">{t('Szene erstellen')}</div>
             </div>
           </button>
         </div>
@@ -301,12 +298,10 @@ export const HomePage: React.FC = () => {
               <Wand2 className="w-5 h-5 text-sky-200" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-white group-hover:text-sky-100">IP Auto-Erkennung & Marken</div>
-              <p className="text-xs text-white/60 mt-1 leading-relaxed">
-                Hue, Nanoleaf, Govee, WiZ, Shelly, EcoFlow, HomeWizard, tado°, SwitchBot, Samsung/LG TV & mehr automatisch erkennen.
-              </p>
+              <div className="text-sm font-semibold text-white group-hover:text-sky-100">{t('IP Auto-Erkennung & Marken')}</div>
+              <p className="text-xs text-white/60 mt-1 leading-relaxed">{t('Hue, Nanoleaf, Govee, WiZ, Shelly, EcoFlow, HomeWizard, tado°, SwitchBot, Samsung/LG TV & mehr automatisch erkennen.')}</p>
             </div>
-            <div className="text-xs font-semibold text-sky-300">Gerät hinzufügen →</div>
+            <div className="text-xs font-semibold text-sky-300">{t('Gerät hinzufügen →')}</div>
           </button>
 
           <button
@@ -317,12 +312,10 @@ export const HomePage: React.FC = () => {
               <Cpu className="w-5 h-5 text-indigo-200" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-white group-hover:text-indigo-100">Universal Matter Pairing</div>
-              <p className="text-xs text-white/60 mt-1 leading-relaxed">
-                Verbinde Matter-over-Thread & Matter-over-Wi-Fi Geräte direkt per 11/21-stelligem Code oder MT-QR-Code.
-              </p>
+              <div className="text-sm font-semibold text-white group-hover:text-indigo-100">{t('Universal Matter Pairing')}</div>
+              <p className="text-xs text-white/60 mt-1 leading-relaxed">{t('Verbinde Matter-over-Thread & Matter-over-Wi-Fi Geräte direkt per 11/21-stelligem Code oder MT-QR-Code.')}</p>
             </div>
-            <div className="text-xs font-semibold text-indigo-300">Matter Code eingeben →</div>
+            <div className="text-xs font-semibold text-indigo-300">{t('Matter Code eingeben →')}</div>
           </button>
 
           <div className="liquid-glass liquid-specular rounded-3xl p-5 flex flex-col justify-between space-y-3">
@@ -334,16 +327,15 @@ export const HomePage: React.FC = () => {
                 onClick={() => runLiveDiscovery()}
                 className="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/18 text-[11px] text-sky-200 flex items-center gap-1"
               >
-                <Radar className={`w-3.5 h-3.5 ${scanningHardware ? 'animate-spin' : ''}`} /> Scan
-              </button>
+                <Radar className={`w-3.5 h-3.5 ${scanningHardware ? 'animate-spin' : ''}`} />{' '}{t('Scan')}</button>
             </div>
 
             <div>
-              <div className="text-sm font-semibold text-white">Türen & Live-Netzwerk</div>
+              <div className="text-sm font-semibold text-white">{t('Türen & Live-Netzwerk')}</div>
               <p className="text-xs text-white/60 mt-1 leading-relaxed">
                 {discoveredHardware.length > 0
-                  ? `${discoveredHardware.length} Geräte im WLAN/Bluetooth gefunden und sofort koppelbar.`
-                  : 'Nuki, tedee, Aqara & Yale Smart Locks oder gefundene LAN-Geräte direkt einbinden.'}
+                  ? t('{0} Geräte im WLAN/Bluetooth gefunden und sofort koppelbar.', discoveredHardware.length)
+                  : t('Nuki, tedee, Aqara & Yale Smart Locks oder gefundene LAN-Geräte direkt einbinden.')}
               </p>
             </div>
 
@@ -351,16 +343,12 @@ export const HomePage: React.FC = () => {
               <button
                 onClick={() => openModal('door', 'catalog')}
                 className="flex-1 py-2 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-300/40 text-xs font-semibold text-emerald-100 transition"
-              >
-                Schloss koppeln
-              </button>
+              >{t('Schloss koppeln')}</button>
               {discoveredHardware.length > 0 && (
                 <button
                   onClick={() => openModal('device', 'scan')}
                   className="py-2 px-3 rounded-xl bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/40 text-xs font-semibold text-sky-100 transition"
-                >
-                  Scan ({discoveredHardware.length})
-                </button>
+                >{t('Scan ({0})', discoveredHardware.length)}</button>
               )}
             </div>
           </div>
@@ -373,9 +361,7 @@ export const HomePage: React.FC = () => {
                 <div className="liquid-glass liquid-specular rounded-3xl p-5 flex flex-col justify-between">
                   <div className="flex items-start justify-between">
                     <div>
-                      <div className="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">
-                        {energyDevice.brand} · Live Energie
-                      </div>
+                      <div className="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">{t('{0} · Live Energie', energyDevice.brand)}</div>
                       <div className="text-2xl font-semibold text-white mt-1 tabular-nums">
                         {energyDevice.powerWatts || 0} W
                       </div>
@@ -438,18 +424,16 @@ export const HomePage: React.FC = () => {
                     )}
                     <div className="relative z-10 flex items-center justify-between text-[10px] text-white/75 tabular-nums">
                       <span>{camDevice.name}</span>
-                      <span>{now.toLocaleTimeString('de-DE')}</span>
+                      <span>{now.toLocaleTimeString(locale)}</span>
                     </div>
                     <div className="relative z-10 flex items-center justify-between">
                       <span className="text-[11px] text-sky-200">
-                        {camDevice.streamUrl ? 'Stream aktiv' : 'Bereit'}
+                        {camDevice.streamUrl ? t('Stream aktiv') : t('Bereit')}
                       </span>
                       <button
                         onClick={() => updateDevice(camDevice.id, { spotlightOn: !camDevice.spotlightOn })}
                         className="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-[10px] font-medium"
-                      >
-                        Spot
-                      </button>
+                      >{t('Spot')}</button>
                     </div>
                   </div>
                 </div>
@@ -473,31 +457,27 @@ export const HomePage: React.FC = () => {
                             : 'bg-amber-500/25 border-amber-400/50 text-amber-100'
                       }`}
                     >
-                      {mainDoor.latchOpen ? 'Offen' : mainDoor.locked ? 'Verriegelt' : 'Entriegelt'}
+                      {mainDoor.latchOpen ? t('Offen') : mainDoor.locked ? t('Verriegelt') : t('Entriegelt')}
                     </div>
                   </div>
 
                   {mainDoor.lastError && (
-                    <div className="mt-3 rounded-xl bg-rose-500/15 border border-rose-400/35 px-3 py-1.5 text-[11px] text-rose-200 truncate">
-                      Befehl fehlgeschlagen: {mainDoor.lastError}
-                    </div>
+                    <div className="mt-3 rounded-xl bg-rose-500/15 border border-rose-400/35 px-3 py-1.5 text-[11px] text-rose-200 truncate">{t('Befehl fehlgeschlagen: {0}', mainDoor.lastError)}</div>
                   )}
 
                   <div className="mt-4 space-y-2">
-                    <HoldDoorButton label="Tür öffnen" active={mainDoor.latchOpen} onTrigger={handleMainDoorOpen} />
+                    <HoldDoorButton label={t('Tür öffnen')} active={mainDoor.latchOpen} onTrigger={handleMainDoorOpen} />
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={() => triggerDoorAction(mainDoor.id, mainDoor.locked ? 'unlock' : 'lock')}
                         className="py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/15 text-xs text-white/85 transition"
                       >
-                        {mainDoor.locked ? 'Entriegeln' : 'Verriegeln'}
+                        {mainDoor.locked ? t('Entriegeln') : t('Verriegeln')}
                       </button>
                       <button
                         onClick={() => navigate('doors')}
                         className="py-2 rounded-xl bg-sky-400/15 hover:bg-sky-400/25 border border-sky-300/35 text-xs text-sky-100 transition"
-                      >
-                        Alle Türen →
-                      </button>
+                      >{t('Alle Türen →')}</button>
                     </div>
                   </div>
                 </div>
@@ -508,10 +488,8 @@ export const HomePage: React.FC = () => {
           {favorites.length > 0 && (
             <div>
               <div className="flex items-center justify-between mb-2.5 px-1">
-                <span className="text-xs uppercase tracking-widest text-sky-200/75 font-semibold">Favoriten</span>
-                <button onClick={() => navigate('devices')} className="text-xs text-sky-300 hover:text-white transition">
-                  Alle {devices.length} Geräte →
-                </button>
+                <span className="text-xs uppercase tracking-widest text-sky-200/75 font-semibold">{t('Favoriten')}</span>
+                <button onClick={() => navigate('devices')} className="text-xs text-sky-300 hover:text-white transition">{t('Alle {0} Geräte →', devices.length)}</button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -526,7 +504,7 @@ export const HomePage: React.FC = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="text-[11px] uppercase tracking-wider text-sky-200/70">
-                          {dev.brand} · {rooms.find((r) => r.id === dev.roomId)?.name || 'Raum'}
+                          {dev.brand} · {rooms.find((r) => r.id === dev.roomId)?.name || t('Raum')}
                         </div>
                         <div className="text-sm font-semibold text-white truncate mt-0.5">{dev.name}</div>
                       </div>
@@ -559,7 +537,7 @@ export const HomePage: React.FC = () => {
                     ) : dev.category === 'blinds' ? (
                       <div className="mt-3">
                         <LiquidSlider
-                          label="Öffnung"
+                          label={t('Öffnung')}
                           value={dev.positionPct ?? 50}
                           onChange={(v) => setDevicePosition(dev.id, v)}
                           accent={dev.color}
@@ -570,7 +548,7 @@ export const HomePage: React.FC = () => {
                         <div className="flex items-end gap-2">
                           <div className="flex-1 min-w-0">
                             <LiquidSlider
-                              label="Helligkeit"
+                              label={t('Helligkeit')}
                               value={dev.brightness}
                               min={1}
                               max={100}
@@ -586,9 +564,7 @@ export const HomePage: React.FC = () => {
                               colorOpenId === dev.id ? 'bg-white/18 border-white/40' : 'bg-white/8 border-white/16 hover:bg-white/14'
                             }`}
                           >
-                            <span className="w-5 h-5 rounded-full border border-white/50" style={{ background: dev.color }} />
-                            Farbe
-                          </button>
+                            <span className="w-5 h-5 rounded-full border border-white/50" style={{ background: dev.color }} />{t('Farbe')}</button>
                         </div>
                         {colorOpenId === dev.id && (
                           <LightColorControl
@@ -600,12 +576,12 @@ export const HomePage: React.FC = () => {
                       </div>
                     ) : (
                       <div className="mt-3 text-xs text-white/70 tabular-nums flex items-center justify-between">
-                        <span>{dev.isOn ? 'Aktiv' : 'Standby'}</span>
+                        <span>{dev.isOn ? t('Aktiv') : t('Standby')}</span>
                         {dev.powerWatts !== undefined && <span>{dev.isOn ? `${dev.powerWatts} W` : '0 W'}</span>}
                       </div>
                     )}
                     {dev.lastError && (
-                      <div className="mt-2 text-[11px] text-rose-300 line-clamp-2">Befehl fehlgeschlagen: {dev.lastError}</div>
+                      <div className="mt-2 text-[11px] text-rose-300 line-clamp-2">{t('Befehl fehlgeschlagen:')}{' '}{dev.lastError}</div>
                     )}
                   </div>
                 ))}
@@ -617,13 +593,12 @@ export const HomePage: React.FC = () => {
 
       <div>
         <div className="flex items-center justify-between mb-2.5 px-1">
-          <span className="text-xs uppercase tracking-widest text-sky-200/75 font-semibold">Räume</span>
+          <span className="text-xs uppercase tracking-widest text-sky-200/75 font-semibold">{t('Räume')}</span>
           <button
             onClick={() => setAddingRoom((v) => !v)}
             className="text-xs text-sky-200 hover:text-white flex items-center gap-1"
           >
-            <Plus className="w-3.5 h-3.5" /> Raum
-          </button>
+            <Plus className="w-3.5 h-3.5" />{' '}{t('Raum')}</button>
         </div>
 
         {addingRoom && (
@@ -641,12 +616,10 @@ export const HomePage: React.FC = () => {
             <input
               value={newRoomName}
               onChange={(e) => setNewRoomName(e.target.value)}
-              placeholder="Neuer Raumname..."
+              placeholder={t('Neuer Raumname...')}
               className="flex-1 rounded-2xl bg-black/35 border border-white/20 px-3.5 py-2 text-xs text-white outline-none focus:border-sky-300/60"
             />
-            <button type="submit" className="liquid-btn-primary px-4 py-2 rounded-2xl text-xs font-semibold">
-              Anlegen
-            </button>
+            <button type="submit" className="liquid-btn-primary px-4 py-2 rounded-2xl text-xs font-semibold">{t('Anlegen')}</button>
           </form>
         )}
 
@@ -662,7 +635,7 @@ export const HomePage: React.FC = () => {
               >
                 <div className="text-sm font-semibold text-white truncate">{room.name}</div>
                 <div className="text-xs text-sky-200/70 mt-1 tabular-nums">
-                  {roomDevices.length === 0 ? 'Bereit' : `${onCount} / ${roomDevices.length} aktiv`}
+                  {roomDevices.length === 0 ? t('Bereit') : `${onCount} / ${roomDevices.length} aktiv`}
                 </div>
               </button>
             );
@@ -683,7 +656,7 @@ export const HomePage: React.FC = () => {
       {pinDoorId && (
         <PinModal
           expectedPin={settings.doorPin}
-          title="Haustür PIN"
+          title={t('Haustür PIN')}
           onSuccess={() => {
             triggerDoorAction(pinDoorId, 'latch');
             setPinDoorId(null);

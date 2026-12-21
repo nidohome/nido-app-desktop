@@ -1,3 +1,4 @@
+import { t, locale } from '@nido/ui/lang';
 import { httpRequest } from './nativeBridge';
 import type { WeatherData } from '../types/os';
 
@@ -10,24 +11,24 @@ export interface GeocodingCity {
 }
 
 export function describeWeatherCode(code: number): string {
-  if (code === 0) return 'Klarer Himmel';
-  if (code <= 2) return 'Leicht bewölkt';
-  if (code === 3) return 'Bedeckt';
-  if (code <= 48) return 'Nebel';
-  if (code <= 57) return 'Nieselregen';
-  if (code <= 67) return 'Regen';
-  if (code <= 77) return 'Schneefall';
-  if (code <= 82) return 'Regenschauer';
-  if (code <= 86) return 'Schneeschauer';
-  if (code >= 95) return 'Gewitter';
-  return 'Wechselhaft';
+  if (code === 0) return t('Klarer Himmel');
+  if (code <= 2) return t('Leicht bewölkt');
+  if (code === 3) return t('Bedeckt');
+  if (code <= 48) return t('Nebel');
+  if (code <= 57) return t('Nieselregen');
+  if (code <= 67) return t('Regen');
+  if (code <= 77) return t('Schneefall');
+  if (code <= 82) return t('Regenschauer');
+  if (code <= 86) return t('Schneeschauer');
+  if (code >= 95) return t('Gewitter');
+  return t('Wechselhaft');
 }
 
 function formatDayName(dateStr: string, index: number): string {
-  if (index === 0) return 'Heute';
-  if (index === 1) return 'Morgen';
+  if (index === 0) return t('Heute');
+  if (index === 1) return t('Morgen');
   const d = new Date(dateStr);
-  return d.toLocaleDateString('de-DE', { weekday: 'short' });
+  return d.toLocaleDateString(locale, { weekday: 'short' });
 }
 
 function extractClock(iso?: string, fallback = '07:15'): string {
@@ -86,7 +87,7 @@ export async function fetchWeather(lat: number, lon: number, city: string): Prom
       const dt = new Date(payload.hourly.time[i]);
       if (dt.getTime() >= now.getTime() - 1800000) {
         hourly.push({
-          time: dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }),
+          time: dt.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
           temp: Math.round(payload.hourly.temperature_2m[i]),
           code: payload.hourly.weather_code[i]
         });

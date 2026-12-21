@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import {
   Armchair,
   Baby,
@@ -23,26 +24,26 @@ import {
 import type { LucideIcon } from 'lucide-react';
 
 export const ROOM_ICONS: Record<string, { icon: LucideIcon; label: string }> = {
-  sofa: { icon: Sofa, label: 'Wohnzimmer' },
-  bed: { icon: Bed, label: 'Schlafzimmer' },
-  kitchen: { icon: CookingPot, label: 'Küche' },
-  dining: { icon: UtensilsCrossed, label: 'Essen' },
-  bath: { icon: Bath, label: 'Bad' },
-  office: { icon: Laptop, label: 'Büro' },
-  kids: { icon: Baby, label: 'Kinder' },
-  gaming: { icon: Gamepad2, label: 'Gaming' },
-  tv: { icon: Tv, label: 'Kino' },
-  reading: { icon: BookOpen, label: 'Lesen' },
-  gym: { icon: Dumbbell, label: 'Fitness' },
-  laundry: { icon: WashingMachine, label: 'Waschen' },
-  wardrobe: { icon: Shirt, label: 'Ankleide' },
-  hall: { icon: DoorOpen, label: 'Flur' },
-  chair: { icon: Armchair, label: 'Lounge' },
-  garage: { icon: Car, label: 'Garage' },
-  storage: { icon: Warehouse, label: 'Keller' },
-  garden: { icon: Trees, label: 'Garten' },
-  balcony: { icon: Flower2, label: 'Balkon' },
-  home: { icon: Home, label: 'Haus' }
+  sofa: { icon: Sofa, label: t('Wohnzimmer') },
+  bed: { icon: Bed, label: t('Schlafzimmer') },
+  kitchen: { icon: CookingPot, label: t('Küche') },
+  dining: { icon: UtensilsCrossed, label: t('Essen') },
+  bath: { icon: Bath, label: t('Bad') },
+  office: { icon: Laptop, label: t('Büro') },
+  kids: { icon: Baby, label: t('Kinder') },
+  gaming: { icon: Gamepad2, label: t('Gaming') },
+  tv: { icon: Tv, label: t('Kino') },
+  reading: { icon: BookOpen, label: t('Lesen') },
+  gym: { icon: Dumbbell, label: t('Fitness') },
+  laundry: { icon: WashingMachine, label: t('Waschen') },
+  wardrobe: { icon: Shirt, label: t('Ankleide') },
+  hall: { icon: DoorOpen, label: t('Flur') },
+  chair: { icon: Armchair, label: t('Lounge') },
+  garage: { icon: Car, label: t('Garage') },
+  storage: { icon: Warehouse, label: t('Keller') },
+  garden: { icon: Trees, label: t('Garten') },
+  balcony: { icon: Flower2, label: t('Balkon') },
+  home: { icon: Home, label: t('Haus') }
 };
 
 // Alte Symbol-Namen aus früheren Versionen weiterhin verstehen

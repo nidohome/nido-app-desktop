@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -49,35 +50,35 @@ const TOGGLEABLE: DeviceCategory[] = ['light', 'switch', 'plug', 'tv', 'applianc
 export const canToggle = (d: SmartDevice) => d.canToggle ?? TOGGLEABLE.includes(d.category);
 
 export function deviceStateText(d: SmartDevice): string {
-  if (!d.online) return 'Offline';
+  if (!d.online) return t('Offline');
   switch (d.category) {
     case 'light':
-      return d.isOn ? `${d.brightness} %` : 'Aus';
+      return d.isOn ? `${d.brightness} %` : t('Aus');
     case 'heating':
       return `${d.measuredTemp !== undefined ? `${d.measuredTemp.toFixed(1)}° → ` : ''}${d.targetTemp.toFixed(1)}°`;
     case 'blinds':
-      return `${d.positionPct ?? 0} % offen`;
+      return t('{0} % offen', d.positionPct ?? 0);
     case 'plug':
     case 'switch':
-      return d.isOn ? (d.powerWatts ? `An · ${Math.round(d.powerWatts)} W` : 'An') : 'Aus';
+      return d.isOn ? (d.powerWatts ? t('An · {0} W', Math.round(d.powerWatts)) : 'An') : t('Aus');
     case 'sensor': {
-      if (d.water) return 'Wasser!';
+      if (d.water) return t('Wasser!');
       const parts = [
-        d.doorOpen !== undefined && (d.doorOpen ? 'Offen' : 'Geschlossen'),
-        d.motionDetected !== undefined && (d.motionDetected ? 'Bewegung' : 'Ruhig'),
+        d.doorOpen !== undefined && (d.doorOpen ? t('Offen') : t('Geschlossen')),
+        d.motionDetected !== undefined && (d.motionDetected ? t('Bewegung') : t('Ruhig')),
         d.measuredTemp !== undefined && `${d.measuredTemp.toFixed(1)}°`,
-        d.humidityPct !== undefined && `${Math.round(d.humidityPct)} % Feuchte`
+        d.humidityPct !== undefined && t('{0} % Feuchte', Math.round(d.humidityPct))
       ].filter(Boolean);
-      return parts.join(' · ') || 'Bereit';
+      return parts.join(' · ') || t('Bereit');
     }
     case 'nas':
       return d.storageUsedPct !== undefined ? `${d.storageUsedPct} % belegt` : 'An';
     case 'energy':
-      return d.powerWatts !== undefined ? `${Math.round(d.powerWatts)} W` : 'Bereit';
+      return d.powerWatts !== undefined ? `${Math.round(d.powerWatts)} W` : t('Bereit');
     case 'camera':
-      return d.motionDetected ? 'Bewegung' : 'Bereit';
+      return d.motionDetected ? t('Bewegung') : t('Bereit');
     default:
-      return d.isOn ? 'An' : 'Aus';
+      return d.isOn ? 'An' : t('Aus');
   }
 }
 
@@ -166,7 +167,7 @@ export const DeviceTile: React.FC<{ device: SmartDevice; size?: 'md' | 'lg' }> =
               setOpen(true);
             }}
             className="w-7 h-7 -mr-1 -mt-1 rounded-full flex items-center justify-center text-white/45 hover:text-white hover:bg-white/10 transition"
-            aria-label="Regler öffnen"
+            aria-label={t('Regler öffnen')}
           >
             <MoreHorizontal className="w-4 h-4" />
           </button>
@@ -229,7 +230,7 @@ export const DeviceSheet: React.FC<{ device: SmartDevice; onClose: () => void }>
               {device.brand} · {deviceStateText(device)}
             </div>
           </div>
-          <button onClick={onClose} className="w-9 h-9 rounded-full glass-btn flex items-center justify-center" aria-label="Schließen">
+          <button onClick={onClose} className="w-9 h-9 rounded-full glass-btn flex items-center justify-center" aria-label={t('Schließen')}>
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -240,8 +241,7 @@ export const DeviceSheet: React.FC<{ device: SmartDevice; onClose: () => void }>
 
         {device.canWake && !device.online && (
           <button onClick={() => toggleDevice(device.id)} className="mt-5 w-full h-14 rounded-2xl glass-btn flex items-center justify-center gap-2 text-sm font-semibold">
-            <Power className="w-4 h-4" /> Aufwecken
-          </button>
+            <Power className="w-4 h-4" />{' '}{t('Aufwecken')}</button>
         )}
 
         {canToggle(device) && (
@@ -251,7 +251,7 @@ export const DeviceSheet: React.FC<{ device: SmartDevice; onClose: () => void }>
             data-active={on}
           >
             <Power className="w-4 h-4" />
-            {on ? 'Ausschalten' : 'Einschalten'}
+            {on ? t('Ausschalten') : t('Einschalten')}
           </button>
         )}
 
@@ -259,7 +259,7 @@ export const DeviceSheet: React.FC<{ device: SmartDevice; onClose: () => void }>
           {device.category === 'light' && (
             <>
               <LiquidSlider
-                label="Helligkeit"
+                label={t('Helligkeit')}
                 value={device.brightness}
                 min={1}
                 onChange={(v) => setDeviceBrightness(device.id, v)}
@@ -279,7 +279,7 @@ export const DeviceSheet: React.FC<{ device: SmartDevice; onClose: () => void }>
               </button>
               <div className="text-center">
                 <div className="font-display text-5xl tabular-nums">{device.targetTemp.toFixed(1)}°</div>
-                {device.measuredTemp !== undefined && <div className="text-xs text-white/50">Raum {device.measuredTemp.toFixed(1)}°</div>}
+                {device.measuredTemp !== undefined && <div className="text-xs text-white/50">{t('Raum {0}°', device.measuredTemp.toFixed(1))}</div>}
               </div>
               <button className="w-12 h-12 rounded-2xl glass-btn text-xl" onClick={() => setDeviceTemp(device.id, device.targetTemp + 0.5)}>
                 +
@@ -287,21 +287,19 @@ export const DeviceSheet: React.FC<{ device: SmartDevice; onClose: () => void }>
             </div>
           )}
           {device.category === 'blinds' && (
-            <LiquidSlider label="Geöffnet" value={device.positionPct ?? 0} onChange={(v) => setDevicePosition(device.id, v)} accent="#ffb367" />
+            <LiquidSlider label={t('Geöffnet')} value={device.positionPct ?? 0} onChange={(v) => setDevicePosition(device.id, v)} accent="#ffb367" />
           )}
           {(device.category === 'plug' || device.category === 'switch') && device.powerWatts !== undefined && (
             <div className="rounded-2xl bg-white/5 border border-white/10 p-3 flex justify-between text-sm">
-              <span className="text-white/60">Leistung jetzt</span>
+              <span className="text-white/60">{t('Leistung jetzt')}</span>
               <span className="tabular-nums font-semibold">{Math.round(device.powerWatts)} W</span>
             </div>
           )}
 
           <div>
-            <div className="label-caps mb-2">Raum</div>
+            <div className="label-caps mb-2">{t('Raum')}</div>
             <div className="flex flex-wrap gap-1.5">
-              <button className="glass-btn rounded-full px-3 py-1.5 text-xs" data-active={!device.roomId} onClick={() => updateDevice(device.id, { roomId: '' })}>
-                Ohne Raum
-              </button>
+              <button className="glass-btn rounded-full px-3 py-1.5 text-xs" data-active={!device.roomId} onClick={() => updateDevice(device.id, { roomId: '' })}>{t('Ohne Raum')}</button>
               {rooms.map((r) => (
                 <button
                   key={r.id}
@@ -319,7 +317,7 @@ export const DeviceSheet: React.FC<{ device: SmartDevice; onClose: () => void }>
             className="w-full rounded-2xl glass-btn py-2.5 text-xs"
             data-active={device.favorite}
           >
-            {device.favorite ? '★ Favorit' : '☆ Als Favorit auf die Übersicht'}
+            {device.favorite ? t('★ Favorit') : t('☆ Als Favorit auf die Übersicht')}
           </button>
         </div>
       </motion.div>

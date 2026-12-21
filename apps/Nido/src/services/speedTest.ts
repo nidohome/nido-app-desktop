@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 /**
  * Echter Geschwindigkeitstest der Internetleitung gegen die Cloudflare-Messserver
  * (dieselben, die speed.cloudflare.com nutzt). Kein Konto, keine Daten außer den Testbytes.
@@ -27,7 +28,7 @@ async function ping(): Promise<number> {
       times.push(performance.now() - t0);
     } catch {}
   }
-  if (!times.length) throw new Error('Keine Verbindung zum Messserver');
+  if (!times.length) throw new Error(t('Keine Verbindung zum Messserver'));
   return Math.round(Math.min(...times));
 }
 

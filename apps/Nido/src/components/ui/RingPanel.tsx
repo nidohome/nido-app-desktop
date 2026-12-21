@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useCallback, useEffect, useState } from 'react';
 import { BellRing, Camera, Lightbulb, Loader2, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
@@ -20,7 +21,7 @@ export const RingPanel: React.FC<{ compact?: boolean }> = ({ compact = false }) 
     const res = await bridge.ringSnapshot(cam.id);
     setLoading(false);
     if (res.ok && res.dataUrl) setImg(res.dataUrl);
-    else setErr(res.error || 'Kein Bild');
+    else setErr(res.error || t('Kein Bild'));
   }, [cam]);
 
   useEffect(() => {
@@ -47,10 +48,10 @@ export const RingPanel: React.FC<{ compact?: boolean }> = ({ compact = false }) 
           <BellRing className="w-5 h-5 text-white/45" />
         </div>
         <div className="min-w-0">
-          <div className="label-caps">Ring</div>
-          <div className="text-sm font-medium text-white/80">Nicht verbunden</div>
+          <div className="label-caps">{t('Ring')}</div>
+          <div className="text-sm font-medium text-white/80">{t('Nicht verbunden')}</div>
           <div className="text-[11px] text-white/45">
-            {ring.available ? 'Tippen, um Klingel & Kameras zu verbinden' : 'Ring läuft in der Desktop-App (EXE)'}
+            {ring.available ? t('Tippen, um Klingel & Kameras zu verbinden') : t('Ring läuft in der Desktop-App (EXE)')}
           </div>
         </div>
       </button>
@@ -62,7 +63,7 @@ export const RingPanel: React.FC<{ compact?: boolean }> = ({ compact = false }) 
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-mint" />
-          <span className="label-caps">Ring · {cam?.name}</span>
+          <span className="label-caps">{t('Ring ·')}{' '}{cam?.name}</span>
         </div>
         <div className="flex gap-1">
           {cam?.hasLight && (
@@ -71,16 +72,16 @@ export const RingPanel: React.FC<{ compact?: boolean }> = ({ compact = false }) 
                 const next = !lightOn;
                 const r = await bridge.ringLight(cam.id, next);
                 if (r.ok) setLightOn(next);
-                else setErr(r.error || 'Licht ging nicht');
+                else setErr(r.error || t('Licht ging nicht'));
               }}
               className="glass-btn w-8 h-8 rounded-full flex items-center justify-center"
               data-active={lightOn}
-              aria-label="Licht"
+              aria-label={t('Licht')}
             >
               <Lightbulb className="w-3.5 h-3.5" />
             </button>
           )}
-          <button onClick={load} className="glass-btn w-8 h-8 rounded-full flex items-center justify-center" aria-label="Neu laden">
+          <button onClick={load} className="glass-btn w-8 h-8 rounded-full flex items-center justify-center" aria-label={t('Neu laden')}>
             {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
           </button>
         </div>
@@ -91,7 +92,7 @@ export const RingPanel: React.FC<{ compact?: boolean }> = ({ compact = false }) 
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center text-white/45 text-xs gap-1">
             <Camera className="w-6 h-6" />
-            {err || 'Bild wird geladen …'}
+            {err || t('Bild wird geladen …')}
           </div>
         )}
         {cam?.batteryLevel !== null && cam?.batteryLevel !== undefined && (

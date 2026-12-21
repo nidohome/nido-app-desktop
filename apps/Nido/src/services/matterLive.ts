@@ -3,6 +3,7 @@
  * (z. B. Lampe per Wandschalter aus, Schloss per Hand zu, Gerät offline). Hier wird das Abo verwaltet
  * (inkl. automatischem Wiederverbinden) und Matter-Attribute werden in App-Felder übersetzt.
  */
+import { t } from '@nido/ui/lang';
 import {
   CLUSTER,
   getCachedNode,
@@ -54,7 +55,7 @@ export function subscribeMatterLive(serverUrl: string, handlers: MatterLiveHandl
       const node = getCachedNode(serverUrl, Number(ev.data[0]));
       if (node) handlers.onNode(node, false);
     } else if (ev.event === 'server_shutdown') {
-      handlers.onStatus(false, 'Matter-Server wird heruntergefahren');
+      handlers.onStatus(false, t('Matter-Server wird heruntergefahren'));
     }
   };
 
@@ -68,7 +69,7 @@ export function subscribeMatterLive(serverUrl: string, handlers: MatterLiveHandl
       cleanup.push(
         conn.onClose((reason) => {
           if (stopped) return;
-          handlers.onStatus(false, `${reason} – neuer Versuch läuft`);
+          handlers.onStatus(false, t('{0} – neuer Versuch läuft', reason));
           schedule();
         })
       );
@@ -82,7 +83,7 @@ export function subscribeMatterLive(serverUrl: string, handlers: MatterLiveHandl
       }
     } catch (err) {
       if (stopped) return;
-      handlers.onStatus(false, err instanceof Error ? err.message : 'Matter-Server nicht erreichbar');
+      handlers.onStatus(false, err instanceof Error ? err.message : t('Matter-Server nicht erreichbar'));
       schedule();
     }
   };
@@ -107,13 +108,13 @@ function hueSatToHex(hue: number, sat: number): string {
   const f = h - Math.floor(h);
   const p = 1 - s;
   const q = 1 - s * f;
-  const t = 1 - s * (1 - f);
+  const it = 1 - s * (1 - f);
   const [r, g, b] = [
-    [1, t, p],
+    [1, it, p],
     [q, 1, p],
-    [p, 1, t],
+    [p, 1, it],
     [p, q, 1],
-    [t, p, 1],
+    [it, p, 1],
     [1, p, q]
   ][i];
   const hex = (v: number) => Math.round(v * 255).toString(16).padStart(2, '0');

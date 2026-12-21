@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useMemo, useState } from 'react';
 import { CheckCircle2, Cpu, Plus, QrCode, Radar, RefreshCw, Sparkles, Wand2, X } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -47,7 +48,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
 
   const [matterCode, setMatterCode] = useState('');
   const [matterName, setMatterName] = useState('');
-  const [matterBrand, setMatterBrand] = useState('Universal Matter');
+  const [matterBrand, setMatterBrand] = useState(t('Universal Matter'));
   const [matterCategory, setMatterCategory] = useState<DeviceCategory>(initialMode === 'door' ? 'door' : 'light');
   const [matterRoomId, setMatterRoomId] = useState(rooms[0]?.id || 'living');
   const [matterIp, setMatterIp] = useState('');
@@ -86,7 +87,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
   const handleAutoDetectIp = async () => {
     if (!ip.trim()) return;
     setDetectingIp(true);
-    setDetectMsg('Erkenne Gerät automatisch...');
+    setDetectMsg(t('Erkenne Gerät automatisch...'));
     const found = await bridge.probeDeviceByIp(ip.trim());
     setDetectingIp(false);
     if (found) {
@@ -96,9 +97,9 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
       );
       if (matchBrand) setSelectedBrandId(matchBrand.id);
       if (!name.trim()) setName(found.name);
-      setDetectMsg(`Erkannt: ${found.brand} (${found.name})`);
+      setDetectMsg(t('Erkannt: {0} ({1})', found.brand, found.name));
     } else {
-      setDetectMsg('Kein bekanntes Protokoll auf dieser IP geantwortet — manuell wählbar.');
+      setDetectMsg(t('Kein bekanntes Protokoll auf dieser IP geantwortet — manuell wählbar.'));
     }
   };
 
@@ -106,7 +107,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
     e.preventDefault();
     if (!matterCode.trim()) return;
     setMatterFailed(false);
-    setMatterStatus('Verbinde Matter-Node... (kann bis zu 2 Minuten dauern)');
+    setMatterStatus(t('Verbinde Matter-Node... (kann bis zu 2 Minuten dauern)'));
     const res = await commissionMatter({
       // Leer lassen: dann übernimmt die App den Produktnamen, den das Gerät selbst meldet
       name: matterName,
@@ -127,7 +128,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
     if (item.category === 'door') {
       addDoor({
         name: item.name,
-        location: rooms[0]?.name || 'Eingang',
+        location: rooms[0]?.name || t('Eingang'),
         brand:
           item.brand === 'Nuki' || item.brand === 'tedee' || item.brand === 'Aqara' || item.brand === 'Yale'
             ? item.brand
@@ -172,7 +173,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
 
   // Muss direkt aus dem Klick kommen, sonst blockiert der Browser die Bluetooth-Auswahl
   const handlePickHue = async (hueOnly: boolean) => {
-    setBleMsg({ ok: true, text: 'Bluetooth-Auswahl geöffnet…' });
+    setBleMsg({ ok: true, text: t('Bluetooth-Auswahl geöffnet…') });
     const res = await pickBleDevice(hueOnly);
     if (!res.ok) {
       setBleMsg({ ok: false, text: res.error });
@@ -180,15 +181,15 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
     }
     setBtDeviceId(res.id);
     if (!name.trim()) setName(res.name);
-    setBleMsg({ ok: true, text: `Gefunden: ${res.name} · verbinde…` });
+    setBleMsg({ ok: true, text: t('Gefunden: {0} · verbinde…', res.name) });
     const state = await readHueState(res.id);
     setBleState(state);
     setBleMsg(
       state.isOn !== undefined
-        ? { ok: true, text: `Verbunden mit ${res.name} · Lampe ist ${state.isOn ? 'an' : 'aus'}${state.brightness ? ` (${state.brightness} %)` : ''}` }
+        ? { ok: true, text: t('Verbunden mit {0} · Lampe ist {1}{2}', res.name, state.isOn ? 'an' : 'aus', state.brightness ? ` (${state.brightness} %)` : '') }
         : {
             ok: false,
-            text: `${res.name} ausgewählt, aber Lesen klappte nicht. Ist die Lampe in der Hue-App „sichtbar“ und die Hue-App am Handy geschlossen? Du kannst sie trotzdem hinzufügen und schalten.`
+            text: t('{0} ausgewählt, aber Lesen klappte nicht. Ist die Lampe in der Hue-App „sichtbar“ und die Hue-App am Handy geschlossen? Du kannst sie trotzdem hinzufügen und schalten.', res.name)
           }
     );
   };
@@ -196,12 +197,12 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
   const handleCatalogSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isHueBle && !btDeviceId.trim()) {
-      setBleMsg({ ok: false, text: 'Bitte zuerst „Lampe suchen“ und die Lampe auswählen' });
+      setBleMsg({ ok: false, text: t('Bitte zuerst „Lampe suchen“ und die Lampe auswählen') });
       return;
     }
     const finalName =
       name.trim() ||
-      `${activeBrand.brand} ${CATEGORIES_META.find((c) => c.id === selectedCategory)?.shortLabel || 'Gerät'}`;
+      `${activeBrand.brand} ${CATEGORIES_META.find((c) => c.id === selectedCategory)?.shortLabel || t('Gerät')}`;
     if (selectedCategory === 'door') {
       const doorBrand =
         activeBrand.brand === 'Nuki' ||
@@ -212,7 +213,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
           : 'Custom';
       addDoor({
         name: finalName,
-        location: rooms.find((r) => r.id === roomId)?.name || 'Eingang',
+        location: rooms.find((r) => r.id === roomId)?.name || t('Eingang'),
         brand: doorBrand,
         locked: true,
         doorSensor: 'closed',
@@ -244,7 +245,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
       colorTemp: 3400,
       targetTemp: 21,
       positionPct: 50,
-      tvApp: 'Home',
+      tvApp: t('Home'),
       volume: 25,
       vacuumState: 'docked',
       powerWatts: 0,
@@ -277,7 +278,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-sky-200" />
-            <h2 className="text-base font-semibold">Geräte, Marken & Matter verbinden</h2>
+            <h2 className="text-base font-semibold">{t('Geräte, Marken & Matter verbinden')}</h2>
           </div>
           <button type="button" onClick={onClose} className="p-2 rounded-full bg-white/10 hover:bg-white/20">
             <X className="w-4 h-4" />
@@ -289,9 +290,9 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
           onChange={setTab}
           layoutId="add-modal-tabs"
           options={[
-            { value: 'matter', label: 'Matter Link' },
-            { value: 'scan', label: `Live Scan (${discoveredHardware.length})` },
-            { value: 'catalog', label: 'IP Auto-Erkennung & Marken' }
+            { value: 'matter', label: t('Matter Link') },
+            { value: 'scan', label: t('Live Scan ({0})', discoveredHardware.length) },
+            { value: 'catalog', label: t('IP Auto-Erkennung & Marken') }
           ]}
         />
 
@@ -299,13 +300,12 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
           <form onSubmit={handleMatterSubmit} className="space-y-3.5 text-xs">
             <div className="rounded-2xl bg-white/8 border border-white/15 p-3.5 flex items-start gap-3">
               <QrCode className="w-5 h-5 text-sky-200 shrink-0 mt-0.5" />
-              <div className="text-white/80 leading-relaxed">
-                Universelles Matter 1.3 Pairing über Setup-PIN (<span className="text-white font-medium">11/21 Ziffern</span>) oder QR-Payload (<span className="text-white font-medium">MT:...</span>).
+              <div className="text-white/80 leading-relaxed">{t('Universelles Matter 1.3 Pairing über Setup-PIN (')}<span className="text-white font-medium">{t('11/21 Ziffern')}</span>){t(' oder QR-Payload (')}<span className="text-white font-medium">MT:...</span>).
               </div>
             </div>
 
             <div>
-              <label className="text-white/65 block mb-1">Matter Setup-Code oder QR String</label>
+              <label className="text-white/65 block mb-1">{t('Matter Setup-Code oder QR String')}</label>
               <input
                 value={matterCode}
                 onChange={(e) => setMatterCode(e.target.value)}
@@ -318,8 +318,8 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
                   <CheckCircle2 className={`w-3.5 h-3.5 ${parsedMatter.valid ? 'text-emerald-300' : 'text-amber-300'}`} />
                   <span className={parsedMatter.valid ? 'text-emerald-200' : 'text-amber-200'}>
                     {parsedMatter.valid
-                      ? `${parsedMatter.mode.toUpperCase()} gültig · Discriminator ${parsedMatter.discriminator} · PIN ${parsedMatter.pin}`
-                      : parsedMatter.error || 'Code unvollständig'}
+                      ? t('{0} gültig · Discriminator {1} · PIN {2}', parsedMatter.mode.toUpperCase(), parsedMatter.discriminator, parsedMatter.pin)
+                      : parsedMatter.error || t('Code unvollständig')}
                   </span>
                 </div>
               )}
@@ -327,20 +327,20 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-white/65 block mb-1">Gerätename</label>
+                <label className="text-white/65 block mb-1">{t('Gerätename')}</label>
                 <input
                   value={matterName}
                   onChange={(e) => setMatterName(e.target.value)}
-                  placeholder="z.B. Wohnzimmer Lampe"
+                  placeholder={t('z.B. Wohnzimmer Lampe')}
                   className="w-full rounded-2xl bg-black/35 border border-white/15 px-3.5 py-2.5 text-xs text-white outline-none"
                 />
               </div>
               <div>
-                <label className="text-white/65 block mb-1">Marke (optional)</label>
+                <label className="text-white/65 block mb-1">{t('Marke (optional)')}</label>
                 <input
                   value={matterBrand}
                   onChange={(e) => setMatterBrand(e.target.value)}
-                  placeholder="Universal Matter, Aqara, Eve..."
+                  placeholder={t('Universal Matter, Aqara, Eve...')}
                   className="w-full rounded-2xl bg-black/35 border border-white/15 px-3.5 py-2.5 text-xs text-white outline-none"
                 />
               </div>
@@ -348,15 +348,15 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="text-white/65 block mb-1">Kategorie</label>
+                <label className="text-white/65 block mb-1">{t('Kategorie')}</label>
                 <LiquidSelect value={matterCategory} options={categoryOptions} onChange={setMatterCategory} />
               </div>
               <div>
-                <label className="text-white/65 block mb-1">Raum</label>
+                <label className="text-white/65 block mb-1">{t('Raum')}</label>
                 <LiquidSelect value={matterRoomId} options={roomOptions} onChange={setMatterRoomId} />
               </div>
               <div>
-                <label className="text-white/65 block mb-1">Lokale IP (optional)</label>
+                <label className="text-white/65 block mb-1">{t('Lokale IP (optional)')}</label>
                 <input
                   value={matterIp}
                   onChange={(e) => setMatterIp(e.target.value)}
@@ -379,15 +379,12 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
             )}
 
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={onClose} className="px-4 py-2 rounded-2xl bg-white/8 text-xs">
-                Abbrechen
-              </button>
+              <button type="button" onClick={onClose} className="px-4 py-2 rounded-2xl bg-white/8 text-xs">{t('Abbrechen')}</button>
               <button
                 type="submit"
                 className="liquid-btn-primary px-5 py-2 rounded-2xl text-xs font-semibold flex items-center gap-1.5 active:scale-95"
               >
-                <Cpu className="w-4 h-4" /> Matter Node koppeln
-              </button>
+                <Cpu className="w-4 h-4" />{' '}{t('Matter Node koppeln')}</button>
             </div>
           </form>
         )}
@@ -395,20 +392,19 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
         {tab === 'scan' && (
           <div className="space-y-3 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-white/70">SSDP, mDNS, Matter, WiZ/Govee UDP & Bluetooth</span>
+              <span className="text-white/70">{t('SSDP, mDNS, Matter, WiZ/Govee UDP & Bluetooth')}</span>
               <button
                 onClick={() => runLiveDiscovery()}
                 className="px-3.5 py-1.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 flex items-center gap-1.5 text-white"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${scanningHardware ? 'animate-spin' : ''}`} /> Neu scannen
-              </button>
+                <RefreshCw className={`w-3.5 h-3.5 ${scanningHardware ? 'animate-spin' : ''}`} />{' '}{t('Neu scannen')}</button>
             </div>
 
             <div className="space-y-2 max-h-80 overflow-y-auto no-scrollbar">
               {discoveredHardware.length === 0 ? (
                 <div className="rounded-2xl bg-white/5 border border-white/10 p-6 text-center text-white/55 flex flex-col items-center gap-2">
                   <Radar className="w-6 h-6 text-sky-200/70" />
-                  <span>{scanningHardware ? 'Suche im lokalen Netzwerk...' : 'Keine neuen LAN/BLE-Geräte gefunden.'}</span>
+                  <span>{scanningHardware ? t('Suche im lokalen Netzwerk...') : t('Keine neuen LAN/BLE-Geräte gefunden.')}</span>
                 </div>
               ) : (
                 discoveredHardware.map((item) => (
@@ -420,7 +416,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-white truncate">{item.name}</span>
                         {item.matterReady && (
-                          <span className="px-2 py-0.5 rounded-full bg-white/14 text-sky-200 text-[10px]">Matter</span>
+                          <span className="px-2 py-0.5 rounded-full bg-white/14 text-sky-200 text-[10px]">{t('Matter')}</span>
                         )}
                       </div>
                       <div className="text-[11px] text-white/55 truncate">
@@ -430,9 +426,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
                     <button
                       onClick={() => adoptDiscovered(item)}
                       className="px-3.5 py-1.5 rounded-xl bg-white/16 hover:bg-white/26 border border-white/28 font-medium shrink-0"
-                    >
-                      Übernehmen
-                    </button>
+                    >{t('Übernehmen')}</button>
                   </div>
                 ))
               )}
@@ -443,7 +437,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
         {tab === 'catalog' && (
           <form onSubmit={handleCatalogSubmit} className="space-y-3.5 text-xs">
             <div className="rounded-2xl bg-white/6 border border-white/14 p-3 space-y-2">
-              <div className="text-white/80 font-medium">IP eingeben — App erkennt Typ & Marke automatisch</div>
+              <div className="text-white/80 font-medium">{t('IP eingeben — App erkennt Typ & Marke automatisch')}</div>
               <div className="flex gap-2">
                 <input
                   value={ip}
@@ -456,15 +450,14 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
                   onClick={handleAutoDetectIp}
                   className="liquid-btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0"
                 >
-                  <Wand2 className={`w-3.5 h-3.5 ${detectingIp ? 'animate-spin' : ''}`} /> Erkennen
-                </button>
+                  <Wand2 className={`w-3.5 h-3.5 ${detectingIp ? 'animate-spin' : ''}`} />{' '}{t('Erkennen')}</button>
               </div>
               {detectMsg && <div className="text-[11px] text-sky-200">{detectMsg}</div>}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-white/65 block mb-1">Kategorie</label>
+                <label className="text-white/65 block mb-1">{t('Kategorie')}</label>
                 <LiquidSelect
                   value={selectedCategory}
                   options={categoryOptions}
@@ -476,13 +469,13 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
                 />
               </div>
               <div>
-                <label className="text-white/65 block mb-1">Raum</label>
+                <label className="text-white/65 block mb-1">{t('Raum')}</label>
                 <LiquidSelect value={roomId} options={roomOptions} onChange={setRoomId} />
               </div>
             </div>
 
             <div>
-              <label className="text-white/65 block mb-1.5">Marke</label>
+              <label className="text-white/65 block mb-1.5">{t('Marke')}</label>
               <div className="flex flex-wrap gap-1.5">
                 {brandsInCategory.map((b) => (
                   <button
@@ -497,7 +490,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
                   >
                     <span>{b.brand}</span>
                     {b.matterSupported && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-white/15 text-sky-200">Matter</span>
+                      <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-white/15 text-sky-200">{t('Matter')}</span>
                     )}
                   </button>
                 ))}
@@ -507,20 +500,20 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-white/65 block mb-1">Gerätename</label>
+                <label className="text-white/65 block mb-1">{t('Gerätename')}</label>
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder={`z.B. ${activeBrand.brand} Wohnzimmer`}
+                  placeholder={t('z.B. {0} Wohnzimmer', activeBrand.brand)}
                   className="w-full rounded-2xl bg-black/35 border border-white/15 px-3.5 py-2.5 text-xs text-white outline-none"
                 />
               </div>
               <div>
-                <label className="text-white/65 block mb-1">API Token / Bridge Key (optional)</label>
+                <label className="text-white/65 block mb-1">{t('API Token / Bridge Key (optional)')}</label>
                 <input
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
-                  placeholder="Bridge Token / Auth Key"
+                  placeholder={t('Bridge Token / Auth Key')}
                   className="w-full rounded-2xl bg-black/35 border border-white/15 px-3.5 py-2.5 text-xs text-white outline-none"
                 />
               </div>
@@ -528,7 +521,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
 
             {selectedCategory === 'camera' ? (
               <div>
-                <label className="text-white/65 block mb-1">Snapshot / Stream URL (optional)</label>
+                <label className="text-white/65 block mb-1">{t('Snapshot / Stream URL (optional)')}</label>
                 <input
                   value={streamUrl}
                   onChange={(e) => setStreamUrl(e.target.value)}
@@ -538,13 +531,11 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
               </div>
             ) : isHueBle ? (
               <div className="rounded-2xl bg-white/6 border border-white/14 p-3 space-y-2">
-                <div className="text-white/80 font-medium">Hue-Lampe per Bluetooth koppeln</div>
+                <div className="text-white/80 font-medium">{t('Hue-Lampe per Bluetooth koppeln')}</div>
                 <ol className="text-[11px] text-white/60 list-decimal pl-4 space-y-0.5">
-                  <li>Lampe einschalten, in der Nähe sein, Hue-App am Handy schließen.</li>
-                  <li>
-                    Falls sie nicht auftaucht: In der Hue-App die Lampe „sichtbar machen“ (Einstellungen → Sprachassistenten).
-                  </li>
-                  <li>Beim ersten Mal fragt macOS nach Bluetooth-Zugriff bzw. Koppeln: erlauben.</li>
+                  <li>{t('Lampe einschalten, in der Nähe sein, Hue-App am Handy schließen.')}</li>
+                  <li>{t('Falls sie nicht auftaucht: In der Hue-App die Lampe „sichtbar machen“ (Einstellungen → Sprachassistenten).')}</li>
+                  <li>{t('Beim ersten Mal fragt macOS nach Bluetooth-Zugriff bzw. Koppeln: erlauben.')}</li>
                 </ol>
                 {bleAvailable ? (
                   <div className="flex flex-wrap gap-2">
@@ -552,28 +543,22 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
                       type="button"
                       onClick={() => handlePickHue(true)}
                       className="liquid-btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold"
-                    >
-                      Lampe suchen
-                    </button>
+                    >{t('Lampe suchen')}</button>
                     <button
                       type="button"
                       onClick={() => handlePickHue(false)}
                       className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs"
-                    >
-                      Alle Bluetooth-Geräte zeigen
-                    </button>
+                    >{t('Alle Bluetooth-Geräte zeigen')}</button>
                   </div>
                 ) : bleViaAndroid ? (
                   <input
                     value={btDeviceId}
                     onChange={(e) => setBtDeviceId(e.target.value)}
-                    placeholder="MAC-Adresse der Lampe, z. B. AA:BB:CC:DD:EE:FF (siehe Funk → Bluetooth)"
+                    placeholder={t('MAC-Adresse der Lampe, z. B. AA:BB:CC:DD:EE:FF (siehe Funk → Bluetooth)')}
                     className="w-full rounded-2xl bg-black/35 border border-white/15 px-3.5 py-2.5 text-xs text-white outline-none"
                   />
                 ) : (
-                  <div className="text-[11px] text-amber-200">
-                    Dieser Browser kann kein Bluetooth. Bitte Chrome/Edge oder die Nido-Desktop-App nutzen.
-                  </div>
+                  <div className="text-[11px] text-amber-200">{t('Dieser Browser kann kein Bluetooth. Bitte Chrome/Edge oder die Nido-Desktop-App nutzen.')}</div>
                 )}
                 {bleMsg && (
                   <div className={`text-[11px] ${bleMsg.ok ? 'text-emerald-200' : 'text-amber-200'}`}>{bleMsg.text}</div>
@@ -581,7 +566,7 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
               </div>
             ) : (
               <div>
-                <label className="text-white/65 block mb-1">Bluetooth MAC / ID (optional)</label>
+                <label className="text-white/65 block mb-1">{t('Bluetooth MAC / ID (optional)')}</label>
                 <input
                   value={btDeviceId}
                   onChange={(e) => setBtDeviceId(e.target.value)}
@@ -592,21 +577,18 @@ const LocalAddDeviceModal: React.FC<AddDeviceModalProps> = ({
             )}
 
             {selectedCategory === 'door' ? (
-              <LiquidToggle checked={requirePin} onChange={setRequirePin} label="PIN vor dem Öffnen abfragen" />
+              <LiquidToggle checked={requirePin} onChange={setRequirePin} label={t('PIN vor dem Öffnen abfragen')} />
             ) : (
-              <LiquidToggle checked={favorite} onChange={setFavorite} label="Auf Home-Dashboard als Favorit anheften" />
+              <LiquidToggle checked={favorite} onChange={setFavorite} label={t('Auf Home-Dashboard als Favorit anheften')} />
             )}
 
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={onClose} className="px-4 py-2 rounded-2xl bg-white/8 text-xs">
-                Abbrechen
-              </button>
+              <button type="button" onClick={onClose} className="px-4 py-2 rounded-2xl bg-white/8 text-xs">{t('Abbrechen')}</button>
               <button
                 type="submit"
                 className="liquid-btn-primary px-5 py-2 rounded-2xl text-xs font-semibold flex items-center gap-1.5 active:scale-95"
               >
-                <Plus className="w-4 h-4" /> Gerät hinzufügen
-              </button>
+                <Plus className="w-4 h-4" />{' '}{t('Gerät hinzufügen')}</button>
             </div>
           </form>
         )}

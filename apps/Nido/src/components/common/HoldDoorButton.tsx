@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useEffect, useRef, useState } from 'react';
 import { DoorOpen } from 'lucide-react';
 
@@ -9,7 +10,7 @@ interface HoldDoorButtonProps {
 }
 
 export const HoldDoorButton: React.FC<HoldDoorButtonProps> = ({
-  label = 'Gedrückt halten zum Öffnen',
+  label = t('Gedrückt halten zum Öffnen'),
   onTrigger,
   active = false,
   compact = false
@@ -72,7 +73,7 @@ export const HoldDoorButton: React.FC<HoldDoorButtonProps> = ({
         style={{ width: `${progress}%` }}
       />
       <DoorOpen className="w-4 h-4 relative z-10 shrink-0" />
-      <span className="relative z-10">{active ? 'Türfalle offen' : label}</span>
+      <span className="relative z-10">{active ? t('Türfalle offen') : label}</span>
     </button>
   );
 };

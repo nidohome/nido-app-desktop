@@ -1,3 +1,4 @@
+import { locale } from '@nido/ui/lang';
 import { useMemo } from 'react';
 import { useOSStore } from '../store/useOSStore';
 import { summarizeCosts, type CostSummary } from '../services/energyService';
@@ -64,5 +65,5 @@ export function useEnergyLive(): EnergyLive {
 }
 
 export function formatNumberDe(v: number, digits = 1): string {
-  return v.toLocaleString('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return v.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }

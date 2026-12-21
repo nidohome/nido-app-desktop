@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import { useEffect, useState } from 'react';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { nido } from '@nido/shared/client';
@@ -15,8 +16,8 @@ export function PhotoSync() {
   useEffect(() => { if (android) void load(); }, []);
   if (!android || !s) return null;
   const set = (enabled: boolean, wifiOnly = s.wifiOnly) => void attempt(async () => { await (enabled ? Sync.enable({ base: nido.base, token: nido.token, wifiOnly }) : Sync.disable()); await load(); });
-  return <section><div className="sec"><h2>Fotos</h2></div><div className="card list">
-    <div className="row"><div className="grow"><h3>Automatisch sichern</h3><p className="small dim">{s.error || (s.lastRun ? `Zuletzt ${when(s.lastRun)}, ${s.uploaded} gesichert` : 'Neue Fotos landen einmal pro Stunde in Nido Photos.')}</p></div><Toggle on={s.enabled} label="Fotos automatisch sichern" onChange={(on) => set(on)} /></div>
-    {s.enabled && <div className="row"><div className="grow"><h3>Nur im WLAN</h3></div><Toggle on={s.wifiOnly} label="Nur im WLAN" onChange={(w) => set(true, w)} /></div>}
+  return <section><div className="sec"><h2>{t('Fotos')}</h2></div><div className="card list">
+    <div className="row"><div className="grow"><h3>{t('Automatisch sichern')}</h3><p className="small dim">{s.error || (s.lastRun ? t('Zuletzt {0}, {1} gesichert', when(s.lastRun), s.uploaded) : t('Neue Fotos landen einmal pro Stunde in Nido Photos.'))}</p></div><Toggle on={s.enabled} label={t('Fotos automatisch sichern')} onChange={(on) => set(on)} /></div>
+    {s.enabled && <div className="row"><div className="grow"><h3>{t('Nur im WLAN')}</h3></div><Toggle on={s.wifiOnly} label={t('Nur im WLAN')} onChange={(w) => set(true, w)} /></div>}
   </div></section>;
 }

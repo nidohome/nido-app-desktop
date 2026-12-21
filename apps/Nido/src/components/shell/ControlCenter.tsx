@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -153,14 +154,14 @@ export const ControlCenter: React.FC<{ locked?: boolean }> = ({ locked = false }
             value={effectiveBrightness}
             onChange={setBrightness}
             icon={effectiveBrightness > 70 ? Sun : SunDim}
-            label="Display"
+            label={t('Display')}
             color={isNightActive ? '#ffb367' : '#ffe6c4'}
           />
           <div className="flex-1 grid grid-cols-2 gap-2 content-start">
             {!locked && <Tile
               icon={wifiStatus.connected ? Wifi : WifiOff}
               label="WLAN"
-              sub={wifiStatus.connected ? wifiStatus.ssid || 'Verbunden' : 'Getrennt'}
+              sub={wifiStatus.connected ? wifiStatus.ssid || t('Verbunden') : t('Getrennt')}
               active={wifiStatus.connected}
               onClick={() => {
                 navigate('connectivity');
@@ -169,8 +170,8 @@ export const ControlCenter: React.FC<{ locked?: boolean }> = ({ locked = false }
             />}
             {!locked && <Tile
               icon={Bluetooth}
-              label="Bluetooth"
-              sub={btCount ? `${btCount} verbunden` : 'Geräte'}
+              label={t('Bluetooth')}
+              sub={btCount ? `${btCount} verbunden` : t('Geräte')}
               active={btCount > 0}
               color="#b9a4ff"
               onClick={() => {
@@ -180,7 +181,7 @@ export const ControlCenter: React.FC<{ locked?: boolean }> = ({ locked = false }
             />}
             <Tile
               icon={Moon}
-              label="Nachtmodus"
+              label={t('Nachtmodus')}
               sub={settings.nightModeManual === null ? 'automatisch' : 'manuell'}
               active={isNightActive}
               onClick={() =>
@@ -189,16 +190,16 @@ export const ControlCenter: React.FC<{ locked?: boolean }> = ({ locked = false }
             />
             <Tile
               icon={Mic}
-              label="Alexa"
-              sub={!alexa.available ? 'nur Desktop-App' : alexa.running ? `${alexa.lights} Geräte` : 'aus'}
+              label={t('Alexa')}
+              sub={!alexa.available ? t('nur Desktop-App') : alexa.running ? t('{0} Geräte', alexa.lights) : 'aus'}
               active={alexa.running}
               color="#6fe6cc"
               onClick={() => setAlexaEnabled(!settings.alexaBridgeEnabled)}
             />
             <Tile
               icon={LightbulbOff}
-              label="Alle Lichter aus"
-              sub={lightsOn.length ? `${lightsOn.length} sind an` : 'alles aus'}
+              label={t('Alle Lichter aus')}
+              sub={lightsOn.length ? t('{0} sind an', lightsOn.length) : t('alles aus')}
               onClick={() => lightsOn.forEach((d) => toggleDevice(d.id))}
               wide
             />
@@ -207,8 +208,8 @@ export const ControlCenter: React.FC<{ locked?: boolean }> = ({ locked = false }
 
         <div className="mt-3 rounded-[22px] bg-white/[0.06] border border-white/10 p-1 flex">
           {([
-            { v: 'simple', label: 'Einfach', icon: Rows3 },
-            { v: 'advanced', label: 'Erweitert', icon: LayoutDashboard }
+            { v: 'simple', label: t('Einfach'), icon: Rows3 },
+            { v: 'advanced', label: t('Erweitert'), icon: LayoutDashboard }
           ] as const).map((o) => {
             const active = settings.viewMode === o.v;
             return (
@@ -239,8 +240,7 @@ export const ControlCenter: React.FC<{ locked?: boolean }> = ({ locked = false }
             }}
             className="glass-btn col-span-2 flex-1 h-12 rounded-[18px] flex items-center justify-center gap-2 text-[12.5px]"
           >
-            <MonitorOff className="w-4 h-4" /> Ruhebildschirm
-          </button>
+            <MonitorOff className="w-4 h-4" />{' '}{t('Ruhebildschirm')}</button>
           {!server && <button
             onClick={() => updateSettings({ demoMode: !settings.demoMode })}
             className="glass-btn h-12 rounded-[18px] flex items-center justify-center"
@@ -256,18 +256,16 @@ export const ControlCenter: React.FC<{ locked?: boolean }> = ({ locked = false }
               close();
             }}
             className="glass-btn h-12 rounded-[18px] flex items-center justify-center"
-            aria-label="Einstellungen"
+            aria-label={t('Einstellungen')}
           >
             <Settings className="w-4 h-4" />
           </button>}
           {desktop && (
             <>
               <button onClick={() => windowAction('minimize')} className="glass-btn col-span-2 h-10 rounded-[16px] flex items-center justify-center gap-2 text-[12px] text-white/75">
-                <Minimize2 className="w-3.5 h-3.5" /> Minimieren
-              </button>
+                <Minimize2 className="w-3.5 h-3.5" />{' '}{t('Minimieren')}</button>
               <button onClick={() => windowAction('fullscreen')} className="glass-btn col-span-2 h-10 rounded-[16px] flex items-center justify-center gap-2 text-[12px] text-white/75">
-                <Maximize2 className="w-3.5 h-3.5" /> Vollbild
-              </button>
+                <Maximize2 className="w-3.5 h-3.5" />{' '}{t('Vollbild')}</button>
             </>
           )}
         </div>

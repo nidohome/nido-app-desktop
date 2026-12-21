@@ -1,3 +1,4 @@
+import { t, locale } from '@nido/ui/lang';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Bluetooth, Maximize2, Minimize2, Monitor, Moon, Sun, Wifi, WifiOff } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
@@ -25,8 +26,8 @@ export const StatusBar: React.FC = () => {
     return () => clearInterval(id);
   }, []);
 
-  const timeStr = now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-  const dateStr = now.toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: 'short' });
+  const timeStr = now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+  const dateStr = now.toLocaleDateString(locale, { weekday: 'short', day: '2-digit', month: 'short' });
   const activeBt = bluetoothDevices.filter((b) => b.connected).length;
 
   const toggleNightManual = () => {
@@ -47,14 +48,12 @@ export const StatusBar: React.FC = () => {
           <span className="text-white/50 tabular-nums">{moonInfo.illuminationPct}%</span>
         </div>
         {powerSaveDimmed && (
-          <span className="hidden sm:inline px-2 py-0.5 rounded-full text-[10px] bg-amber-400/20 border border-amber-300/35 text-amber-100">
-            Stromspar
-          </span>
+          <span className="hidden sm:inline px-2 py-0.5 rounded-full text-[10px] bg-amber-400/20 border border-amber-300/35 text-amber-100">{t('Stromspar')}</span>
         )}
         {settings.demoMode && (
           <button
             onClick={() => navigate('settings')}
-            title="Demo-Modus aktiv: Befehle werden nur simuliert"
+            title={t('Demo-Modus aktiv: Befehle werden nur simuliert')}
             className="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-amber-400/25 border border-amber-300/45 text-amber-100"
           >
             DEMO
@@ -77,7 +76,7 @@ export const StatusBar: React.FC = () => {
             <WifiOff className="w-3.5 h-3.5 text-rose-400" />
           )}
           <span className="hidden sm:inline max-w-[90px] truncate text-white/90">
-            {wifiStatus.connected ? wifiStatus.ssid || 'WLAN' : 'Offline'}
+            {wifiStatus.connected ? wifiStatus.ssid || 'WLAN' : t('Offline')}
           </span>
         </button>
 
@@ -98,7 +97,7 @@ export const StatusBar: React.FC = () => {
           }`}
         >
           {isNightActive ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5 text-amber-200" />}
-          <span className="hidden lg:inline">{isNightActive ? 'Nacht' : 'Tag'}</span>
+          <span className="hidden lg:inline">{isNightActive ? t('Nacht') : t('Tag')}</span>
         </button>
 
         <button

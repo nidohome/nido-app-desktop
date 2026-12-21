@@ -1,3 +1,4 @@
+import { t } from '@nido/ui/lang';
 import React, { useState } from 'react';
 import {
   BatteryCharging,
@@ -56,7 +57,7 @@ export const DevicesPage: React.FC = () => {
   });
 
   const roomOptions = [
-    { value: 'all', label: `Alle Räume (${devices.length})` },
+    { value: 'all', label: t('Alle Räume ({0})', devices.length) },
     ...rooms.map((r) => ({ value: r.id, label: r.name }))
   ];
 
@@ -64,8 +65,8 @@ export const DevicesPage: React.FC = () => {
     <div className="nido-devices-page space-y-4 pb-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-[48px] leading-none">Geräte</h1>
-          <p className="text-[13px] text-white/55 mt-1.5">{devices.length === 1 ? '1 Gerät' : `${devices.length} Geräte`}, {devices.filter((d) => d.isOn).length} davon an</p>
+          <h1 className="font-display text-[48px] leading-none">{t('Geräte')}</h1>
+          <p className="text-[13px] text-white/55 mt-1.5">{devices.length === 1 ? t('1 Gerät') : t('{0} Geräte', devices.length)}, {t('{0} davon an', devices.filter((d) => d.isOn).length)}</p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
@@ -77,14 +78,13 @@ export const DevicesPage: React.FC = () => {
             className="px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/18 border border-white/18 text-xs font-medium flex items-center gap-1.5 transition"
           >
             <Radar className={`w-4 h-4 text-sky-200 ${scanningHardware ? 'animate-spin' : ''}`} />
-            <span>Live Scan</span>
+            <span>{t('Live Scan')}</span>
           </button>}
           {canManage && <button
             onClick={() => setShowAdd(true)}
             className="liquid-btn-primary px-4 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-1.5 active:scale-95"
           >
-            <Plus className="w-4 h-4" /> Gerät / Matter
-          </button>}
+            <Plus className="w-4 h-4" />{' '}{t('Gerät / Matter')}</button>}
         </div>
       </div>
 
@@ -96,9 +96,7 @@ export const DevicesPage: React.FC = () => {
               ? 'bg-gradient-to-r from-sky-400/35 to-indigo-400/35 border-sky-200/55 text-white shadow-[0_0_16px_rgba(56,189,248,0.35)]'
               : 'bg-white/8 border-white/12 text-white/70 hover:bg-white/14'
           }`}
-        >
-          Alle ({devices.length})
-        </button>
+        >{t('Alle ({0})', devices.length)}</button>
         {CATEGORIES_META.filter((c) => c.id !== 'door').map((cat) => {
           const count = devices.filter((d) => d.category === cat.id).length;
           const active = selectedCategory === cat.id;
@@ -123,16 +121,13 @@ export const DevicesPage: React.FC = () => {
           <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 mx-auto flex items-center justify-center">
             <Cpu className="w-6 h-6 text-sky-200" />
           </div>
-          <div className="text-base font-semibold text-white">Noch keine Geräte hinzugefügt</div>
-          <p className="text-xs text-white/60 max-w-md mx-auto">
-            Verbinde deine Geräte über Matter-Code, lokalen Netzwerk-Scan oder gib einfach eine IP ein. Marke und Kategorie erkennt Nido selbst.
-          </p>
+          <div className="text-base font-semibold text-white">{t('Noch keine Geräte hinzugefügt')}</div>
+          <p className="text-xs text-white/60 max-w-md mx-auto">{t('Verbinde deine Geräte über Matter-Code, lokalen Netzwerk-Scan oder gib einfach eine IP ein. Marke und Kategorie erkennt Nido selbst.')}</p>
           <button
             onClick={() => setShowAdd(true)}
             className="liquid-btn-primary px-5 py-2.5 rounded-2xl text-xs font-semibold inline-flex items-center gap-1.5 active:scale-95"
           >
-            <Plus className="w-4 h-4" /> Erstes Gerät verbinden
-          </button>
+            <Plus className="w-4 h-4" />{' '}{t('Erstes Gerät verbinden')}</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -153,13 +148,10 @@ export const DevicesPage: React.FC = () => {
                       </span>
                       {dev.matterSupported && (
                         <span className="px-2 py-0.5 rounded-full text-[10px] bg-white/12 text-sky-200 flex items-center gap-1">
-                          <Cpu className="w-2.5 h-2.5" /> Matter
-                        </span>
+                          <Cpu className="w-2.5 h-2.5" />{' '}{t('Matter')}</span>
                       )}
                       {dev.online === false && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/20 border border-rose-400/40 text-rose-200">
-                          Offline
-                        </span>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/20 border border-rose-400/40 text-rose-200">{t('Offline')}</span>
                       )}
                       <span className="text-[11px] text-white/55 truncate">
                         {rooms.find((r) => r.id === dev.roomId)?.name}
@@ -183,7 +175,7 @@ export const DevicesPage: React.FC = () => {
                       <button
                         onClick={() => deleteDevice(dev.id)}
                         className="p-2 rounded-xl bg-white/8 hover:bg-rose-500/30 transition text-white/50 hover:text-rose-200"
-                        aria-label="Gerät entfernen"
+                        aria-label={t('Gerät entfernen')}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -195,7 +187,7 @@ export const DevicesPage: React.FC = () => {
                 {dev.category === 'light' && (
                   <div className="mt-4 space-y-3">
                     <LiquidSlider
-                      label="Helligkeit"
+                      label={t('Helligkeit')}
                       value={dev.brightness}
                       min={1}
                       max={100}
@@ -243,7 +235,7 @@ export const DevicesPage: React.FC = () => {
                 {dev.category === 'blinds' && (
                   <div className="mt-4 space-y-2.5">
                     <LiquidSlider
-                      label="Position"
+                      label={t('Position')}
                       value={dev.positionPct ?? 50}
                       onChange={(v) => setDevicePosition(dev.id, v)}
                       accent={dev.color}
@@ -252,7 +244,7 @@ export const DevicesPage: React.FC = () => {
                       {[
                         { label: 'Zu', val: 0 },
                         { label: '50%', val: 50 },
-                        { label: 'Offen', val: 100 }
+                        { label: t('Offen'), val: 100 }
                       ].map((p) => (
                         <button
                           key={p.label}
@@ -270,14 +262,14 @@ export const DevicesPage: React.FC = () => {
                   <div className="mt-4 space-y-2.5 text-xs">
                     <div className="flex items-center justify-between bg-white/8 rounded-2xl px-3.5 py-2.5 border border-white/12">
                       <span className="flex items-center gap-2">
-                        <Tv className="w-4 h-4 text-sky-200" /> {dev.tvApp || 'Home'}
+                        <Tv className="w-4 h-4 text-sky-200" /> {dev.tvApp || t('Home')}
                       </span>
                       <span className="flex items-center gap-1 tabular-nums text-white/75">
                         <Volume2 className="w-3.5 h-3.5" /> {dev.volume ?? 25}%
                       </span>
                     </div>
                     <LiquidSlider
-                      label="Lautstärke"
+                      label={t('Lautstärke')}
                       value={dev.volume ?? 25}
                       onChange={(v) => updateDevice(dev.id, { volume: v })}
                       accent="#93c5fd"
@@ -298,14 +290,12 @@ export const DevicesPage: React.FC = () => {
                       </div>
                       <div className="relative z-10 flex justify-between items-center">
                         <span className="text-[11px] text-white/75">
-                          {dev.spotlightOn ? 'Spot aktiv' : 'Bereit'}
+                          {dev.spotlightOn ? t('Spot aktiv') : t('Bereit')}
                         </span>
                         <button
                           onClick={() => updateDevice(dev.id, { spotlightOn: !dev.spotlightOn })}
                           className="px-2.5 py-1 rounded-lg bg-white/15 text-[10px]"
-                        >
-                          Flutlicht
-                        </button>
+                        >{t('Flutlicht')}</button>
                       </div>
                     </div>
                   </div>
@@ -323,14 +313,12 @@ export const DevicesPage: React.FC = () => {
                         }
                         className="py-2 rounded-xl bg-white/15 border border-white/25 font-medium flex items-center justify-center gap-1"
                       >
-                        <Play className="w-3.5 h-3.5" /> {dev.vacuumState === 'cleaning' ? 'Pause' : 'Starten'}
+                        <Play className="w-3.5 h-3.5" /> {dev.vacuumState === 'cleaning' ? t('Pause') : t('Starten')}
                       </button>
                       <button
                         onClick={() => updateDevice(dev.id, { isOn: false, vacuumState: 'docked' })}
                         className="py-2 rounded-xl bg-white/8 border border-white/15 font-medium"
-                      >
-                        Zur Station
-                      </button>
+                      >{t('Zur Station')}</button>
                     </div>
                   </div>
                 )}
@@ -344,7 +332,7 @@ export const DevicesPage: React.FC = () => {
                         ) : (
                           <Flame className="w-4 h-4 text-teal-300" />
                         )}
-                        {dev.applianceProgram || 'Bereit'}
+                        {dev.applianceProgram || t('Bereit')}
                       </span>
                     </div>
                   </div>
@@ -376,7 +364,7 @@ export const DevicesPage: React.FC = () => {
 
                 {(dev.category === 'plug' || dev.category === 'switch') && (
                   <div className="mt-4 flex items-center justify-between bg-white/8 rounded-2xl px-3.5 py-2.5 border border-white/12 text-xs tabular-nums">
-                    <span>{dev.isOn ? 'Eingeschaltet' : 'Ausgeschaltet'}</span>
+                    <span>{dev.isOn ? t('Eingeschaltet') : t('Ausgeschaltet')}</span>
                     {dev.powerWatts !== undefined && (
                       <span className="text-emerald-200">{dev.isOn ? `${dev.powerWatts} W` : '0 W'}</span>
                     )}
