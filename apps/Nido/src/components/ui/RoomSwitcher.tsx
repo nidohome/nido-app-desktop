@@ -24,7 +24,7 @@ export const RoomSwitcher: React.FC<{ layoutId?: string; size?: 'md' | 'lg' }> =
 
   return (
     <>
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 py-1">
+      <div className="nido-room-switcher flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1 py-1">
         {items.map((it) => {
           const active = selectedRoomId === it.id;
           const Icon = it.icon;
@@ -42,11 +42,11 @@ export const RoomSwitcher: React.FC<{ layoutId?: string; size?: 'md' | 'lg' }> =
                   style={{
                     background: `linear-gradient(180deg, ${it.accent}40, ${it.accent}1c)`,
                     border: `1px solid ${it.accent}70`,
-                    boxShadow: `inset 0 1px 1px rgba(255,255,255,0.35), 0 0 22px ${it.accent}38`
+                    boxShadow: `inset 0 1px 1px color-mix(in srgb, var(--ink,#fff) 35%, transparent), 0 0 22px ${it.accent}38`
                   }}
                 />
               )}
-              <Icon className="relative w-4 h-4" style={{ color: active ? it.accent : 'rgba(255,255,255,0.55)' }} />
+              <Icon className="relative w-4 h-4" style={{ color: active ? it.accent : 'color-mix(in srgb, var(--ink,#fff) 55%, transparent)' }} />
               <span className={`relative whitespace-nowrap ${active ? 'text-white' : 'text-white/60'}`}>{it.name}</span>
               {it.count > 0 && <span className={`relative text-[10.5px] tabular-nums ${active ? 'text-white/70' : 'text-white/35'}`}>{it.count}</span>}
             </button>

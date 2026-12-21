@@ -76,7 +76,7 @@ export const LightColorControl: React.FC<Props> = ({ device, onColor, onColorTem
   const activeColor = device.colorMode !== 'temp';
 
   return (
-    <div className="space-y-3">
+    <div className="nido-light-color-control space-y-3">
       <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-black/30 border border-white/12 text-xs">
         {(
           [

@@ -30,7 +30,7 @@ export const BlePickerOverlay: React.FC = () => {
   });
 
   return (
-    <div className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+    <div className="nido-ble-picker-overlay fixed inset-0 z-[90] bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
       <div className="liquid-glass-strong rounded-3xl p-5 w-full max-w-md text-white space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 font-semibold">

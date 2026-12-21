@@ -37,7 +37,7 @@ export const ServerLayer: React.FC = () => {
 
   return (
     <Portal>
-      <div className="fixed z-[120] bottom-24 left-0 right-0 flex flex-col items-center gap-2 px-4 pointer-events-none" aria-live="polite">
+      <div className="nido-server-layer fixed z-[120] bottom-24 left-0 right-0 flex flex-col items-center gap-2 px-4 pointer-events-none" aria-live="polite">
         <AnimatePresence>
           {toasts.map((t) => (
             <motion.div

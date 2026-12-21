@@ -473,7 +473,7 @@ export const SkyScene: React.FC<{ aodMode?: boolean }> = ({ aodMode = false }) =
 
   return (
     <>
-      <canvas ref={canvasRef} className="fixed inset-0 z-0 w-full h-full pointer-events-none" style={{ width: '100vw', height: '100vh' }} />
+      <canvas ref={canvasRef} className="nido-sky fixed inset-0 z-0 w-full h-full pointer-events-none" style={{ width: '100vw', height: '100vh' }} />
       {!aodMode && <div aria-hidden className="fixed inset-0 z-0 pointer-events-none bg-black" style={{ opacity: 'var(--sky-scrim, 0)' }} />}
       <WeatherLayer effect={effect} aodMode={aodMode} />
     </>

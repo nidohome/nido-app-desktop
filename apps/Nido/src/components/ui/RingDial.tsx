@@ -71,7 +71,7 @@ export const RingDial: React.FC<Props> = ({
   };
 
   return (
-    <div className="relative select-none" style={{ width: size, height: size }}>
+    <div className="nido-ring-dial relative select-none" style={{ width: size, height: size }}>
       <svg
         ref={ref}
         viewBox="0 0 220 220"
@@ -109,9 +109,9 @@ export const RingDial: React.FC<Props> = ({
           const a = polar(cx, cy, 108, deg);
           const b = polar(cx, cy, i % 5 === 0 ? 101 : 104, deg);
           const lit = i / 45 <= frac && !disabled;
-          return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={lit ? color : 'rgba(255,255,255,0.18)'} strokeWidth={i % 5 === 0 ? 1.4 : 0.8} opacity={lit ? 0.9 : 1} />;
+          return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={lit ? color : 'color-mix(in srgb, var(--ink,#fff) 18%, transparent)'} strokeWidth={i % 5 === 0 ? 1.4 : 0.8} opacity={lit ? 0.9 : 1} />;
         })}
-        <path data-dial="1" d={arc(cx, cy, r, START, START + SWEEP)} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="16" strokeLinecap="round" />
+        <path data-dial="1" d={arc(cx, cy, r, START, START + SWEEP)} fill="none" stroke="color-mix(in srgb, var(--ink,#fff) 8%, transparent)" strokeWidth="16" strokeLinecap="round" />
         {frac > 0.001 && !disabled && (
           <path
             data-dial="1"

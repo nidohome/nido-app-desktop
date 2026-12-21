@@ -138,14 +138,14 @@ export const DeviceTile: React.FC<{ device: SmartDevice; size?: 'md' | 'lg' }> =
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') click();
         }}
-        className={`relative lg liquid-specular rounded-[24px] cursor-pointer select-none overflow-hidden ${
+        className={`nido-device-tile relative lg liquid-specular rounded-[24px] cursor-pointer select-none overflow-hidden ${
           size === 'lg' ? 'p-4 min-h-[128px]' : 'p-3.5 min-h-[112px]'
         } flex flex-col justify-between`}
         style={
           on
             ? {
-                background: `radial-gradient(120% 90% at 20% 0%, ${glow}38 0%, ${glow}12 45%, rgba(20,20,26,0.35) 100%)`,
-                boxShadow: `inset 0 1px 0.5px rgba(255,255,255,0.5), 0 18px 40px -20px ${glow}aa`
+                background: `radial-gradient(120% 90% at 20% 0%, ${glow}38 0%, ${glow}12 45%, color-mix(in srgb, var(--surface,rgb(20 20 26)) 35%, transparent) 100%)`,
+                boxShadow: `inset 0 1px 0.5px color-mix(in srgb, var(--ink,#fff) 50%, transparent), 0 18px 40px -20px ${glow}aa`
               }
             : undefined
         }
@@ -154,11 +154,11 @@ export const DeviceTile: React.FC<{ device: SmartDevice; size?: 'md' | 'lg' }> =
           <div
             className="w-10 h-10 rounded-2xl flex items-center justify-center transition-colors"
             style={{
-              background: on ? `${glow}` : 'rgba(255,255,255,0.08)',
-              boxShadow: on ? `0 0 22px ${glow}99, inset 0 1px 1px rgba(255,255,255,0.6)` : 'inset 0 1px 0 rgba(255,255,255,0.12)'
+              background: on ? `${glow}` : 'color-mix(in srgb, var(--ink,#fff) 8%, transparent)',
+              boxShadow: on ? `0 0 22px ${glow}99, inset 0 1px 1px color-mix(in srgb, var(--ink,#fff) 60%, transparent)` : 'inset 0 1px 0 color-mix(in srgb, var(--ink,#fff) 12%, transparent)'
             }}
           >
-            <Icon className="w-5 h-5" style={{ color: on ? '#2a1406' : 'rgba(255,255,255,0.7)' }} />
+            <Icon className="w-5 h-5" style={{ color: on ? '#2a1406' : 'color-mix(in srgb, var(--ink,#fff) 70%, transparent)' }} />
           </div>
           <button
             onClick={(e) => {
@@ -215,9 +215,9 @@ export const DeviceSheet: React.FC<{ device: SmartDevice; onClose: () => void }>
         <div className="flex items-center gap-3">
           <div
             className="w-12 h-12 rounded-2xl flex items-center justify-center"
-            style={{ background: on ? glow : 'rgba(255,255,255,0.08)', boxShadow: on ? `0 0 26px ${glow}` : undefined }}
+            style={{ background: on ? glow : 'color-mix(in srgb, var(--ink,#fff) 8%, transparent)', boxShadow: on ? `0 0 26px ${glow}` : undefined }}
           >
-            <Icon className="w-6 h-6" style={{ color: on ? '#2a1406' : 'rgba(255,255,255,0.75)' }} />
+            <Icon className="w-6 h-6" style={{ color: on ? '#2a1406' : 'color-mix(in srgb, var(--ink,#fff) 75%, transparent)' }} />
           </div>
           <div className="min-w-0 flex-1">
             <input

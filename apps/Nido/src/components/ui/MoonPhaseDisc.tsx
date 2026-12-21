@@ -101,7 +101,7 @@ export const MoonPhaseDisc: React.FC<{ phase: number; size?: number }> = ({ phas
     <canvas
       ref={ref}
       style={{ width: size, height: size }}
-      className="rounded-full drop-shadow-[0_0_10px_rgba(186,230,253,0.5)] shrink-0"
+      className="nido-moon-phase-disc rounded-full drop-shadow-[0_0_10px_rgba(186,230,253,0.5)] shrink-0"
     />
   );
 };

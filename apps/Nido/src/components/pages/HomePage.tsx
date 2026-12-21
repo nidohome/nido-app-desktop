@@ -125,7 +125,7 @@ export const HomePage: React.FC = () => {
   const isEmpty = devices.length === 0 && doors.length === 0;
 
   return (
-    <div className="space-y-4 pb-3">
+    <div className="nido-home-page space-y-4 pb-3">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-8 liquid-glass liquid-specular rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
           <div className="flex flex-wrap items-start justify-between gap-4">

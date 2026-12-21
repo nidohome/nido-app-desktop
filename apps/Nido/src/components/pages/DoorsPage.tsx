@@ -24,7 +24,7 @@ export const DoorsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 pb-10">
+    <div className="nido-doors-page space-y-5 pb-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-semibold text-white">Türen & Smart Locks</h1>
@@ -67,7 +67,7 @@ export const DoorsPage: React.FC = () => {
                   borderColor: door.latchOpen
                     ? 'rgba(52, 211, 153, 0.65)'
                     : door.locked
-                      ? 'rgba(255, 255, 255, 0.22)'
+                      ? 'color-mix(in srgb, var(--ink,#fff) 22%, transparent)'
                       : 'rgba(251, 191, 36, 0.55)'
                 }}
               >

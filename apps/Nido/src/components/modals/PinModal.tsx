@@ -53,7 +53,7 @@ export const PinModal: React.FC<PinModalProps> = ({ expectedPin = '', verify, ti
   const key = 'h-14 rounded-2xl glass-btn font-semibold text-lg flex items-center justify-center disabled:opacity-40';
   return (
     <Portal>
-      <div className="fixed inset-0 z-[110] bg-black/65 backdrop-blur-md flex items-center justify-center p-4 electron-no-drag">
+      <div className="nido-pin-modal fixed inset-0 z-[110] bg-black/65 backdrop-blur-md flex items-center justify-center p-4 electron-no-drag">
         <motion.div
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1, x: error ? [0, -10, 10, -8, 8, 0] : 0 }}

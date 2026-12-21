@@ -13,7 +13,7 @@ const OPTIONS: { value: ViewMode; label: string; icon: React.ElementType }[] = [
 export const ViewModeToggle: React.FC<{ className?: string }> = ({ className = '' }) => {
   const { settings, updateSettings } = useOSStore();
   return (
-    <div className={`lg rounded-full p-1 flex items-center gap-0.5 ${className}`} role="tablist" aria-label="Ansicht">
+    <div className={`nido-view-mode-toggle lg rounded-full p-1 flex items-center gap-0.5 ${className}`} role="tablist" aria-label="Ansicht">
       {OPTIONS.map(({ value, label, icon: Icon }) => {
         const active = settings.viewMode === value;
         return (
@@ -30,7 +30,7 @@ export const ViewModeToggle: React.FC<{ className?: string }> = ({ className = '
               <motion.span
                 layoutId="view-mode-knob"
                 className="absolute inset-0 rounded-full"
-                style={{ background: 'linear-gradient(135deg,#ffd9ae,#f59e66)', boxShadow: '0 4px 18px rgba(245,158,102,0.45), inset 0 1px 0 rgba(255,255,255,0.6)' }}
+                style={{ background: 'linear-gradient(135deg,#ffd9ae,#f59e66)', boxShadow: '0 4px 18px rgba(245,158,102,0.45), inset 0 1px 0 color-mix(in srgb, var(--ink,#fff) 60%, transparent)' }}
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
               />
             )}

@@ -54,7 +54,7 @@ export const OverviewPage: React.FC = () => {
   ].filter(Boolean);
 
   return (
-    <div className="pb-4 space-y-4">
+    <div className="nido-overview-page pb-4 space-y-4">
       {/* Begrüßung + Szenen */}
       <motion.section custom={0} variants={stagger} initial="hidden" animate="show" className="flex flex-wrap items-end justify-between gap-4 pt-1">
         <div className="min-w-0">
@@ -74,7 +74,7 @@ export const OverviewPage: React.FC = () => {
                 key={m.id}
                 onClick={() => activateMood(m.id)}
                 className="shrink-0 lg liquid-specular rounded-2xl pl-2 pr-3.5 py-2 flex items-center gap-2 text-[12.5px] font-medium transition active:scale-95"
-                style={active ? { boxShadow: `inset 0 1px 0.5px rgba(255,255,255,0.5), 0 0 24px ${m.accent}66`, borderColor: m.accent } : undefined}
+                style={active ? { boxShadow: `inset 0 1px 0.5px color-mix(in srgb, var(--ink,#fff) 50%, transparent), 0 0 24px ${m.accent}66`, borderColor: m.accent } : undefined}
               >
                 <span className="w-7 h-7 rounded-xl flex items-center justify-center" style={{ background: `${m.accent}${active ? 'ee' : '33'}` }}>
                   <Icon className="w-3.5 h-3.5" style={{ color: active ? '#1a0f06' : m.accent }} />

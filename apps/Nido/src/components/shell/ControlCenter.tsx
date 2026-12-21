@@ -95,14 +95,14 @@ const Tile: React.FC<{ icon: LucideIcon; label: string; sub?: string; active?: b
     onClick={onClick}
     className={`rounded-[22px] p-3 flex items-center gap-2.5 text-left transition active:scale-[0.97] border ${wide ? 'col-span-2' : ''}`}
     style={{
-      background: active ? `linear-gradient(160deg, ${color}f0, ${color}b0)` : 'rgba(255,255,255,0.07)',
-      borderColor: active ? `${color}` : 'rgba(255,255,255,0.1)',
-      boxShadow: active ? `inset 0 1px 1px rgba(255,255,255,0.6), 0 10px 28px -10px ${color}` : 'inset 0 1px 0 rgba(255,255,255,0.1)'
+      background: active ? `linear-gradient(160deg, ${color}f0, ${color}b0)` : 'color-mix(in srgb, var(--ink,#fff) 7%, transparent)',
+      borderColor: active ? `${color}` : 'color-mix(in srgb, var(--ink,#fff) 10%, transparent)',
+      boxShadow: active ? `inset 0 1px 1px color-mix(in srgb, var(--ink,#fff) 60%, transparent), 0 10px 28px -10px ${color}` : 'inset 0 1px 0 color-mix(in srgb, var(--ink,#fff) 10%, transparent)'
     }}
   >
     <span
       className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-      style={{ background: active ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.1)' }}
+      style={{ background: active ? 'color-mix(in srgb, var(--ink,#fff) 45%, transparent)' : 'color-mix(in srgb, var(--ink,#fff) 10%, transparent)' }}
     >
       <Icon className="w-[18px] h-[18px]" style={{ color: active ? '#2a1406' : '#fff' }} />
     </span>
@@ -138,7 +138,7 @@ export const ControlCenter: React.FC<{ locked?: boolean }> = ({ locked = false }
   const btCount = bluetoothDevices.filter((b) => b.connected).length;
 
   return (
-    <motion.div className="fixed inset-0 z-[70] electron-no-drag" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div className="nido-control-center fixed inset-0 z-[70] electron-no-drag" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="absolute inset-0 bg-black/30 backdrop-blur-[6px]" onClick={close} />
       <motion.div
         initial={{ opacity: 0, y: -24, scale: 0.92, filter: 'blur(8px)' }}
@@ -220,7 +220,7 @@ export const ControlCenter: React.FC<{ locked?: boolean }> = ({ locked = false }
                 {active && (
                   <motion.span
                     layoutId="cc-view"
-                    className="absolute inset-0 rounded-[18px] bg-white/[0.16] border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]"
+                    className="absolute inset-0 rounded-[18px] bg-white/[0.16] border border-white/25 shadow-[inset_0_1px_1px_color-mix(in_srgb,_var(--ink,#fff)_40%,_transparent)]"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}

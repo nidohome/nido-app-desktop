@@ -30,7 +30,7 @@ export const RoomEditor: React.FC<{ room?: Room | null; onClose: () => void; onS
   return (
     <Portal>
     <motion.div
-      className="fixed inset-0 z-[85] flex items-center justify-center p-4 bg-black/40 backdrop-blur-[3px] electron-no-drag"
+      className="nido-room-editor fixed inset-0 z-[85] flex items-center justify-center p-4 bg-black/40 backdrop-blur-[3px] electron-no-drag"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -78,12 +78,12 @@ export const RoomEditor: React.FC<{ room?: Room | null; onClose: () => void; onS
                 }}
                 className="aspect-square rounded-xl flex items-center justify-center transition"
                 style={{
-                  background: active ? accent : 'rgba(255,255,255,0.06)',
+                  background: active ? accent : 'color-mix(in srgb, var(--ink,#fff) 6%, transparent)',
                   boxShadow: active ? `0 0 16px ${accent}88` : undefined,
-                  border: '1px solid rgba(255,255,255,0.1)'
+                  border: '1px solid color-mix(in srgb, var(--ink,#fff) 10%, transparent)'
                 }}
               >
-                <Icon className="w-4 h-4" style={{ color: active ? '#2a1406' : 'rgba(255,255,255,0.75)' }} />
+                <Icon className="w-4 h-4" style={{ color: active ? '#2a1406' : 'color-mix(in srgb, var(--ink,#fff) 75%, transparent)' }} />
               </button>
             );
           })}
@@ -98,7 +98,7 @@ export const RoomEditor: React.FC<{ room?: Room | null; onClose: () => void; onS
               className="w-8 h-8 rounded-full transition"
               style={{
                 background: c,
-                boxShadow: accent === c ? `0 0 0 2px #0b0c10, 0 0 0 4px ${c}, 0 0 18px ${c}` : 'inset 0 1px 1px rgba(255,255,255,0.5)'
+                boxShadow: accent === c ? `0 0 0 2px #0b0c10, 0 0 0 4px ${c}, 0 0 18px ${c}` : 'inset 0 1px 1px color-mix(in srgb, var(--ink,#fff) 50%, transparent)'
               }}
               aria-label={c}
             />

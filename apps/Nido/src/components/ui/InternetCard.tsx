@@ -46,7 +46,7 @@ export const InternetCard: React.FC = () => {
               : 'Noch nicht gemessen';
 
   return (
-    <section className="lg liquid-specular rounded-[30px] p-5">
+    <section className="nido-internet-card lg liquid-specular rounded-[30px] p-5">
       <span className="sheen" aria-hidden />
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -79,7 +79,7 @@ export const InternetCard: React.FC = () => {
                 <stop offset="100%" stopColor="#ff8fc8" />
               </linearGradient>
             </defs>
-            <path d="M22 100 A78 78 0 0 1 178 100" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="12" strokeLinecap="round" />
+            <path d="M22 100 A78 78 0 0 1 178 100" fill="none" stroke="color-mix(in srgb, var(--ink,#fff) 8%, transparent)" strokeWidth="12" strokeLinecap="round" />
             <motion.path
               d="M22 100 A78 78 0 0 1 178 100"
               fill="none"
@@ -94,7 +94,7 @@ export const InternetCard: React.FC = () => {
             {[1, 10, 100, 1000].map((m) => {
               const a = Math.PI * (1 - frac(m));
               return (
-                <text key={m} x={100 + Math.cos(a) * 60} y={100 - Math.sin(a) * 60 + 3} textAnchor="middle" fontSize="8" fill="rgba(255,255,255,0.4)">
+                <text key={m} x={100 + Math.cos(a) * 60} y={100 - Math.sin(a) * 60 + 3} textAnchor="middle" fontSize="8" fill="color-mix(in srgb, var(--ink,#fff) 40%, transparent)">
                   {m}
                 </text>
               );
@@ -138,7 +138,7 @@ export const InternetCard: React.FC = () => {
                   <polyline points={spark} fill="none" stroke="#b9a4ff" strokeWidth="1.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                 </>
               ) : (
-                <line x1="0" y1="40" x2="200" y2="40" stroke="rgba(255,255,255,0.15)" strokeDasharray="3 4" />
+                <line x1="0" y1="40" x2="200" y2="40" stroke="color-mix(in srgb, var(--ink,#fff) 15%, transparent)" strokeDasharray="3 4" />
               )}
             </svg>
           </div>

@@ -60,7 +60,7 @@ export const SmoothEnergyChart: React.FC<SmoothEnergyChartProps> = ({
   const solarArea = solarLine ? `${solarLine} L ${w} ${h} L 0 ${h} Z` : '';
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full overflow-visible" style={{ height }}>
+    <svg viewBox={`0 0 ${w} ${h}`} className="nido-smooth-energy-chart w-full overflow-visible" style={{ height }}>
       <defs>
         <linearGradient id={`area-${uid}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={accent} stopOpacity="0.34" />
@@ -86,7 +86,7 @@ export const SmoothEnergyChart: React.FC<SmoothEnergyChartProps> = ({
           y1={h * ratio}
           x2={w}
           y2={h * ratio}
-          stroke="rgba(255,255,255,0.06)"
+          stroke="color-mix(in srgb, var(--ink,#fff) 6%, transparent)"
           strokeDasharray="3 4"
         />
       ))}

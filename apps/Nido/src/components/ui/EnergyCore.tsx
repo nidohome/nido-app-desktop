@@ -43,18 +43,18 @@ const Satellite: React.FC<SatProps> = ({ icon: Icon, label, color, connected, fa
     className={`group lg liquid-specular rounded-[22px] px-3.5 py-3 w-full text-left transition active:scale-[0.98] ${
       connected ? '' : 'opacity-80'
     }`}
-    style={connected ? undefined : { background: 'rgba(10,11,15,0.28)' }}
+    style={connected ? undefined : { background: 'color-mix(in srgb, var(--surface,rgb(10 11 15)) 28%, transparent)' }}
   >
     <div className={`flex items-center gap-2.5 ${align === 'right' ? 'flex-row-reverse text-right' : ''}`}>
       <div
         className="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0"
         style={{
-          background: connected ? `${color}26` : 'rgba(255,255,255,0.05)',
-          boxShadow: connected ? `inset 0 1px 0 rgba(255,255,255,0.25), 0 0 18px ${color}40` : 'none',
-          border: connected ? `1px solid ${color}55` : '1px dashed rgba(255,255,255,0.22)'
+          background: connected ? `${color}26` : 'color-mix(in srgb, var(--ink,#fff) 5%, transparent)',
+          boxShadow: connected ? `inset 0 1px 0 color-mix(in srgb, var(--ink,#fff) 25%, transparent), 0 0 18px ${color}40` : 'none',
+          border: connected ? `1px solid ${color}55` : '1px dashed color-mix(in srgb, var(--ink,#fff) 22%, transparent)'
         }}
       >
-        <Icon className="w-4.5 h-4.5" style={{ color: connected ? color : 'rgba(255,255,255,0.4)' }} />
+        <Icon className="w-4.5 h-4.5" style={{ color: connected ? color : 'color-mix(in srgb, var(--ink,#fff) 40%, transparent)' }} />
       </div>
       <div className="min-w-0 flex-1">
         <div className="label-caps !text-[9.5px]">{label}</div>
@@ -98,7 +98,7 @@ export const EnergyCore: React.FC<{ compact?: boolean }> = ({ compact = false })
     : '';
 
   return (
-    <div className={`relative grid items-center gap-3 ${compact ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'}`}>
+    <div className={`nido-energy-core relative grid items-center gap-3 ${compact ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'}`}>
       {/* Linke Satelliten */}
       <div className="flex flex-col gap-3 min-w-0">
         <Satellite
@@ -158,13 +158,13 @@ export const EnergyCore: React.FC<{ compact?: boolean }> = ({ compact = false })
                 y1={110 + Math.sin(a) * r1}
                 x2={110 + Math.cos(a) * r2}
                 y2={110 + Math.sin(a) * r2}
-                stroke="rgba(255,255,255,0.22)"
+                stroke="color-mix(in srgb, var(--ink,#fff) 22%, transparent)"
                 strokeWidth={i % 5 === 0 ? 1.2 : 0.6}
               />
             );
           })}
           </g>
-          <circle cx="110" cy="110" r={R} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="11" />
+          <circle cx="110" cy="110" r={R} fill="none" stroke="color-mix(in srgb, var(--ink,#fff) 7%, transparent)" strokeWidth="11" />
           {frac > 0.003 && (
           <motion.circle
             cx="110"

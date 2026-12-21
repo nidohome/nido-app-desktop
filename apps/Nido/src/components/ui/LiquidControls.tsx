@@ -116,7 +116,7 @@ export const LiquidToggle: React.FC<LiquidToggleProps> = ({ checked, onChange, l
       <div
         className={`relative w-12 h-7 rounded-full p-1 transition-all duration-300 border shrink-0 ${
           checked
-            ? 'bg-gradient-to-r from-sky-400/85 to-cyan-300/85 border-sky-100/65 shadow-[inset_0_1px_1px_rgba(255,255,255,0.55),0_0_20px_rgba(56,189,248,0.55)]'
+            ? 'bg-gradient-to-r from-sky-400/85 to-cyan-300/85 border-sky-100/65 shadow-[inset_0_1px_1px_color-mix(in_srgb,_var(--ink,#fff)_55%,_transparent),0_0_20px_rgba(56,189,248,0.55)]'
             : 'bg-white/10 border-white/20'
         }`}
       >
@@ -161,7 +161,7 @@ export function LiquidSegmented<T extends string = string>({
               <motion.div
                 layoutId={layoutId}
                 transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                className="absolute inset-0 rounded-xl bg-gradient-to-r from-sky-400/35 via-cyan-300/25 to-indigo-400/35 border border-sky-200/45 shadow-[inset_0_1px_1px_rgba(255,255,255,0.42),0_0_18px_rgba(56,189,248,0.32)]"
+                className="absolute inset-0 rounded-xl bg-gradient-to-r from-sky-400/35 via-cyan-300/25 to-indigo-400/35 border border-sky-200/45 shadow-[inset_0_1px_1px_color-mix(in_srgb,_var(--ink,#fff)_42%,_transparent),0_0_18px_rgba(56,189,248,0.32)]"
               />
             )}
             <span className={`relative z-10 ${active ? 'text-white font-semibold' : 'text-white/65'}`}>
@@ -349,7 +349,7 @@ export const LiquidSlider: React.FC<LiquidSliderProps> = ({
       >
         <div
           className="absolute inset-[3px] rounded-full overflow-hidden"
-          style={{ background: trackBackground ?? 'rgba(255,255,255,0.06)' }}
+          style={{ background: trackBackground ?? 'color-mix(in srgb, var(--ink,#fff) 6%, transparent)' }}
         >
           {!trackBackground && (
             <div
@@ -358,13 +358,13 @@ export const LiquidSlider: React.FC<LiquidSliderProps> = ({
                 // Füllung endet genau an der Knopfmitte
                 width: `calc(${THUMB / 2 - 3}px + (100% - ${THUMB - 6}px) * ${pct / 100})`,
                 background: `linear-gradient(90deg, ${accent}77 0%, ${accent} 100%)`,
-                boxShadow: `inset 0 1px 1px rgba(255,255,255,0.5), 0 0 18px ${accent}88`
+                boxShadow: `inset 0 1px 1px color-mix(in srgb, var(--ink,#fff) 50%, transparent), 0 0 18px ${accent}88`
               }}
             />
           )}
         </div>
         <div
-          className="absolute top-1/2 rounded-full border-2 border-white shadow-[0_2px_10px_rgba(0,0,0,0.45),0_0_12px_rgba(255,255,255,0.45)] pointer-events-none"
+          className="absolute top-1/2 rounded-full border-2 border-white shadow-[0_2px_10px_rgba(0,0,0,0.45),0_0_12px_color-mix(in_srgb,_var(--ink,#fff)_45%,_transparent)] pointer-events-none"
           style={{
             width: THUMB,
             height: THUMB,

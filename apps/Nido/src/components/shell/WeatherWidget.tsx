@@ -47,7 +47,7 @@ export const WeatherWidget: React.FC = () => {
   };
 
   return (
-    <div className="relative electron-no-drag">
+    <div className="nido-weather-widget relative electron-no-drag">
       <AnimatePresence>
         {open && (
           <motion.div

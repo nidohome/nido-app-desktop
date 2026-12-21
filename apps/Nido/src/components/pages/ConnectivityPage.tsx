@@ -62,7 +62,7 @@ export const ConnectivityPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="nido-connectivity-page space-y-5 pb-6">
       <div>
         <h1 className="font-display text-[40px] leading-none text-white">Netzwerk</h1>
         <p className="text-xs text-white/55 mt-1">Internet, WLAN und Bluetooth</p>

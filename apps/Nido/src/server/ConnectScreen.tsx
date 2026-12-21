@@ -41,7 +41,7 @@ export const ConnectScreen: React.FC = () => {
     });
 
   return (
-    <div className="absolute inset-0 z-20 overflow-y-auto flex p-5 electron-no-drag">
+    <div className="nido-connect-screen absolute inset-0 z-20 overflow-y-auto flex p-5 electron-no-drag">
       <motion.div
         initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}

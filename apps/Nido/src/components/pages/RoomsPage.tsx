@@ -15,7 +15,7 @@ export const RoomsPage: React.FC = () => {
   const shown = current ? devices.filter((d) => d.roomId === current.id) : selectedRoomId === 'none' ? unassigned : [];
 
   return (
-    <div className="pb-4 space-y-4">
+    <div className="nido-rooms-page pb-4 space-y-4">
       <div className="flex items-end justify-between gap-3 pt-1">
         <div>
           <h1 className="font-display text-[48px] leading-none">Räume</h1>
@@ -46,7 +46,7 @@ export const RoomsPage: React.FC = () => {
               onClick={() => setSelectedRoomId(room.id)}
               className="relative lg liquid-specular rounded-[28px] p-4 min-h-[150px] cursor-pointer flex flex-col justify-between overflow-hidden transition"
               style={{
-                boxShadow: active ? `inset 0 1px 0.5px rgba(255,255,255,0.5), 0 0 0 1px ${accent}88, 0 20px 50px -20px ${accent}` : undefined
+                boxShadow: active ? `inset 0 1px 0.5px color-mix(in srgb, var(--ink,#fff) 50%, transparent), 0 0 0 1px ${accent}88, 0 20px 50px -20px ${accent}` : undefined
               }}
             >
               <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full blur-2xl" style={{ background: `${accent}${on ? '40' : '18'}` }} />
@@ -113,7 +113,7 @@ export const RoomsPage: React.FC = () => {
           <button
             onClick={() => setSelectedRoomId('none')}
             className="rounded-[28px] min-h-[150px] lg p-4 text-left flex flex-col justify-end"
-            style={selectedRoomId === 'none' ? { boxShadow: '0 0 0 1px rgba(255,255,255,0.5)' } : undefined}
+            style={selectedRoomId === 'none' ? { boxShadow: '0 0 0 1px color-mix(in srgb, var(--ink,#fff) 50%, transparent)' } : undefined}
           >
             <div className="text-[15px] font-semibold">Ohne Raum</div>
             <div className="text-[11.5px] text-white/55">{unassigned.length} Geräte zuordnen</div>

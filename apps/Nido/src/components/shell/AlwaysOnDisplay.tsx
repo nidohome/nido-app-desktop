@@ -114,7 +114,7 @@ export const AlwaysOnDisplay: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.35 } }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-[100] select-none overflow-hidden touch-none cursor-grab active:cursor-grabbing electron-no-drag"
+      className="nido-always-on-display fixed inset-0 z-[100] select-none overflow-hidden touch-none cursor-grab active:cursor-grabbing electron-no-drag"
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -142,7 +142,7 @@ export const AlwaysOnDisplay: React.FC = () => {
         style={{
           opacity: veil,
           background: settings.aodShowLiveBackground || photo
-            ? 'radial-gradient(120% 90% at 50% 42%, rgba(4,5,9,0.30) 0%, rgba(4,5,9,0.68) 60%, rgba(2,3,6,0.9) 100%)'
+            ? 'radial-gradient(120% 90% at 50% 42%, color-mix(in srgb, var(--surface,rgb(4 5 9)) 30%, transparent) 0%, color-mix(in srgb, var(--surface,rgb(4 5 9)) 68%, transparent) 60%, color-mix(in srgb, var(--surface,rgb(2 3 6)) 90%, transparent) 100%)'
             : '#020306'
         }}
       />
@@ -217,7 +217,7 @@ export const AlwaysOnDisplay: React.FC = () => {
         <motion.div style={{ opacity: hintOpacity }} className="absolute bottom-7 left-0 right-0 flex flex-col items-center gap-2 pointer-events-none">
           <ChevronUp className="w-5 h-5 text-white/60 anim-hint" />
           <span className="text-[12px] tracking-wide text-white/50">Nach oben wischen zum Entsperren</span>
-          <span className="mt-1 w-32 h-[5px] rounded-full bg-white/55 shadow-[0_0_12px_rgba(255,255,255,0.35)]" />
+          <span className="mt-1 w-32 h-[5px] rounded-full bg-white/55 shadow-[0_0_12px_color-mix(in_srgb,_var(--ink,#fff)_35%,_transparent)]" />
         </motion.div>
       </motion.div>
     </motion.div>

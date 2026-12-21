@@ -42,7 +42,7 @@ const NeonHouse: React.FC<{ glow: number; children?: React.ReactNode }> = ({ glo
         strokeLinejoin="round"
         className="neon-stroke"
       />
-      <path d="M72 152 L220 52 L368 152 L368 318 L72 318 Z" fill="rgba(12,14,22,0.42)" />
+      <path d="M72 152 L220 52 L368 152 L368 318 L72 318 Z" fill="color-mix(in srgb, var(--surface,rgb(12 14 22)) 42%, transparent)" />
       <path d="M72 152 L220 52 L368 152 L368 318 L72 318 Z" fill="url(#houseFill)" />
       {/* Tür */}
       <path d="M198 318 L198 268 Q220 250 242 268 L242 318" fill="none" stroke="url(#neonA)" strokeWidth="3" strokeLinecap="round" opacity="0.85" className="neon-stroke" />
@@ -83,11 +83,11 @@ const Orbit: React.FC<{ icon: LucideIcon; label: string; value?: string; active?
       className="lg w-[60px] h-[60px] rounded-full flex items-center justify-center transition-shadow"
       style={
         active
-          ? { boxShadow: `inset 0 1px 0.5px rgba(255,255,255,0.6), 0 0 0 1px ${color}aa, 0 0 34px ${color}77`, background: `radial-gradient(circle at 50% 30%, ${color}55, ${color}18)` }
+          ? { boxShadow: `inset 0 1px 0.5px color-mix(in srgb, var(--ink,#fff) 60%, transparent), 0 0 0 1px ${color}aa, 0 0 34px ${color}77`, background: `radial-gradient(circle at 50% 30%, ${color}55, ${color}18)` }
           : undefined
       }
     >
-      <Icon className="w-6 h-6" style={{ color: active ? '#fff' : 'rgba(255,255,255,0.8)', filter: active ? `drop-shadow(0 0 8px ${color})` : undefined }} />
+      <Icon className="w-6 h-6" style={{ color: active ? '#fff' : 'color-mix(in srgb, var(--ink,#fff) 80%, transparent)', filter: active ? `drop-shadow(0 0 8px ${color})` : undefined }} />
     </span>
     </span>
     <span className="text-[12.5px] font-medium text-white/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{label}</span>
@@ -143,7 +143,7 @@ export const SimpleHome: React.FC = () => {
   };
 
   return (
-    <div className="relative h-full min-h-[560px] flex flex-col items-center pb-2">
+    <div className="nido-simple-home relative h-full min-h-[560px] flex flex-col items-center pb-2">
       <ViewModeToggle className="absolute right-0 top-0 z-10" />
       <div className="text-center">
         <div className="font-display text-[34px] leading-none text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
@@ -283,7 +283,7 @@ export const SimpleHome: React.FC = () => {
                           setScenes(false);
                         }}
                         className="lg rounded-[24px] p-4 flex flex-col items-center gap-2"
-                        style={active ? { boxShadow: `0 0 30px ${m.accent}77, inset 0 1px 0.5px rgba(255,255,255,0.5)` } : undefined}
+                        style={active ? { boxShadow: `0 0 30px ${m.accent}77, inset 0 1px 0.5px color-mix(in srgb, var(--ink,#fff) 50%, transparent)` } : undefined}
                       >
                         <span className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: `${m.accent}44` }}>
                           <Icon className="w-6 h-6" style={{ color: m.accent }} />

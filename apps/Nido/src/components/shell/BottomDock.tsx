@@ -25,7 +25,7 @@ export const BottomDock: React.FC<{ simple?: boolean; locked?: boolean }> = ({ s
   const items = locked ? all.filter((i) => !WALL_HIDDEN.includes(i.id)) : all;
 
   return (
-    <nav className="electron-no-drag">
+    <nav className="nido-bottom-dock electron-no-drag">
       <div className="lg liquid-specular rounded-[26px] p-1.5 flex items-center gap-1">
         {items.map((item) => {
           const Icon = item.icon;
@@ -45,7 +45,7 @@ export const BottomDock: React.FC<{ simple?: boolean; locked?: boolean }> = ({ s
                   style={{
                     background: 'linear-gradient(180deg, rgba(255,214,170,0.32), rgba(255,150,90,0.18))',
                     border: '1px solid rgba(255,220,185,0.45)',
-                    boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.45), 0 6px 24px -6px rgba(255,150,90,0.55)'
+                    boxShadow: 'inset 0 1px 1px color-mix(in srgb, var(--ink,#fff) 45%, transparent), 0 6px 24px -6px rgba(255,150,90,0.55)'
                   }}
                 />
               )}

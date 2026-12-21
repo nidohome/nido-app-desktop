@@ -161,5 +161,5 @@ export const WeatherLayer: React.FC<{ effect: Fx; aodMode?: boolean }> = ({ effe
     };
   }, [effect, aodMode, settings.showWeatherParticles, wind]);
 
-  return <canvas ref={ref} className="fixed inset-0 z-[1] pointer-events-none" style={{ width: '100vw', height: '100vh' }} />;
+  return <canvas ref={ref} className="nido-weather-layer fixed inset-0 z-[1] pointer-events-none" style={{ width: '100vw', height: '100vh' }} />;
 };

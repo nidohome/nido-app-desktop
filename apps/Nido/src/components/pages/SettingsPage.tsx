@@ -134,7 +134,7 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4 pb-6">
+    <div className="nido-settings-page space-y-4 pb-6">
       <div>
         <h1 className="font-display text-[48px] leading-none">Einstellungen</h1>
         <p className="text-[13px] text-white/55 mt-1.5">Ansicht, Himmel, Ruhebildschirm, Alexa, Matter und Tablet-Betrieb.</p>

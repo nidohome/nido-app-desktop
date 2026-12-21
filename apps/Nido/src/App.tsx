@@ -70,10 +70,13 @@ const OSShell: React.FC = () => {
     }
   };
 
+  // Themes erkennen daran App und Seite: html[data-app="dashboard"][data-page="energy"] …
+  useEffect(() => { const r = document.documentElement.dataset; r.app = 'dashboard'; r.page = activePage; }, [activePage]);
+
   // Erst verbinden oder anmelden. Fällt der Server später aus, bleibt das letzte Bild stehen.
   if (mode === 'checking' || (server && !server.me)) {
     return (
-      <div className="relative w-screen h-screen overflow-hidden bg-[#07080b] text-white">
+      <div className="relative w-screen h-screen overflow-hidden bg-[var(--page-bg,#07080b)] text-white">
         <SkyScene />
         {mode === 'server' && <ConnectScreen />}
       </div>
@@ -81,7 +84,7 @@ const OSShell: React.FC = () => {
   }
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#07080b] text-white">
+    <div className="nido-shell relative w-screen h-screen overflow-hidden bg-[var(--page-bg,#07080b)] text-white">
       <SkyScene />
 
       {/* Inhalt: zoomt beim Entsperren aus dem Ruhebildschirm heran */}
@@ -92,11 +95,11 @@ const OSShell: React.FC = () => {
         transition={aodActive ? { duration: 0.35, ease: [0.4, 0, 1, 1] } : { type: 'spring', stiffness: 170, damping: 24, mass: 0.9, delay: 0.08 }}
         style={{ transformOrigin: '50% 100%' }}
       >
-        <div className="relative z-40 shrink-0">
+        <div className="nido-top relative z-40 shrink-0">
           <TopBar />
         </div>
 
-        <main className="relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar stage-scroll-mask">
+        <main className="nido-main relative flex-1 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar stage-scroll-mask">
           <AnimatePresence mode="wait" custom={navDirection}>
             <motion.div
               key={`${activePage}-${simple && activePage === 'home' ? 's' : 'a'}`}
@@ -113,7 +116,7 @@ const OSShell: React.FC = () => {
           </AnimatePresence>
         </main>
 
-        <footer className="relative z-40 shrink-0 flex justify-center">
+        <footer className="nido-dock-area relative z-40 shrink-0 flex justify-center">
           <BottomDock simple={simple} locked={locked} />
         </footer>
       </motion.div>

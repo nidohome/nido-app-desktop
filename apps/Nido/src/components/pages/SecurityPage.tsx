@@ -91,7 +91,7 @@ const RingConnect: React.FC = () => {
 export const SecurityPage: React.FC = () => {
   const { ring, setRing } = useOSStore();
   return (
-    <div className="pb-4 space-y-4">
+    <div className="nido-security-page pb-4 space-y-4">
       <div className="pt-1 flex items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-[48px] leading-none">Sicherheit</h1>

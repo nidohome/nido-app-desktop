@@ -19,7 +19,7 @@ export const TopBar: React.FC = () => {
   const btOn = bluetoothDevices.some((b) => b.connected);
 
   return (
-    <header className="h-12 w-full flex items-center justify-between gap-3 electron-drag px-1">
+    <header className="nido-top-bar h-12 w-full flex items-center justify-between gap-3 electron-drag px-1">
       <div className="flex items-baseline gap-3 min-w-0">
         <span className="text-[22px] font-semibold tracking-tight tabular-nums text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">{time}</span>
         <span className="text-[13px] text-white/60 truncate hidden sm:inline">{date}</span>

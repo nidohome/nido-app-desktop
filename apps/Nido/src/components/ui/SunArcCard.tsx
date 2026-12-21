@@ -34,7 +34,7 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
   const dayLenMin = sunrise && sunset ? Math.round((sunset.getTime() - sunrise.getTime()) / 60000) : null;
 
   return (
-    <div className={`lg liquid-specular rounded-[28px] p-5 flex flex-col ${className}`}>
+    <div className={`nido-sun-arc-card lg liquid-specular rounded-[28px] p-5 flex flex-col ${className}`}>
       <span className="sheen" aria-hidden style={{ ['--sheen-delay' as string]: '4s' }} />
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -64,11 +64,11 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
               <stop offset="100%" stopColor="#ffb367" stopOpacity="0" />
             </radialGradient>
           </defs>
-          <line x1="4" y1={H - 10} x2={W - 4} y2={H - 10} stroke="rgba(255,255,255,0.14)" strokeDasharray="2 4" />
+          <line x1="4" y1={H - 10} x2={W - 4} y2={H - 10} stroke="color-mix(in srgb, var(--ink,#fff) 14%, transparent)" strokeDasharray="2 4" />
           <path
             d={`M 14 ${H - 10} Q ${W / 2} ${-H + 34} ${W - 14} ${H - 10}`}
             fill="none"
-            stroke="rgba(255,255,255,0.12)"
+            stroke="color-mix(in srgb, var(--ink,#fff) 12%, transparent)"
             strokeWidth="1.5"
             strokeDasharray="3 5"
           />
@@ -91,7 +91,7 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
               <circle cx={px} cy={py} r="5.5" fill="#fff3cf" />
             </>
           ) : (
-            <text x={W / 2} y={H - 22} textAnchor="middle" fill="rgba(255,255,255,0.45)" fontSize="10.5">
+            <text x={W / 2} y={H - 22} textAnchor="middle" fill="color-mix(in srgb, var(--ink,#fff) 45%, transparent)" fontSize="10.5">
               Sonne unter dem Horizont ({Math.round(sun.altitude)}°)
             </text>
           )}

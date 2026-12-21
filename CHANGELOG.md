@@ -8,6 +8,12 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 - `packages/` aus nido-server übernommen. Alle Apps laden jetzt das gewählte Theme und tragen ihr Kennzeichen am `<html>`-Element
   (`data-app="photos"` usw.), damit Themes jede App einzeln gestalten können (`packages/ui/src/theme.ts`).
+- Das Dashboard folgt jetzt ganz dem Theme. Vorher lud es das Theme zwar, nutzte aber eigene Tailwind-Farben und rund 400 feste
+  Farbwerte, darum sah es gleich aus. Jetzt hängen „white“, Akzent, Glas und Zustandsfarben an den Theme-Variablen. Ohne Theme gilt
+  genau das bisherige Aussehen, weil jede Variable den alten Wert als Ersatz trägt (`apps/Nido/src/index.css`, Bausteine unter
+  `apps/Nido/src/components/`).
+- Feste Namen für alle Hauptteile (`.nido-device-tile`, `.nido-bottom-dock`, `.nido-sky` …) und `data-page` für die offene Seite,
+  damit Themes gezielt umbauen können (`apps/Nido/src/App.tsx`).
 
 ## 2026-12-20 · Gemeinsame Pakete
 

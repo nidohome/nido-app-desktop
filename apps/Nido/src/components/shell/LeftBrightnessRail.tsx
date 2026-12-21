@@ -39,7 +39,7 @@ export const LeftBrightnessRail: React.FC = () => {
   const Icon = effectiveBrightness >= 85 ? Sun : isNightActive ? Moon : SunDim;
 
   return (
-    <div className="flex flex-col items-center gap-2 electron-no-drag w-12">
+    <div className="nido-left-brightness-rail flex flex-col items-center gap-2 electron-no-drag w-12">
       {dragging && (
         <div className="liquid-glass-pill px-2 py-0.5 rounded-full text-[11px] font-semibold text-sky-100 tabular-nums">
           {effectiveBrightness}%
@@ -65,8 +65,8 @@ export const LeftBrightnessRail: React.FC = () => {
                   : 'linear-gradient(180deg, rgba(224, 242, 254, 0.96) 0%, rgba(56, 189, 248, 0.72) 100%)',
               boxShadow:
                 isNightActive && effectiveBrightness < 68
-                  ? 'inset 0 1px 1px rgba(255,255,255,0.6), 0 0 22px rgba(251, 191, 36, 0.6)'
-                  : 'inset 0 1px 1px rgba(255,255,255,0.7), 0 0 22px rgba(56, 189, 248, 0.68)'
+                  ? 'inset 0 1px 1px color-mix(in srgb, var(--ink,#fff) 60%, transparent), 0 0 22px rgba(251, 191, 36, 0.6)'
+                  : 'inset 0 1px 1px color-mix(in srgb, var(--ink,#fff) 70%, transparent), 0 0 22px rgba(56, 189, 248, 0.68)'
             }}
           />
           <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 pointer-events-none">

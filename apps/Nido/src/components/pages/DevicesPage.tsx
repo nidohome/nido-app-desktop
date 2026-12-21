@@ -61,7 +61,7 @@ export const DevicesPage: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-4 pb-10">
+    <div className="nido-devices-page space-y-4 pb-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-[48px] leading-none">Geräte</h1>

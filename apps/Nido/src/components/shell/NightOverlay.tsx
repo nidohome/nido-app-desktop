@@ -9,7 +9,7 @@ export const NightOverlay: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[90] pointer-events-none transition-all duration-500 ease-out"
+      className="nido-night-overlay fixed inset-0 z-[90] pointer-events-none transition-all duration-500 ease-out"
       style={{
         backgroundColor: `rgba(2, 4, 12, ${dimOpacity.toFixed(3)})`,
         boxShadow: warmthOpacity > 0 ? `inset 0 0 180px rgba(245, 158, 11, ${warmthOpacity.toFixed(3)})` : undefined

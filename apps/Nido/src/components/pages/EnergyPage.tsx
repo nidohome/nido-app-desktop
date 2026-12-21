@@ -81,11 +81,11 @@ const MeterCard: React.FC<{ role: MeterRole }> = ({ role }) => {
         <span
           className="w-11 h-11 rounded-2xl flex items-center justify-center"
           style={{
-            background: reading?.ok ? `${meta.color}2a` : 'rgba(255,255,255,0.05)',
-            border: reading?.ok ? `1px solid ${meta.color}66` : '1px dashed rgba(255,255,255,0.25)'
+            background: reading?.ok ? `${meta.color}2a` : 'color-mix(in srgb, var(--ink,#fff) 5%, transparent)',
+            border: reading?.ok ? `1px solid ${meta.color}66` : '1px dashed color-mix(in srgb, var(--ink,#fff) 25%, transparent)'
           }}
         >
-          <Icon className="w-5 h-5" style={{ color: reading?.ok ? meta.color : 'rgba(255,255,255,0.45)' }} />
+          <Icon className="w-5 h-5" style={{ color: reading?.ok ? meta.color : 'color-mix(in srgb, var(--ink,#fff) 45%, transparent)' }} />
         </span>
         <div className="flex-1 min-w-0">
           <div className="text-[14px] font-semibold">{meta.label}</div>
@@ -192,7 +192,7 @@ export const EnergyPage: React.FC = () => {
   );
 
   return (
-    <div className="pb-4 space-y-4">
+    <div className="nido-energy-page pb-4 space-y-4">
       <div className="pt-1">
         <h1 className="font-display text-[48px] leading-none">Energie</h1>
         <p className="text-[13px] text-white/55 mt-1.5">Was dein Haus gerade verbraucht und was es kostet.</p>

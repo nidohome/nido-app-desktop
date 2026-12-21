@@ -20,7 +20,7 @@ export const ServerPanel: React.FC = () => {
 
   if (!server)
     return (
-      <div className={`${card} max-w-xl`}>
+      <div className={`nido-server-panel ${card} max-w-xl`}>
         <h2 className="text-[17px] font-semibold">Nur auf diesem Gerät</h2>
         <p className="mt-2 text-[13.5px] leading-relaxed text-white/65">
           Räume und Geräte sind hier gespeichert, Automationen laufen nicht weiter, wenn die App zu ist. Mit einem Nido Server zeigen alle Tablets und

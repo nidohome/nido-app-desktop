@@ -176,7 +176,7 @@ export const ScannerModal: React.FC<{ onClose: () => void }> = ({ onClose }) => 
 
   return (
     <Portal>
-      <motion.div className="fixed inset-0 z-[75] flex items-center justify-center p-3 sm:p-6 electron-no-drag" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <motion.div className="nido-scanner-modal fixed inset-0 z-[75] flex items-center justify-center p-3 sm:p-6 electron-no-drag" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
         <div className="absolute inset-0 bg-black/45 backdrop-blur-[6px]" onClick={onClose} />
         <motion.div
           initial={{ y: 40, scale: 0.95, opacity: 0 }}
