@@ -1,4 +1,4 @@
-import { t } from '@nido/ui/lang';
+import { t, locale } from '@nido/ui/lang';
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Lock, LockOpen, PiggyBank, Plus, Radar, Sparkles } from 'lucide-react';
@@ -50,7 +50,7 @@ export const OverviewPage: React.FC = () => {
 
   const summary = [
     lightsOn ? (lightsOn === 1 ? t('1 Licht an') : t('{0} Lichter an', lightsOn)) : t('Alle Lichter aus'),
-    heating ? t('{0}° innen', heating.measuredTemp!.toFixed(1).replace('.', ',')) : null,
+    heating ? t('{0}° innen', heating.measuredTemp!.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })) : null,
     doors.length ? (unlocked ? (unlocked === 1 ? t('1 Tür offen') : t('{0} Türen offen', unlocked)) : t('Alles verschlossen')) : null
   ].filter(Boolean);
 

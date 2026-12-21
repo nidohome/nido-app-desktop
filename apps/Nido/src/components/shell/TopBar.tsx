@@ -54,7 +54,7 @@ export const TopBar: React.FC = () => {
           {online ? <Wifi className="w-4 h-4 text-white/90" /> : <WifiOff className="w-4 h-4 text-ember" />}
           {netStats.source !== 'none' && online && (
             <span className="text-[11px] tabular-nums text-white/70 hidden md:inline">
-              {netStats.downMbps < 1 ? `${Math.round(netStats.downMbps * 1000)} kbit/s` : `${(netStats.downMbps < 10 ? netStats.downMbps.toFixed(1) : String(Math.round(netStats.downMbps))).replace('.', ',')} Mbit/s`}
+              {netStats.downMbps < 1 ? `${Math.round(netStats.downMbps * 1000)} kbit/s` : `${netStats.downMbps.toLocaleString(locale, { maximumFractionDigits: netStats.downMbps < 10 ? 1 : 0 })} Mbit/s`}
             </span>
           )}
           {btOn && <Bluetooth className="w-3.5 h-3.5 text-white/70" />}

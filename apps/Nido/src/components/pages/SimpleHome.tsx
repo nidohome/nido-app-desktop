@@ -1,4 +1,4 @@
-import { t } from '@nido/ui/lang';
+import { t, locale } from '@nido/ui/lang';
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, Droplets, Gauge, Lightbulb, Network, ShieldCheck, Sparkles, Thermometer, X, Zap } from 'lucide-react';
@@ -191,7 +191,7 @@ export const SimpleHome: React.FC = () => {
             <div className="flex items-center gap-[5cqw] text-white text-[7cqw] leading-none font-semibold tabular-nums">
               <div className="flex items-center gap-[1.2cqw]">
                 <Thermometer className="w-[5.4cqw] h-[5.4cqw] shrink-0 text-accent" />
-                <span>{indoor !== undefined ? `${indoor.toFixed(1).replace('.', ',')}°` : `${Math.round(weather.temp)}°`}</span>
+                <span>{indoor !== undefined ? `${indoor.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}°` : `${Math.round(weather.temp)}°`}</span>
               </div>
               <div className="flex items-center gap-[1.2cqw]">
                 <Droplets className="w-[5.4cqw] h-[5.4cqw] shrink-0 text-water" />
@@ -232,8 +232,8 @@ export const SimpleHome: React.FC = () => {
               color="#ff9a6b"
               color2="#ff5f3e"
               onChange={(v) => setDeviceTemp(heater.id, v)}
-              display={`${heater.targetTemp.toFixed(1).replace('.', ',')}°`}
-              sub={heater.measuredTemp !== undefined ? t('jetzt {0}°', heater.measuredTemp.toFixed(1).replace('.', ',')) : heater.name}
+              display={`${heater.targetTemp.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}°`}
+              sub={heater.measuredTemp !== undefined ? t('jetzt {0}°', heater.measuredTemp.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })) : heater.name}
               size={228}
             />
           ) : (

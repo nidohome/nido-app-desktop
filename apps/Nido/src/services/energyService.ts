@@ -227,8 +227,8 @@ export function summarizeCosts(
 
 export function formatWatts(w: number): { value: string; unit: string } {
   const abs = Math.abs(w);
-  if (abs >= 10000) return { value: (w / 1000).toFixed(1).replace('.', ','), unit: 'kW' };
-  if (abs >= 1000) return { value: (w / 1000).toFixed(2).replace('.', ','), unit: 'kW' };
+  if (abs >= 10000) return { value: (w / 1000).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), unit: 'kW' };
+  if (abs >= 1000) return { value: (w / 1000).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), unit: 'kW' };
   return { value: String(Math.round(w)), unit: 'W' };
 }
 
