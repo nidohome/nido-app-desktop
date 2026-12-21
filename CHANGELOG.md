@@ -4,6 +4,11 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-21 · Push-Mitteilungen im Dashboard
+
+- Unter Einstellungen, Nido Server lassen sich Mitteilungen für dieses Gerät einschalten, Stufen wählen und eine Probe senden
+  (`apps/Nido/src/server/PushPanel.tsx`). `packages/` aus nido-server übernommen.
+
 ## 2026-12-21 · Themes
 
 - `packages/` aus nido-server übernommen. Alle Apps laden jetzt das gewählte Theme und tragen ihr Kennzeichen am `<html>`-Element

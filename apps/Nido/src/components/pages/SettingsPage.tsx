@@ -23,6 +23,7 @@ import * as weatherService from '../../services/weatherService';
 import { LiquidSegmented, LiquidSelect, LiquidSlider, LiquidToggle } from '../ui/LiquidControls';
 import { testMatterController } from '../../services/matterService';
 import { ServerPanel } from '../../server/ServerPanel';
+import { PushPanel } from '../../server/PushPanel';
 import type { MatterServerInfo } from '../../services/matterServerClient';
 import type { AODClockStyle, HorizonStyle, SeasonMode, SkyMode, WeatherEffectMode } from '../../types/os';
 
@@ -627,7 +628,7 @@ export const SettingsPage: React.FC = () => {
         </div>
       )}
 
-      {tab === 'server' && <ServerPanel />}
+      {tab === 'server' && <>{server && <PushPanel />}<ServerPanel /></>}
 
       {tab === 'smarthome' && !server && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
