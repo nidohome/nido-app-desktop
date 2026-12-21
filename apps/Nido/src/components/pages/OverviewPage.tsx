@@ -56,7 +56,7 @@ export const OverviewPage: React.FC = () => {
   return (
     <div className="nido-overview-page pb-4 space-y-4">
       {/* Begrüßung + Szenen */}
-      <motion.section custom={0} variants={stagger} initial="hidden" animate="show" className="flex flex-wrap items-end justify-between gap-4 pt-1">
+      <motion.section custom={0} variants={stagger} initial="hidden" animate="show" className="nido-block-hero flex flex-wrap items-end justify-between gap-4 pt-1">
         <div className="min-w-0">
           <h1 className="font-display text-[44px] sm:text-[56px] leading-[0.95] text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.45)]">
             {greeting(now)}
@@ -65,7 +65,7 @@ export const OverviewPage: React.FC = () => {
           <p className="mt-2 text-[13.5px] text-white/65">{summary.join('  ·  ')}</p>
           <ViewModeToggle className="mt-3 w-fit" />
         </div>
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
+        <div className="nido-moods flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
           {moods.slice(0, 6).map((m) => {
             const Icon = getMoodIconComponent(m.icon);
             const active = activeMoodId === m.id;
@@ -94,11 +94,11 @@ export const OverviewPage: React.FC = () => {
       </motion.section>
 
       {/* Wetter + Energie-Zentrale */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <motion.div custom={1} variants={stagger} initial="hidden" animate="show" className="lg:col-span-4">
+      <div className="nido-row nido-row-top grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <motion.div custom={1} variants={stagger} initial="hidden" animate="show" className="nido-block-weather lg:col-span-4">
           <SunArcCard className="h-full" />
         </motion.div>
-        <motion.section custom={2} variants={stagger} initial="hidden" animate="show" className="lg:col-span-8 lg liquid-specular rounded-[30px] p-5">
+        <motion.section custom={2} variants={stagger} initial="hidden" animate="show" className="nido-block-energy lg:col-span-8 lg liquid-specular rounded-[30px] p-5">
           <span className="sheen" aria-hidden style={{ ['--sheen-delay' as string]: '1.5s' }} />
           <div className="flex items-center justify-between mb-3">
             <div>
@@ -114,8 +114,8 @@ export const OverviewPage: React.FC = () => {
       </div>
 
       {/* Räume & Geräte + Kosten/Sicherheit */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <motion.section custom={3} variants={stagger} initial="hidden" animate="show" className="lg:col-span-8 lg rounded-[30px] p-4 sm:p-5 min-w-0">
+      <div className="nido-row nido-row-bottom grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <motion.section custom={3} variants={stagger} initial="hidden" animate="show" className="nido-block-rooms lg:col-span-8 lg rounded-[30px] p-4 sm:p-5 min-w-0">
           <span className="sheen" aria-hidden style={{ ['--sheen-delay' as string]: '6s' }} />
           <div className="flex items-center justify-between gap-3 mb-2">
             <div className="label-caps">Räume & Geräte</div>
@@ -148,7 +148,7 @@ export const OverviewPage: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
+              <motion.div layout className="nido-tiles grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 <AnimatePresence>
                   {visible.slice(0, 12).map((d) => (
                     <DeviceTile key={d.id} device={d} />
@@ -164,8 +164,8 @@ export const OverviewPage: React.FC = () => {
           </div>
         </motion.section>
 
-        <div className="lg:col-span-4 flex flex-col gap-4 min-w-0">
-          <motion.section custom={4} variants={stagger} initial="hidden" animate="show" className="lg liquid-specular rounded-[30px] p-5">
+        <div className="nido-side lg:col-span-4 flex flex-col gap-4 min-w-0">
+          <motion.section custom={4} variants={stagger} initial="hidden" animate="show" className="nido-block-costs lg liquid-specular rounded-[30px] p-5">
             <span className="sheen" aria-hidden style={{ ['--sheen-delay' as string]: '9.5s' }} />
             <div className="flex items-center justify-between">
               <div className="label-caps">Kosten</div>
@@ -206,7 +206,7 @@ export const OverviewPage: React.FC = () => {
             )}
           </motion.section>
 
-          <motion.section custom={5} variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3">
+          <motion.section custom={5} variants={stagger} initial="hidden" animate="show" className="nido-block-shortcuts flex flex-col gap-3">
             {doors.length > 0 && (
               <button onClick={() => navigate('doors')} className="lg liquid-specular rounded-[26px] p-4 flex items-center gap-3 text-left">
                 <div

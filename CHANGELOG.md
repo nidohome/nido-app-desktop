@@ -14,6 +14,8 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
   `apps/Nido/src/components/`).
 - Feste Namen für alle Hauptteile (`.nido-device-tile`, `.nido-bottom-dock`, `.nido-sky` …) und `data-page` für die offene Seite,
   damit Themes gezielt umbauen können (`apps/Nido/src/App.tsx`).
+- Die Blöcke der Übersicht haben eigene Namen (`.nido-block-weather`, `.nido-block-rooms`, `.nido-row-top` …). Themes können die Seite
+  damit komplett neu anordnen, nicht nur umfärben (`apps/Nido/src/components/pages/OverviewPage.tsx`).
 
 ## 2026-12-20 · Gemeinsame Pakete
 
