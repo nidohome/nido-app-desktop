@@ -60,7 +60,7 @@ export function deviceStateText(d: SmartDevice): string {
       return t('{0} % offen', d.positionPct ?? 0);
     case 'plug':
     case 'switch':
-      return d.isOn ? (d.powerWatts ? t('An · {0} W', Math.round(d.powerWatts)) : 'An') : t('Aus');
+      return d.isOn ? (d.powerWatts ? t('An · {0} W', Math.round(d.powerWatts)) : t('An')) : t('Aus');
     case 'sensor': {
       if (d.water) return t('Wasser!');
       const parts = [
@@ -72,13 +72,13 @@ export function deviceStateText(d: SmartDevice): string {
       return parts.join(' · ') || t('Bereit');
     }
     case 'nas':
-      return d.storageUsedPct !== undefined ? `${d.storageUsedPct} % belegt` : 'An';
+      return d.storageUsedPct !== undefined ? t('{0} % belegt', d.storageUsedPct) : t('An');
     case 'energy':
       return d.powerWatts !== undefined ? `${Math.round(d.powerWatts)} W` : t('Bereit');
     case 'camera':
       return d.motionDetected ? t('Bewegung') : t('Bereit');
     default:
-      return d.isOn ? 'An' : t('Aus');
+      return d.isOn ? t('An') : t('Aus');
   }
 }
 

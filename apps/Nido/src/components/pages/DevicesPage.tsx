@@ -242,7 +242,7 @@ export const DevicesPage: React.FC = () => {
                     />
                     <div className="grid grid-cols-3 gap-1.5 text-[11px]">
                       {[
-                        { label: 'Zu', val: 0 },
+                        { label: t('Zu'), val: 0 },
                         { label: '50%', val: 50 },
                         { label: t('Offen'), val: 100 }
                       ].map((p) => (

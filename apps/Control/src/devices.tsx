@@ -25,9 +25,9 @@ export function stateText(d: NidoDevice): string {
   else if (d.type === 'nas') out.push(s.storageTotal ? t('{0} frei', size((s.storageTotal || 0) - (s.storageUsed || 0))) : t('An'));
   else {
     if (s.water !== undefined) out.push(s.water ? t('Wasser erkannt!') : t('Trocken'));
-    if (s.open !== undefined) out.push(s.open ? t('Offen') : 'Zu');
+    if (s.open !== undefined) out.push(s.open ? t('Offen') : t('Zu'));
     if (s.motion !== undefined) out.push(s.motion ? t('Bewegung') : t('Ruhig'));
-    if (s.on !== undefined) out.push(s.on ? (s.brightness && has(d, 'brightness') ? `${Math.round(s.brightness)} %` : 'An') : t('Aus'));
+    if (s.on !== undefined) out.push(s.on ? (s.brightness && has(d, 'brightness') ? `${Math.round(s.brightness)} %` : t('An')) : t('Aus'));
     if (s.temperature !== undefined) out.push(`${de(s.temperature)}°`);
     if (s.humidity !== undefined) out.push(`${de(s.humidity, 0)} %`);
   }

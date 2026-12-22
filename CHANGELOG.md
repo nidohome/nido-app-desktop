@@ -4,6 +4,12 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-22 · Fehlende englische Wörter
+
+- „% belegt“, „An“, „Zu“ und die Himmelsrichtungen standen auch auf Englisch auf Deutsch (`DeviceTile.tsx`, `DevicesPage.tsx`, `astro.ts`,
+  Control `devices.tsx`).
+- `packages/` ist auf dem Stand von nido-server: Seiten nennen ihre Sprache am `<html>`-Element.
+
 ## 2026-12-22 · Format für Uhrzeit und Datum wählbar
 
 - Einstellungen › Zuhause & Ansicht: neue Karte „Uhrzeit und Datum“ für dieses Gerät (`apps/Nido/src/server/FormatPanel.tsx`). Ohne eigene

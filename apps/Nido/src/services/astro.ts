@@ -1,4 +1,5 @@
 import { time } from '@nido/ui/format';
+import { t as text } from '@nido/ui/lang';
 /**
  * Sonnen- und Mondstand für einen Ort und Zeitpunkt.
  * Formeln nach Jean Meeus („Astronomical Algorithms“) in der kompakten Form, wie sie auch suncalc nutzt.
@@ -128,7 +129,7 @@ export function getSunTimes(date: Date, lat: number, lon: number): { sunrise: Da
   return { sunrise, sunset, noon };
 }
 
-const DIRS = ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'];
+const DIRS = ['N', text('NO'), text('O'), text('SO'), 'S', 'SW', 'W', 'NW'];
 export function compassLabel(azimuth: number): string {
   return DIRS[Math.round((((azimuth % 360) + 360) % 360) / 45) % 8];
 }
