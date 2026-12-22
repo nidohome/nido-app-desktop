@@ -27,6 +27,7 @@ import { ServerPanel } from '../../server/ServerPanel';
 import { PushPanel } from '../../server/PushPanel';
 import { LanguagePanel } from '../../server/LanguagePanel';
 import { FormatPanel } from '../../server/FormatPanel';
+import { StartupPanel } from '../shell/Startup';
 import type { MatterServerInfo } from '../../services/matterServerClient';
 import type { AODClockStyle, HorizonStyle, SeasonMode, SkyMode, WeatherEffectMode } from '../../types/os';
 
@@ -163,6 +164,7 @@ export const SettingsPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
           <LanguagePanel />
           <FormatPanel />
+          <StartupPanel />
           <div className="liquid-glass rounded-3xl p-5 space-y-4">
             <div className="text-sm font-semibold text-white flex items-center gap-2">
               <Home className="w-4 h-4 text-amber-300" />{' '}{t('Ansicht')}</div>

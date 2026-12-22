@@ -4,6 +4,13 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-22 · Auftritt mit Klang beim Start
+
+- Startet das Dashboard, erscheint kurz das Logo mit einem passenden Klang (`components/shell/Startup.tsx`). Das Dashboard lädt darunter
+  schon. Antippen überspringt beides, beim bloßen Neuladen der Seite kommt es nicht.
+- Im Nachtmodus bleibt es still. Ist am Gerät weniger Bewegung eingestellt, entfällt der Auftritt.
+- Einstellungen › Zuhause & Ansicht › „Beim Start“: Auftritt und Klang getrennt ausschalten oder probehören, je Gerät.
+
 ## 2026-12-22 · Fehlende englische Wörter
 
 - „% belegt“, „An“, „Zu“ und die Himmelsrichtungen standen auch auf Englisch auf Deutsch (`DeviceTile.tsx`, `DevicesPage.tsx`, `astro.ts`,

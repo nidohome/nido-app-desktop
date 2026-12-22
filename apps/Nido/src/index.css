@@ -562,3 +562,8 @@ html[data-glass='lite'] .liquid-glass-pill {
 @media (prefers-reduced-motion: reduce) {
   .anim-breathe, .sheen::before, .anim-neon, .anim-float { animation: none !important; }
 }
+
+/* Auftritt beim Start */
+.nido-startup { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: var(--page-bg, #07080b); color: var(--ink, #f6f3ee); transition: opacity 0.55s ease-out; }
+.nido-startup .entrance { width: min(560px, 80vw); }
+.nido-startup.out { opacity: 0; pointer-events: none; }

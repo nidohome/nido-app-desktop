@@ -6,6 +6,7 @@ import { TopBar } from './components/shell/TopBar';
 import { BottomDock } from './components/shell/BottomDock';
 import { ControlCenter } from './components/shell/ControlCenter';
 import { NightOverlay } from './components/shell/NightOverlay';
+import { Startup } from './components/shell/Startup';
 import { AlwaysOnDisplay } from './components/shell/AlwaysOnDisplay';
 import { OverviewPage } from './components/pages/OverviewPage';
 import { SimpleHome } from './components/pages/SimpleHome';
@@ -142,6 +143,7 @@ export const App: React.FC = () => {
   return (
     <OSProvider>
       <OSShell />
+      <Startup />
     </OSProvider>
   );
 };
