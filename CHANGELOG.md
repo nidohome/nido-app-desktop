@@ -4,6 +4,10 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-22 · Update-Art „Mac“
+
+- Neuer Wert `mac` für die Art der Installation, passend zum Installationsskript im nido-server (`packages/shared/src/index.ts`).
+
 ## 2026-12-21 · Frag Nido
 
 - Unter der Begrüßung im Dashboard steht „Frag Nido“, sobald Nido AI eingerichtet ist. Ein Satz genügt, Nido schaltet und schlägt auf Wunsch einen Ablauf vor, den man mit einem Tipp speichert (`apps/Nido/src/server/AskBar.tsx`, `OverviewPage.tsx`).
