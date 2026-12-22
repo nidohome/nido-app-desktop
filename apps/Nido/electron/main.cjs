@@ -10,7 +10,7 @@ const { discoverLocalDevices, probeDeviceByIp, sendUdpJson } = require('./discov
 
 // Der Name steht fest, damit Einstellungen immer im selben Ordner liegen
 app.setName('Nido');
-if (process.platform === 'win32') app.setAppUserModelId('io.nidohome.app');
+if (process.platform === 'win32') app.setAppUserModelId('org.nidohome.app');
 
 let mainWindow = null;
 let closeToAod = true;

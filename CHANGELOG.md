@@ -4,6 +4,11 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-22 · Neue Kennung org.nidohome.app
+
+- Nido ist jetzt unter nidohome.org zu Hause, die Kennung der App folgt der Domain (`apps/Nido/electron-builder.json`, `apps/Nido/electron/main.cjs`).
+  Windows und Mac behandeln sie als neue App, eine ältere Fassung vorher entfernen.
+
 ## 2026-12-22 · Update-Art „Mac“
 
 - Neuer Wert `mac` für die Art der Installation, passend zum Installationsskript im nido-server (`packages/shared/src/index.ts`).

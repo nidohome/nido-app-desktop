@@ -1,5 +1,5 @@
 {
-  "appId": "io.nidohome.app",
+  "appId": "org.nidohome.app",
   "productName": "Nido",
   "directories": {
     "output": "release",
