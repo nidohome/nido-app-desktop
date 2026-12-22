@@ -87,7 +87,7 @@ export async function fetchWeather(lat: number, lon: number, city: string): Prom
       const dt = new Date(payload.hourly.time[i]);
       if (dt.getTime() >= now.getTime() - 1800000) {
         hourly.push({
-          time: dt.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
+          time: `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`,
           temp: Math.round(payload.hourly.temperature_2m[i]),
           code: payload.hourly.weather_code[i]
         });

@@ -1,4 +1,5 @@
-import { t, locale } from '@nido/ui/lang';
+import { t } from '@nido/ui/lang';
+import { day } from '@nido/ui/format';
 import { useEffect, useState } from 'react';
 import { Copy, ExternalLink, Trash2, Tv } from 'lucide-react';
 import type { Album, PhotoLink } from '@nido/shared';
@@ -9,7 +10,7 @@ function copy(text: string) {
   const done = () => toast(t('Link kopiert')), old = () => { const it = document.createElement('textarea'); it.value = text; (document.querySelector('.sheet') || document.body).append(it); it.select(); if (document.execCommand('copy')) done(); else toast(t('Bitte von Hand kopieren'), true); it.remove(); };
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, old); else old();
 }
-const until = (l: PhotoLink) => (l.expires ? `bis ${new Date(l.expires).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}` : t('ohne Ablauf'));
+const until = (l: PhotoLink) => (l.expires ? t('bis {0}', day(l.expires, 'date')) : t('ohne Ablauf'));
 
 /** Link auf ein Album oder ausgewählte Fotos, für Leute ohne Konto */
 export function LinkSheet({ album, ids, name: first, onClose }: { album?: Album; ids?: string[]; name: string; onClose: () => void }) {

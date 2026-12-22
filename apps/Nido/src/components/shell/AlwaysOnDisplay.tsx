@@ -1,4 +1,5 @@
-import { t, locale } from '@nido/ui/lang';
+import { t } from '@nido/ui/lang';
+import { day, clockParts } from '@nido/ui/format';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { animate, AnimatePresence, motion, useMotionValue, useTransform } from 'framer-motion';
 import { ChevronUp, Lightbulb, Lock, LockOpen, Zap } from 'lucide-react';
@@ -99,10 +100,8 @@ export const AlwaysOnDisplay: React.FC = () => {
     }
   };
 
-  const hh = String(now.getHours()).padStart(2, '0');
-  const mm = String(now.getMinutes()).padStart(2, '0');
-  const ss = String(now.getSeconds()).padStart(2, '0');
-  const dateStr = now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+  const { h: hh, m: mm, s: ss, half } = clockParts(now);
+  const dateStr = day(now, 'long');
   const lightsOn = devices.filter((d) => d.isOn && d.category === 'light').length;
   const unlocked = doors.filter((d) => !d.locked).length;
   const power = formatWatts(live.houseW);
@@ -162,6 +161,7 @@ export const AlwaysOnDisplay: React.FC = () => {
                 <div className="font-extralight leading-[0.84] tracking-[-0.04em] text-white tabular-nums text-[min(29vh,236px)] text-center mt-2">
                   <div>{hh}</div>
                   <div style={{ color: '#ffc78f' }}>{mm}</div>
+                  {half && <div className="text-[min(5vh,34px)] leading-normal tracking-normal font-light text-white/40">{half}</div>}
                 </div>
               ) : (
                 <div className="flex items-start leading-none mt-1">
@@ -173,7 +173,7 @@ export const AlwaysOnDisplay: React.FC = () => {
                     <span className="text-white/40 relative -top-[0.06em]">:</span>
                     {mm}
                   </span>
-                  {settings.aodShowSeconds && <span className="text-[min(5vh,34px)] font-light text-white/40 tabular-nums mt-[0.9em] ml-2">{ss}</span>}
+                  {(settings.aodShowSeconds || half) && <span className="text-[min(5vh,34px)] font-light text-white/40 tabular-nums mt-[0.9em] ml-2">{[settings.aodShowSeconds && ss, half].filter(Boolean).join(' ')}</span>}
                 </div>
               )}
 

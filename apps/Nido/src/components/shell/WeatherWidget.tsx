@@ -1,4 +1,5 @@
 import { t } from '@nido/ui/lang';
+import { clockText } from '@nido/ui/format';
 import React, { useMemo, useState } from 'react';
 import { Droplets, MapPin, RefreshCw, Search, Sunrise, Sunset, Wind, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -176,7 +177,7 @@ export const WeatherWidget: React.FC = () => {
                     key={i}
                     className="rounded-2xl bg-white/6 border border-white/10 py-2 flex flex-col items-center gap-1"
                   >
-                    <span className="text-[10px] text-white/60 tabular-nums">{h.time}</span>
+                    <span className="text-[10px] text-white/60 tabular-nums">{clockText(h.time)}</span>
                     <AnimatedWeatherIcon code={h.code} isDay={h.time >= weather.sunrise && h.time < weather.sunset} className="w-6 h-6" />
                     <span className="text-xs font-semibold tabular-nums">{h.temp}°</span>
                   </div>
@@ -201,10 +202,10 @@ export const WeatherWidget: React.FC = () => {
                 ))}
                 <div className="flex items-center justify-between text-[11px] text-white/55 pt-1 px-1 tabular-nums">
                   <span className="flex items-center gap-1">
-                    <Sunrise className="w-3.5 h-3.5 text-amber-300" /> {weather.sunrise}
+                    <Sunrise className="w-3.5 h-3.5 text-amber-300" /> {clockText(weather.sunrise)}
                   </span>
                   <span className="flex items-center gap-1">
-                    <Sunset className="w-3.5 h-3.5 text-orange-300" /> {weather.sunset}
+                    <Sunset className="w-3.5 h-3.5 text-orange-300" /> {clockText(weather.sunset)}
                   </span>
                 </div>
               </div>

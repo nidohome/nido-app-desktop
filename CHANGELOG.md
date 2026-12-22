@@ -4,6 +4,14 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-22 · Format für Uhrzeit und Datum wählbar
+
+- Einstellungen › Zuhause & Ansicht: neue Karte „Uhrzeit und Datum“ für dieses Gerät (`apps/Nido/src/server/FormatPanel.tsx`). Ohne eigene
+  Wahl gilt die des Zuhauses.
+- Das Format gilt für Kopfzeile, Ruhebildschirm, Wetter, Sonnenzeiten, Türprotokoll, Photos und Files.
+- Das Wetter merkt sich Uhrzeiten immer mit 24 Stunden und formatiert erst beim Anzeigen, damit Tag- und Nachtsymbole stimmen
+  (`apps/Nido/src/services/weatherService.ts`).
+
 ## 2026-12-22 · Neue Kennung org.nidohome.app
 
 - Nido ist jetzt unter nidohome.org zu Hause, die Kennung der App folgt der Domain (`apps/Nido/electron-builder.json`, `apps/Nido/electron/main.cjs`).

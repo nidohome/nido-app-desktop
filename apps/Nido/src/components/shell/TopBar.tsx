@@ -1,4 +1,5 @@
 import { t, locale } from '@nido/ui/lang';
+import { time, day } from '@nido/ui/format';
 import React, { useEffect, useState } from 'react';
 import { Bluetooth, Mic, Plus, SlidersHorizontal, Wifi, WifiOff } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
@@ -14,15 +15,15 @@ export const TopBar: React.FC = () => {
     return () => clearInterval(id);
   }, []);
 
-  const time = now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
-  const date = now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
+  const clock = time(now);
+  const date = day(now, 'long');
   const online = wifiStatus.connected || netStats.online;
   const btOn = bluetoothDevices.some((b) => b.connected);
 
   return (
     <header className="nido-top-bar h-12 w-full flex items-center justify-between gap-3 electron-drag px-1">
       <div className="flex items-baseline gap-3 min-w-0">
-        <span className="text-[22px] font-semibold tracking-tight tabular-nums text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">{time}</span>
+        <span className="text-[22px] font-semibold tracking-tight tabular-nums text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">{clock}</span>
         <span className="text-[13px] text-white/60 truncate hidden sm:inline">{date}</span>
         {settings.demoMode && (
           <span className="px-2 py-0.5 rounded-full text-[9.5px] font-bold tracking-[0.14em] bg-amber-300/20 border border-amber-200/35 text-amber-100">

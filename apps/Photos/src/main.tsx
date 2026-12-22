@@ -1,5 +1,6 @@
 import './i18n';
-import { t, locale } from '@nido/ui/lang';
+import { t } from '@nido/ui/lang';
+import { time, day, stamp } from '@nido/ui/format';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Check, CloudUpload, Download, FileArchive, Heart, Images, Info, Library, Link2, Map as MapIcon, Play, Plus, RotateCcw, Search, Share2, Trash2, X } from 'lucide-react';
 import type { Album, Photo } from '@nido/shared';
@@ -14,7 +15,7 @@ type View = { kind: 'all' | 'fav' | 'trash' } | { kind: 'album'; album: Album };
 type Tab = 'photos' | 'albums' | 'map';
 export const thumb = (id: string, s: 'thumb' | 'preview' | 'original' = 'thumb') => nido.url(`/api/photos/${id}/${s}`);
 const dayOf = (it: number) => new Date(it).toDateString();
-const dayName = (it: number) => { const d = new Date(it), n = new Date(), y = new Date(); y.setDate(y.getDate() - 1); return dayOf(it) === n.toDateString() ? t('Heute') : dayOf(it) === y.toDateString() ? t('Gestern') : d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', ...(d.getFullYear() === n.getFullYear() ? {} : { year: 'numeric' }) }); };
+const dayName = (it: number) => { const d = new Date(it), n = new Date(), y = new Date(); y.setDate(y.getDate() - 1); return dayOf(it) === n.toDateString() ? t('Heute') : dayOf(it) === y.toDateString() ? t('Gestern') : day(d, 'long', d.getFullYear() !== n.getFullYear()); };
 
 /** Lädt seitenweise nach. Fotos mit gleicher Sekunde an der Seitengrenze gehen dabei nicht verloren. */
 function usePhotos(view: View, q: string) {
@@ -45,11 +46,11 @@ function Viewer({ list, index, trash, onIndex, onClose, onFav, onTrash, show }: 
     onPointerUp={(e) => { const s = start.current; start.current = null; if (!s || zoom) { if (s && zoom) setZoom(false); return; } const dx = e.clientX - s.x, dy = e.clientY - s.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); else if (dy > 90) onClose(); else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) setUi(!ui); }}
     onDoubleClick={() => setZoom(!zoom)}>
     {p.kind === 'video' ? <video key={p.id} src={thumb(p.id, 'original')} poster={p.hasThumb ? thumb(p.id, 'preview') : undefined} controls autoPlay playsInline onEnded={() => play && go(1)} /> : <img key={p.id} className={zoom ? 'zoom' : ''} src={thumb(p.id, p.hasThumb ? 'preview' : 'original')} alt={p.name} draggable={false} />}
-    <header><button className="icon-btn" aria-label={t('Schließen')} onClick={onClose}><X /></button><div className="grow"><h3>{dayName(p.takenAt)}</h3><p className="small dim num">{new Date(p.takenAt).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}</p></div>
+    <header><button className="icon-btn" aria-label={t('Schließen')} onClick={onClose}><X /></button><div className="grow"><h3>{dayName(p.takenAt)}</h3><p className="small dim num">{time(p.takenAt)}</p></div>
       <button className={`icon-btn${play ? ' on' : ''}`} aria-label={t('Diashow')} aria-pressed={play} onClick={() => setPlay(!play)}><Play size={19} /></button></header>
     {index > 0 && <button className="icon-btn prev" aria-label={t('Vorheriges')} onClick={() => go(-1)}><ChevronLeft /></button>}{index < list.length - 1 && <button className="icon-btn next" aria-label={t('Nächstes')} onClick={() => go(1)}><ChevronRight /></button>}
     <footer>{trash ? <button className="btn" onClick={() => onTrash(p)}><RotateCcw size={18} />{t('Wiederherstellen')}</button> : <><button className="icon-btn" aria-pressed={p.favorite} aria-label={t('Favorit')} onClick={() => onFav(p)}><Heart size={20} fill={p.favorite ? 'currentColor' : 'none'} /></button><button className="icon-btn" aria-label={t('Angaben')} onClick={() => setInfo(true)}><Info size={20} /></button><a className="icon-btn" aria-label={t('Herunterladen')} href={`${thumb(p.id, 'original')}${nido.sameOrigin ? '?' : '&'}dl=1`} download={p.name}><Download size={20} /></a><button className="icon-btn" aria-label={t('In den Papierkorb')} onClick={() => onTrash(p)}><Trash2 size={20} /></button></>}</footer>
-    {info && <Sheet title={t('Angaben')} onClose={() => setInfo(false)}><dl className="facts">{([[t('Beschreibung'), p.caption], [t('Datei'), p.name], [t('Aufgenommen'), new Date(p.takenAt).toLocaleString(locale)], [t('Größe'), `${p.width ? `${p.width} × ${p.height}, ` : ''}${size(p.size)}`], [t('Kamera'), p.camera], [t('Ort'), p.lat !== undefined && p.lon !== undefined ? `${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}` : '']] as Array<[string, string | undefined]>).filter((x) => x[1]).map(([k, v]) => <div key={k}><dt className="dim">{k}</dt><dd>{v}</dd></div>)}</dl></Sheet>}
+    {info && <Sheet title={t('Angaben')} onClose={() => setInfo(false)}><dl className="facts">{([[t('Beschreibung'), p.caption], [t('Datei'), p.name], [t('Aufgenommen'), stamp(p.takenAt)], [t('Größe'), `${p.width ? `${p.width} × ${p.height}, ` : ''}${size(p.size)}`], [t('Kamera'), p.camera], [t('Ort'), p.lat !== undefined && p.lon !== undefined ? `${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}` : '']] as Array<[string, string | undefined]>).filter((x) => x[1]).map(([k, v]) => <div key={k}><dt className="dim">{k}</dt><dd>{v}</dd></div>)}</dl></Sheet>}
   </div>;
 }
 

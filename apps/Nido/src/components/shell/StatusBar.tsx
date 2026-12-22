@@ -1,4 +1,5 @@
-import { t, locale } from '@nido/ui/lang';
+import { t } from '@nido/ui/lang';
+import { time, day } from '@nido/ui/format';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Bluetooth, Maximize2, Minimize2, Monitor, Moon, Sun, Wifi, WifiOff } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
@@ -26,8 +27,8 @@ export const StatusBar: React.FC = () => {
     return () => clearInterval(id);
   }, []);
 
-  const timeStr = now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
-  const dateStr = now.toLocaleDateString(locale, { weekday: 'short', day: '2-digit', month: 'short' });
+  const timeStr = time(now);
+  const dateStr = day(now, 'short');
   const activeBt = bluetoothDevices.filter((b) => b.connected).length;
 
   const toggleNightManual = () => {

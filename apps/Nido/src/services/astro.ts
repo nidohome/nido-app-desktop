@@ -1,4 +1,4 @@
-import { locale } from '@nido/ui/lang';
+import { time } from '@nido/ui/format';
 /**
  * Sonnen- und Mondstand für einen Ort und Zeitpunkt.
  * Formeln nach Jean Meeus („Astronomical Algorithms“) in der kompakten Form, wie sie auch suncalc nutzt.
@@ -135,5 +135,5 @@ export function compassLabel(azimuth: number): string {
 
 export function formatClock(d: Date | null): string {
   if (!d) return '—';
-  return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+  return time(d);
 }

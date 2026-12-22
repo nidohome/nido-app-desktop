@@ -1,4 +1,5 @@
-import { t, locale } from '@nido/ui/lang';
+import { t } from '@nido/ui/lang';
+import { time } from '@nido/ui/format';
 import React, { useState } from 'react';
 import { Battery, Cpu, History, KeyRound, Lock, LockOpen, Plus, Settings2, Shield, Trash2 } from 'lucide-react';
 import { useOSStore } from '../../store/useOSStore';
@@ -209,11 +210,7 @@ export const DoorsPage: React.FC = () => {
                       : t('Verriegelt')}
                 </span>
                 <span className="text-white/50 tabular-nums">
-                  {new Date(log.timestamp).toLocaleTimeString(locale, {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit'
-                  })}
+                  {time(log.timestamp, true)}
                 </span>
               </div>
             ))}

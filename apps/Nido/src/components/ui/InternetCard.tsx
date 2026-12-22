@@ -1,4 +1,5 @@
-import { t, locale } from '@nido/ui/lang';
+import { t } from '@nido/ui/lang';
+import { day } from '@nido/ui/format';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Gauge, Play, RotateCw } from 'lucide-react';
@@ -16,7 +17,7 @@ function ago(ts: number) {
   if (min < 60) return t('vor {0} Min.', min);
   const h = Math.round(min / 60);
   if (h < 24) return t('vor {0} Std.', h);
-  return new Date(ts).toLocaleDateString(locale, { day: '2-digit', month: '2-digit' });
+  return day(ts);
 }
 
 export const InternetCard: React.FC = () => {

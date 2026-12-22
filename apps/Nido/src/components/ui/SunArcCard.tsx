@@ -1,4 +1,5 @@
 import { t } from '@nido/ui/lang';
+import { clockText } from '@nido/ui/format';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useOSStore } from '../../store/useOSStore';
 import { getMoonIllumination, getMoonPosition, getSunPosition, getSunTimes, compassLabel, formatClock } from '../../services/astro';
@@ -127,7 +128,7 @@ export const SunArcCard: React.FC<{ className?: string }> = ({ className = '' })
         <div className="mt-3 flex justify-between gap-1">
           {weather.hourly.slice(0, 6).map((h) => (
             <div key={h.time} className="flex flex-col items-center gap-0.5 text-[10.5px] text-white/55 tabular-nums">
-              <span>{h.time}</span>
+              <span>{clockText(h.time)}</span>
               <AnimatedWeatherIcon code={h.code} isDay={h.time >= weather.sunrise && h.time < weather.sunset} className="w-5 h-5" />
               <span className="text-white/85">{Math.round(h.temp)}°</span>
             </div>

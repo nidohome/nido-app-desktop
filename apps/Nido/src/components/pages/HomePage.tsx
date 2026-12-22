@@ -1,4 +1,5 @@
-import { t, locale } from '@nido/ui/lang';
+import { t } from '@nido/ui/lang';
+import { time, day, clockText, clockParts } from '@nido/ui/format';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   BatteryCharging,
@@ -123,6 +124,7 @@ export const HomePage: React.FC = () => {
     setShowAdd(true);
   };
 
+  const clock = clockParts(now);
   const isEmpty = devices.length === 0 && doors.length === 0;
 
   return (
@@ -133,7 +135,7 @@ export const HomePage: React.FC = () => {
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="uppercase tracking-[0.2em] text-sky-200/90 font-medium">
-                  {now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}
+                  {day(now, 'long')}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-sky-400/18 border border-sky-300/35 text-sky-100">
                   {SKY_BADGE[activeSky]} · {SEASON_BADGE[activeSeason]}
@@ -146,9 +148,9 @@ export const HomePage: React.FC = () => {
 
             <div className="text-right tabular-nums">
               <div className="text-4xl sm:text-5xl font-extralight tracking-tight bg-gradient-to-b from-white via-sky-50 to-sky-200/80 bg-clip-text text-transparent drop-shadow-[0_0_24px_rgba(56,189,248,0.3)]">
-                {now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}
+                {clock.h}:{clock.m}
                 <span className="text-xl sm:text-2xl text-sky-300/90 ml-1">
-                  :{String(now.getSeconds()).padStart(2, '0')}
+                  :{clock.s}{clock.half && ` ${clock.half}`}
                 </span>
               </div>
             </div>
@@ -207,11 +209,11 @@ export const HomePage: React.FC = () => {
 
           <div className="mt-4 pt-3 border-t border-white/12 flex items-center justify-between text-xs text-white/75 tabular-nums">
             <span className="flex items-center gap-1.5">
-              <Sunrise className="w-4 h-4 text-amber-300" /> {weather.sunrise}
+              <Sunrise className="w-4 h-4 text-amber-300" /> {clockText(weather.sunrise)}
             </span>
             <span className="text-sky-200 font-medium">{weather.temp}°C · {weather.city}</span>
             <span className="flex items-center gap-1.5">
-              <Sunset className="w-4 h-4 text-orange-300" /> {weather.sunset}
+              <Sunset className="w-4 h-4 text-orange-300" /> {clockText(weather.sunset)}
             </span>
           </div>
         </div>
@@ -424,7 +426,7 @@ export const HomePage: React.FC = () => {
                     )}
                     <div className="relative z-10 flex items-center justify-between text-[10px] text-white/75 tabular-nums">
                       <span>{camDevice.name}</span>
-                      <span>{now.toLocaleTimeString(locale)}</span>
+                      <span>{time(now, true)}</span>
                     </div>
                     <div className="relative z-10 flex items-center justify-between">
                       <span className="text-[11px] text-sky-200">
