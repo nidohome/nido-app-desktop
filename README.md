@@ -31,3 +31,7 @@ npm run build:mac -w @nido/dashboard     Mac-App
 ```
 
 **Im Browser über den Nido Server:** `npm run web` sammelt die Web-Apps in `web/`. Den Server dann mit `NIDO_WEB="$PWD/../nido-app-desktop/web" npm start` starten.
+
+## Lizenz
+
+[AGPL-3.0](LICENSE), © 2026 Mio und Sandro. Jeder darf Nido nutzen, ändern und weitergeben. Wer eine geänderte Fassung weitergibt oder für andere betreibt, muss seinen Code ebenfalls offenlegen. Fremde Bausteine behalten ihre eigene Lizenz. Name und Logo gehören nicht dazu.

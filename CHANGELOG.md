@@ -4,6 +4,10 @@ Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
 
 ---
 
+## 2026-12-22 · Lizenz AGPL-3.0
+
+- Nido steht jetzt unter der AGPL-3.0 (`LICENSE`).
+
 ## 2026-12-22 · Auftritt mit Klang beim Start
 
 - Startet das Dashboard, erscheint kurz das Logo mit einem passenden Klang (`components/shell/Startup.tsx`). Das Dashboard lädt darunter
