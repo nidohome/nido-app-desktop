@@ -1,8 +1,11 @@
 # Changelog
 
-Was geändert wurde, warum und in welcher Datei. Neueste Einträge stehen oben.
+What changed, why and in which file. Newest entries first. Entries before 2026-12-25 are in German.
 
----
+## 2026-12-25 · Repository in English
+
+- README and package description are in English now, with an English screenshot (`docs/images/dashboard.jpg`).
+- Renamed `docs/bilder` → `docs/images`.
 
 ## 2026-12-22 · Lizenz AGPL-3.0
 

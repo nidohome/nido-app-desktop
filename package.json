@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "license": "AGPL-3.0-only",
   "private": true,
-  "description": "Nido Apps für den Desktop und den Browser",
+  "description": "Nido apps for desktop and browser",
   "type": "module",
   "workspaces": [
     "packages/*",

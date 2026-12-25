@@ -1,37 +1,37 @@
-# Nido Apps für Desktop und Browser
+# Nido Apps for Desktop and Browser
 
-Das Dashboard für Windows und Mac, dazu die Web-Apps für den Browser.
+The dashboard for Windows and Mac, plus the web apps for your browser.
 
-![Dashboard](docs/bilder/dashboard.png)
+![Dashboard](docs/images/dashboard.jpg)
 
-| Ordner | Inhalt |
+| Folder | What it is |
 | --- | --- |
-| `apps/Nido/` | Dashboard und Wand-Modus, als App für Windows und Mac |
-| `apps/Control/` | Steuerung fürs Handy im Browser |
-| `apps/Photos/` | Fotos im Browser |
-| `apps/Files/` | Dateien im Browser |
-| `apps/Media/` | Filme, Serien und Musik im Browser |
-| `packages/` | Kopie aus nido-server. Änderungen dort machen, dann `npm run sync:shared` |
-| `scripts/` | Hilfsbefehle: Web-Apps sammeln, `packages/` abgleichen |
+| `apps/Nido/` | Dashboard and wall mode, as an app for Windows and Mac |
+| `apps/Control/` | Remote for your phone, in the browser |
+| `apps/Photos/` | Photos in the browser |
+| `apps/Files/` | Files in the browser |
+| `apps/Media/` | Movies, shows and music in the browser |
+| `packages/` | Copy from nido-server. Make changes there, then run `npm run sync:shared` |
+| `scripts/` | Helpers: collect the web apps, sync `packages/` |
 
-[nido-app-android](https://github.com/nidohome/nido-app-android) zeigt die Oberflächen aus `apps/Nido/` und `apps/Control/` in seinen Android-Apps an und braucht diesen Ordner dafür neben sich.
+[nido-app-android](https://github.com/nidohome/nido-app-android) shows the interfaces from `apps/Nido/` and `apps/Control/` in its Android apps and needs this folder next to it.
 
-## Starten
+## Run
 
-Braucht [Node.js 24](https://nodejs.org) und einen laufenden [Nido Server](https://github.com/nidohome/nido-server).
+You need [Node.js 24](https://nodejs.org) and a running [Nido Server](https://github.com/nidohome/nido-server).
 
 ```
 npm ci
-npm run dev                      Dashboard als Desktop-App
-npm run dev -w @nido/photos      eine Web-App mit Live-Vorschau
-npm run build                    alles bauen
-npm run typecheck                Typen prüfen
-npm run build:exe -w @nido/dashboard     Windows-App
-npm run build:mac -w @nido/dashboard     Mac-App
+npm run dev                      dashboard as a desktop app
+npm run dev -w @nido/photos      one web app with live preview
+npm run build                    build everything
+npm run typecheck                check types
+npm run build:exe -w @nido/dashboard     Windows app
+npm run build:mac -w @nido/dashboard     Mac app
 ```
 
-**Im Browser über den Nido Server:** `npm run web` sammelt die Web-Apps in `web/`. Den Server dann mit `NIDO_WEB="$PWD/../nido-app-desktop/web" npm start` starten.
+**In the browser through the Nido Server:** `npm run web` collects the web apps in `web/`. Then start the server with `NIDO_WEB="$PWD/../nido-app-desktop/web" npm start`.
 
-## Lizenz
+## License
 
-[AGPL-3.0](LICENSE), © 2026 Mio und Sandro. Jeder darf Nido nutzen, ändern und weitergeben. Wer eine geänderte Fassung weitergibt oder für andere betreibt, muss seinen Code ebenfalls offenlegen. Fremde Bausteine behalten ihre eigene Lizenz. Name und Logo gehören nicht dazu.
+[AGPL-3.0](LICENSE), © 2026 Mio and Sandro. Anyone may use, change and share Nido. If you share a modified version or run it for others, you have to publish your code too. Third-party components keep their own licenses. The name and logo are not included.
