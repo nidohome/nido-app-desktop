@@ -6,6 +6,7 @@ What changed, why and in which file. Newest entries first. Entries before 2026-1
 
 - README and package description are in English now, with an English screenshot (`docs/images/dashboard.jpg`).
 - Renamed `docs/bilder` → `docs/images`.
+- The README links to the contributing guide.
 
 ## 2026-12-22 · Lizenz AGPL-3.0
 
